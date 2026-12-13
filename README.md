@@ -21,10 +21,10 @@ npm install
 npm run dev
 ```
 
-## Deploy (Cloudflare Pages, free)
+## Deploy (Cloudflare Workers static assets, free)
 1. Push this repo to GitHub.
-2. In Cloudflare, go to **Workers & Pages → Create → Pages → Connect to Git**, then choose the repo.
-3. Use the build command `npm run build` and the output directory `dist`.
+2. In Cloudflare, go to **Workers & Pages → Create application → From Git repository → Connect GitHub**, then choose the repo.
+3. Use the build command `npm run build` and the deploy command `npx wrangler deploy`. `wrangler.jsonc` tells Cloudflare to serve `dist`.
 4. Add your custom domain under the project's **Custom domains** tab.
 
 Every push to `main` redeploys automatically.
