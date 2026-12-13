@@ -1,0 +1,63 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+import { services } from '../data/services';
+import { industries } from '../data/industries';
+const year = new Date().getFullYear();
+const socials = Object.entries(site.social).filter(([, v]) => v);
+---
+<footer class="dark ftr">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <Logo tone="light" />
+        <p class="muted-l">{site.tagline} CPA-led tax, accounting and advisory for professionals and small businesses in the GTA and across Canada.</p>
+        <p class="muted-l small">Service in {site.languages.join(', ')}.</p>
+      </div>
+      <div>
+        <h2 class="h">Services</h2>
+        <ul>{services.map((s) => <li><a href={`/services/${s.slug}`}>{s.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2 class="h">Who we serve</h2>
+        <ul>{industries.map((i) => <li><a href={`/industries/${i.slug}`}>{i.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2 class="h">Firm</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/tools">Free calculators</a></li>
+          <li><a href="/insights">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+        <h2 class="h" style="margin-top:1.5rem">Contact</h2>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          {site.phone && <li><a href={`tel:${site.phone}`}>{site.phone}</a></li>}
+          <li class="muted-l">{site.address.locality}, Ontario · {site.hours}</li>
+        </ul>
+        {socials.length > 0 && <ul class="soc">{socials.map(([k, v]) => <li><a href={v} rel="me noopener" target="_blank">{k}</a></li>)}</ul>}
+      </div>
+    </div>
+    <div class="bottom small">
+      <p>© {year} {site.legalName}. All rights reserved.</p>
+      <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/accessibility">Accessibility</a></p>
+    </div>
+    <p class="fine">Content on this site is general information, not tax, accounting or legal advice for your situation. Mylo CPA does not currently provide audit or review engagements.</p>
+  </div>
+</footer>
+<style>
+  .ftr { padding: 4.5rem 0 2rem; }
+  .top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; }
+  @media (max-width: 860px) { .top { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
+  .muted-l { color: #9fb0c8; margin-top: 1rem; }
+  .h { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: #9fb0c8; font-family: var(--font-body); font-weight: 600; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; font-size: 0.95rem; }
+  .ftr a { color: var(--white) !important; text-decoration: none; }
+  .ftr a:hover { color: var(--mint) !important; }
+  .soc { display: flex; gap: 1rem; margin-top: 1rem; text-transform: capitalize; }
+  .bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--line-dark); margin-top: 3rem; padding-top: 1.5rem; color: #9fb0c8; }
+  .bottom p { margin: 0; }
+  .fine { font-size: 0.8rem; color: #7f90a8; margin-top: 1rem; }
+</style>

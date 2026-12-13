@@ -1,0 +1,206 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { site } from '../config/site';
+import { pillars, servicesByPillar } from '../data/services';
+import { industries } from '../data/industries';
+import { faqSchema } from '../lib/schema';
+
+const faqs = [
+  { q: 'What does Mylo CPA do?', a: 'Mylo CPA is a CPA-led accounting firm based in the Greater Toronto Area. We provide personal and corporate tax, bookkeeping, payroll, HST, year-end financial statements and advisory services, including fractional CFO support, for professionals and small businesses across Canada.' },
+  { q: 'Who does Mylo CPA work with?', a: 'Individuals and families, self-employed professionals and small corporations, with particular focus on real estate agents, lawyers, physicians and dentists, physiotherapy and health clinics, and restaurants.' },
+  { q: 'Do you work with clients outside Toronto?', a: 'Yes. We are based in the GTA and meet clients in person where it helps, but our process is fully digital, so we work with clients anywhere in Canada.' },
+  { q: 'How much does an accountant cost?', a: 'Mylo CPA publishes starting prices for repeatable work: personal returns from $175, monthly bookkeeping from $350, and corporate year-end packages from $1,950. Advisory work is quoted per project. Every engagement gets a fixed quote before work begins.' },
+  { q: 'Which languages do you speak?', a: `We serve clients in ${site.languages.join(', ')}.` },
+];
+
+const steps = [
+  { n: '01', t: 'Free discovery call', b: 'Twenty minutes to understand your situation and goals. No pressure, no jargon.' },
+  { n: '02', t: 'Fixed-fee proposal', b: 'A clear scope and price within one business day. You know what you pay before we start.' },
+  { n: '03', t: 'Fast, digital onboarding', b: 'Secure document upload, e-signatures and software connections. Done in days, not weeks.' },
+  { n: '04', t: 'Ongoing support', b: 'Deadlines tracked, filings done on time, and a CPA you can actually reach when you need one.' },
+];
+
+const promises = [
+  { t: 'Fast', b: 'Replies within one business day and turnaround times we commit to in writing.' },
+  { t: 'Clear', b: 'Fixed fees, plain-language advice, and reports you can actually read.' },
+  { t: 'Proactive', b: 'We flag tax savings and deadlines before they become problems.' },
+  { t: 'Senior', b: 'Your file is handled by a CPA with M&A, financing and real estate experience, not passed down a chain.' },
+];
+---
+<Base
+  title="Mylo CPA | Accountant in Toronto & the GTA for Professionals and Small Business"
+  description="CPA-led tax, bookkeeping, payroll and fractional CFO services for real estate agents, lawyers, doctors, clinics, restaurants and small businesses in the GTA and across Canada. Fixed fees."
+  schema={[faqSchema(faqs)]}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">CPA-led · GTA · Across Canada</p>
+        <h1>Accounting that keeps <span class="hl">pace</span> with you.</h1>
+        <p class="lead">Tax, bookkeeping and CFO-level advice for professionals and small businesses who want fast answers, fixed fees and a CPA who picks up the phone.</p>
+        <div class="cta-row">
+          <Cta />
+          <a class="btn btn-ghost" href="/tools/bookkeeping-quote">Get an instant price</a>
+        </div>
+        <ul class="trust small">
+          <li>Fixed-fee pricing</li>
+          <li>Reply within 1 business day</li>
+          <li>English · Hindi · Urdu · Punjabi</li>
+        </ul>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="hc-top"><span class="dot"></span><span class="small">Mylo dashboard</span></div>
+        <p class="small muted-l">Tax set aside this quarter</p>
+        <p class="num">$18,420</p>
+        <div class="bars">{[38, 52, 46, 64, 58, 76, 70, 88].map((h) => <span style={`height:${h}%`}></span>)}</div>
+        <div class="hc-rows">
+          <div><span>HST return Q3</span><b class="ok">Filed ✓</b></div>
+          <div><span>Payroll remittance</span><b class="ok">Paid ✓</b></div>
+          <div><span>T2 due</span><b>Jun 30</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="section white">
+    <div class="wrap">
+      <p class="eyebrow">What we do</p>
+      <h2>Three ways we help you move faster.</h2>
+      <div class="grid g3 pillars">
+        {(Object.keys(pillars) as (keyof typeof pillars)[]).map((p) => (
+          <div class="card pillar">
+            <span class="tag">{pillars[p].name}</span>
+            <h3>{pillars[p].tagline}</h3>
+            <p>{pillars[p].description}</p>
+            <ul class="links">
+              {servicesByPillar(p).map((s) => <li><a href={`/services/${s.slug}`}>{s.name} <span aria-hidden="true">→</span></a></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="split-head">
+        <div>
+          <p class="eyebrow">Who we serve</p>
+          <h2>Built for businesses with a rhythm.</h2>
+        </div>
+        <p class="lead">We focus on professionals and small businesses with consistent, repeatable operations. That focus means we already know your deductions, deadlines and pitfalls.</p>
+      </div>
+      <div class="grid g3">
+        {industries.map((i) => (
+          <a class="card" href={`/industries/${i.slug}`}>
+            <h3>{i.name}</h3>
+            <p>{i.short}</p>
+            <span class="more">How we help →</span>
+          </a>
+        ))}
+        <a class="card alt" href="/contact">
+          <h3>Individuals and other small businesses</h3>
+          <p>Families, landlords, consultants, contractors and owner-managed companies of all kinds.</p>
+          <span class="more">Talk to us →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMISES -->
+  <section class="section dark">
+    <div class="wrap">
+      <p class="eyebrow">The Mylo standard</p>
+      <h2>Professional. Confident. Quick.</h2>
+      <p class="lead">Traditional firms make you wait weeks for an answer. We built Mylo around speed and clarity, without cutting corners on the work.</p>
+      <div class="grid g4" style="margin-top:2.5rem">
+        {promises.map((p) => (
+          <div class="card"><h3><span class="slash">//</span> {p.t}</h3><p>{p.b}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section white">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>From first call to filed in four steps.</h2>
+      <ol class="steps">
+        {steps.map((s) => (<li><span class="n">{s.n}</span><h3>{s.t}</h3><p class="muted">{s.b}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="section">
+    <div class="wrap tools">
+      <div>
+        <p class="eyebrow">Free tools</p>
+        <h2>Run the numbers before you call.</h2>
+        <p class="lead">Free Ontario calculators for the questions we hear every week.</p>
+        <a class="btn btn-ink" href="/tools">Browse all tools <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid">
+        <a class="card row-card" href="/tools/incorporation-calculator"><h3>Should I incorporate?</h3><p>Estimate the tax you could defer by incorporating.</p></a>
+        <a class="card row-card" href="/tools/ontario-income-tax-calculator"><h3>Ontario income tax calculator 2026</h3><p>Your tax, marginal rate and take-home pay.</p></a>
+        <a class="card row-card" href="/tools/hst-calculator"><h3>HST calculator</h3><p>Add or remove 13% Ontario HST in one click.</p></a>
+        <a class="card row-card" href="/tools/bookkeeping-quote"><h3>Instant bookkeeping quote</h3><p>See your monthly price range in 30 seconds.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} />
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(3.5rem, 7vw, 6rem); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hl { color: var(--mint-deep); font-style: italic; padding-right: 0.08em; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 1.5rem; }
+  .trust { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; color: var(--muted); }
+  .trust li::before { content: '✓ '; color: var(--mint-deep); font-weight: 700; }
+
+  .hero-card { background: var(--ink); color: var(--white); border-radius: 26px; padding: 1.75rem; box-shadow: 0 30px 60px -20px rgb(10 26 47 / 0.45); transform: rotate(1.5deg); }
+  .hc-top { display: flex; align-items: center; gap: 0.5rem; color: #9fb0c8; margin-bottom: 1.25rem; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgb(25 195 138 / 0.25); }
+  .muted-l { color: #9fb0c8; margin: 0; }
+  .num { font-family: var(--font-display); font-size: 2.6rem; font-weight: 700; letter-spacing: -0.03em; margin: 0.1rem 0 1rem; }
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 110px; margin-bottom: 1.25rem; }
+  .bars span { flex: 1; background: linear-gradient(to top, var(--mint), #7ee6c0); border-radius: 6px 6px 2px 2px; opacity: 0.9; }
+  .bars span:last-child { background: var(--mint); opacity: 1; }
+  .hc-rows div { display: flex; justify-content: space-between; padding: 0.7rem 0; border-top: 1px solid var(--line-dark); font-size: 0.95rem; }
+  .hc-rows .ok { color: var(--mint); }
+
+  .pillars { margin-top: 2.5rem; }
+  .pillar .tag { align-self: flex-start; margin-bottom: 1rem; }
+  .links { list-style: none; padding: 0; margin: 0.5rem 0 0; border-top: 1px solid var(--line); }
+  .links a { display: flex; justify-content: space-between; padding: 0.7rem 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 550; }
+  .links a:hover { color: var(--mint-deep); }
+
+  .split-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; margin-bottom: 2.5rem; }
+  @media (max-width: 860px) { .split-head { grid-template-columns: 1fr; } }
+  .card.alt { background: transparent; border-style: dashed; }
+
+  .slash { color: var(--mint); letter-spacing: -0.08em; margin-right: 0.15em; }
+
+  .steps { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; counter-reset: s; }
+  @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+  .steps li { border-top: 3px solid var(--ink); padding-top: 1.25rem; }
+  .steps .n { font-family: var(--font-display); font-weight: 700; color: var(--mint-deep); font-size: 0.95rem; }
+  .steps h3 { margin-top: 0.5rem; }
+
+  .tools { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: center; }
+  @media (max-width: 860px) { .tools { grid-template-columns: 1fr; } }
+  .row-card { padding: 1.25rem 1.5rem; }
+  .row-card p { margin: 0; }
+</style>

@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('insights')).sort((a, b) => +b.data.published - +a.data.published);
+const crumbs = [{ name: 'Insights', href: '/insights' }];
+---
+<Base title="Tax & Accounting Insights for Ontario Businesses" description="Plain-language guides on Canadian tax deadlines, incorporation, salary vs. dividends, HST and accounting for Ontario professionals and small businesses." breadcrumbs={crumbs}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <p class="eyebrow">Insights</p>
+      <h1>Straight answers to tax and money questions.</h1>
+      <p class="lead">Written by a CPA, in plain language, for Ontario professionals and small business owners.</p>
+    </div>
+  </section>
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap grid g3">
+      {posts.map((p) => (
+        <a class="card" href={`/insights/${p.id}`}>
+          <span class="tag" style="align-self:flex-start;margin-bottom:1rem">{p.data.category}</span>
+          <h2 style="font-size:1.3rem">{p.data.title}</h2>
+          <p>{p.data.description}</p>
+          <span class="more">Read →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

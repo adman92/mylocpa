@@ -1,0 +1,23 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../config/site';
+---
+<Legal title="Privacy policy" description="How Mylo CPA collects, uses and protects your personal information." updated="December 2026">
+  <blockquote><b>Draft for review.</b> This policy is a starting template written to reflect PIPEDA principles. Have it reviewed before launch.</blockquote>
+  <h2>Who we are</h2>
+  <p>{site.legalName} (“Mylo”, “we”) is an accounting firm based in Ontario. We are responsible for personal information under our control and have designated a Privacy Officer, reachable at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <h2>What we collect on this website</h2>
+  <ul>
+    <li>Information you submit through our forms: name, email, phone, the type of client you are and your message.</li>
+    <li>Calculator inputs, only if you choose to send an estimate with your enquiry. Calculators otherwise run entirely in your browser.</li>
+    <li>Basic, privacy-friendly analytics (pages viewed, referring site, device type) that do not use advertising cookies.</li>
+  </ul>
+  <h2>How we use it</h2>
+  <p>To respond to your enquiry, prepare a proposal, and provide services you engage us for. If you opt in, we send occasional tax reminders and insights in line with Canada’s Anti-Spam Legislation (CASL). You can unsubscribe at any time.</p>
+  <h2>Sharing</h2>
+  <p>We do not sell personal information. We use trusted service providers (for example, form delivery, email, scheduling and practice management software) who process information on our behalf. Some providers may store data outside Canada, where it may be subject to local laws.</p>
+  <h2>Client files</h2>
+  <p>Documents for engagements are exchanged through a secure portal, never through website forms. Client records are kept in line with professional and CRA retention requirements.</p>
+  <h2>Your rights</h2>
+  <p>You may request access to, or correction of, your personal information, or withdraw consent, by emailing <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</Legal>

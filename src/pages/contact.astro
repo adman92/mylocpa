@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { site } from '../config/site';
+const crumbs = [{ name: 'Contact', href: '/contact' }];
+---
+<Base title="Contact Mylo CPA | Book a Free Discovery Call" description="Book a free 20-minute discovery call with Mylo CPA or send us a message. We reply within one business day." breadcrumbs={crumbs}>
+  <section class="page-hero">
+    <div class="wrap grid-c">
+      <div>
+        <Crumbs items={crumbs} />
+        <p class="eyebrow">Contact</p>
+        <h1>Let’s talk.</h1>
+        <p class="lead">Tell us a little about you and we'll come back with next steps and a fixed-fee quote. {site.responsePromise}</p>
+        {site.bookingUrl && <p><a class="btn btn-ink" href={site.bookingUrl} target="_blank" rel="noopener">Pick a time on our calendar <span class="arrow">→</span></a></p>}
+        <ul class="info">
+          <li><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          {site.phone && <li><span>Phone</span><a href={`tel:${site.phone}`}>{site.phone}</a></li>}
+          <li><span>Hours</span>{site.hours}</li>
+          <li><span>Location</span>{site.address.locality}, Ontario. Serving clients across Canada online.</li>
+          <li><span>Languages</span>{site.languages.join(', ')}</li>
+        </ul>
+      </div>
+      <LeadForm heading="Send us a message" />
+    </div>
+  </section>
+</Base>
+<style>
+  .grid-c { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; }
+  @media (max-width: 900px) { .grid-c { grid-template-columns: 1fr; } }
+  .info { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; }
+  .info li { display: grid; gap: 0.1rem; }
+  .info span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+</style>

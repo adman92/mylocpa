@@ -1,0 +1,17 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../config/site';
+---
+<Legal title="Terms of use" description="Terms for using the Mylo CPA website and calculators." updated="December 2026">
+  <blockquote><b>Draft for review.</b> Have these terms reviewed before launch.</blockquote>
+  <h2>General information only</h2>
+  <p>Content and calculators on this website are general information. They are not professional tax, accounting, legal or financial advice, and do not create a client relationship. A client relationship begins only when you and {site.legalName} sign an engagement letter.</p>
+  <h2>Calculators</h2>
+  <p>Calculators provide simplified estimates based on published rates and assumptions stated on each tool. Actual results depend on your full circumstances. Do not make decisions based solely on these estimates.</p>
+  <h2>Pricing</h2>
+  <p>Published prices are starting prices in Canadian dollars, before HST, and may change. Your fee is confirmed in a written proposal.</p>
+  <h2>Services not offered</h2>
+  <p>{site.legalName} does not currently provide audit or review engagements.</p>
+  <h2>Contact</h2>
+  <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+</Legal>

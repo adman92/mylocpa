@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+const crumbs = [{ name: 'About', href: '/about' }];
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: site.founder.name, jobTitle: site.founder.title, worksFor: { '@id': `${site.url}/#organization` }, knowsLanguage: site.languages, ...(site.founder.linkedin ? { sameAs: [site.founder.linkedin] } : {}) };
+const values = [
+  { t: 'Pace', b: 'Fast replies, fast turnarounds, and deadlines met without chasing.' },
+  { t: 'Clarity', b: 'Plain language, fixed fees and reports you can act on.' },
+  { t: 'Confidence', b: 'Senior CPA judgement on every file, backed by deal and financing experience.' },
+  { t: 'Partnership', b: 'We stay in your corner year-round, not just at tax time.' },
+];
+---
+<Base title="About Mylo CPA | A Modern CPA Firm in the GTA" description={`Meet ${site.founder.name}, CPA, founder of Mylo CPA: an accounting firm built for pace and clarity, with experience in tax, M&A, financing and commercial real estate.`} breadcrumbs={crumbs} schema={[person]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <p class="eyebrow">About Mylo</p>
+      <h1>A CPA firm built for the pace of modern business.</h1>
+      <p class="lead">Mylo CPA was founded on a simple idea: business owners and professionals deserve an accountant who is fast, clear and genuinely in their corner.</p>
+    </div>
+  </section>
+  <section class="section-tight white">
+    <div class="wrap founder">
+      <div class="photo" aria-hidden="true"><span>Photo</span></div>
+      <div>
+        <p class="eyebrow">Founder</p>
+        <h2>{site.founder.name}, CPA</h2>
+        <!-- TODO: replace with real bio from resume/LinkedIn -->
+        <p class="lead" style="color:var(--ink)">[Bio placeholder] {site.founder.name} is a Chartered Professional Accountant with a background spanning tax, accounting, mergers and acquisitions, and debt and equity financing.</p>
+        <p>Before founding Mylo CPA, [he/she/they] advised businesses on transactions and capital raises, giving [him/her/them] a rare view of what lenders, investors and buyers look for in a company’s numbers. [Name] is also a registered real estate agent in Ontario with experience in commercial transactions, which makes Mylo a natural fit for real estate professionals and property owners.</p>
+        <p>[Name] serves clients in {site.languages.join(', ')}.</p>
+        {site.founder.linkedin && <p><a href={site.founder.linkedin} rel="noopener" target="_blank">Connect on LinkedIn →</a></p>}
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap">
+      <h2>What we stand for</h2>
+      <div class="grid g4" style="margin-top:1.5rem">{values.map((v) => <div class="card"><h3><span style="color:var(--mint)">//</span> {v.t}</h3><p>{v.b}</p></div>)}</div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .founder { display: grid; grid-template-columns: 340px 1fr; gap: 3rem; align-items: start; }
+  @media (max-width: 860px) { .founder { grid-template-columns: 1fr; } }
+  .photo { aspect-ratio: 4/5; border-radius: var(--radius-lg); background: repeating-linear-gradient(-70deg, var(--ink) 0 26px, var(--ink-2) 26px 40px); display: grid; place-items: center; color: #9fb0c8; }
+</style>

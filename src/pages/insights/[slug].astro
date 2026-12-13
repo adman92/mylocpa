@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import { getCollection, render } from 'astro:content';
+import { site } from '../../config/site';
+import { faqSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('insights');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const d = p.data;
+const fmt = (x: Date) => x.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const crumbs = [{ name: 'Insights', href: '/insights' }, { name: d.title, href: `/insights/${p.id}` }];
+const article = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description,
+  datePublished: d.published.toISOString(), dateModified: (d.updated ?? d.published).toISOString(),
+  author: { '@type': 'Person', name: site.founder.name, jobTitle: site.founder.title, url: `${site.url}/about` },
+  publisher: { '@id': `${site.url}/#organization` }, mainEntityOfPage: `${site.url}/insights/${p.id}`, image: `${site.url}/og.png`,
+};
+---
+<Base title={d.title} description={d.description} ogType="article" breadcrumbs={crumbs} schema={[article, ...(d.faqs.length ? [faqSchema(d.faqs)] : [])]}>
+  <article>
+    <header class="page-hero" style="padding-bottom:1rem">
+      <div class="wrap prose">
+        <Crumbs items={crumbs} />
+        <span class="tag">{d.category}</span>
+        <h1 style="font-size:clamp(2rem,4vw,3rem);margin-top:1rem">{d.title}</h1>
+        <p class="small muted">By <a href="/about">{site.founder.name}, CPA</a> · {fmt(d.updated ?? d.published)}</p>
+        <div class="answer"><p class="small" style="margin:0 0 .4rem;font-weight:700;color:var(--mint-deep)">The short answer</p><p style="margin:0">{d.answer}</p></div>
+      </div>
+    </header>
+    <div class="wrap prose section-tight" style="padding-top:1rem"><Content /></div>
+  </article>
+  {d.faqs.length > 0 && <Faq faqs={d.faqs} />}
+  <CtaBand />
+</Base>
+<style>
+  .answer { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--mint); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-top: 1.5rem; }
+</style>

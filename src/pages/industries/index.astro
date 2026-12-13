@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { industries } from '../../data/industries';
+---
+<Base title="Industries We Serve: Real Estate, Legal, Medical & Restaurants" description="Mylo CPA specialises in accounting and tax for real estate agents, lawyers, physicians and dentists, physiotherapy and health clinics, and restaurants in Ontario." breadcrumbs={[{ name: 'Who we serve', href: '/industries' }]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs items={[{ name: 'Who we serve', href: '/industries' }]} />
+      <p class="eyebrow">Who we serve</p>
+      <h1>Specialists in businesses with a rhythm.</h1>
+      <p class="lead">Repeatable businesses have repeatable tax and accounting needs. Because we focus on a few industries, we know your rules, deductions and deadlines before you tell us.</p>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap grid g2">
+      {industries.map((i) => (
+        <a class="card" href={`/industries/${i.slug}`}>
+          <h2 style="font-size:1.5rem">{i.name}</h2>
+          <p>{i.intro}</p>
+          <span class="more">How we help {i.name.toLowerCase()} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

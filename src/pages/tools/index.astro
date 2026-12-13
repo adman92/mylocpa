@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+const tools = [
+  { slug: 'incorporation-calculator', t: 'Should I incorporate? Calculator', b: 'Compare tax as a sole proprietor vs. a corporation in Ontario, and see how much you could defer.' },
+  { slug: 'ontario-income-tax-calculator', t: 'Ontario income tax calculator 2026', b: 'Estimate federal and Ontario tax, your marginal rate and your take-home income.' },
+  { slug: 'hst-calculator', t: 'HST calculator', b: 'Add or remove HST/GST for Ontario and every other province.' },
+  { slug: 'bookkeeping-quote', t: 'Instant bookkeeping quote', b: 'A price range for bookkeeping, payroll and year-end in about 30 seconds.' },
+];
+const crumbs = [{ name: 'Tools', href: '/tools' }];
+---
+<Base title="Free Ontario Tax & Accounting Calculators" description="Free 2026 calculators from Mylo CPA: Ontario income tax, should I incorporate, HST, and an instant bookkeeping quote." breadcrumbs={crumbs}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <p class="eyebrow">Free tools</p>
+      <h1>Quick answers to common money questions.</h1>
+      <p class="lead">Built by a CPA and updated for 2026. Everything runs in your browser, with no sign-up.</p>
+    </div>
+  </section>
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap grid g2">
+      {tools.map((x) => <a class="card" href={`/tools/${x.slug}`}><h2 style="font-size:1.4rem">{x.t}</h2><p>{x.b}</p><span class="more">Open tool →</span></a>)}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

@@ -1,0 +1,35 @@
+---
+import Base from './Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+import { faqSchema } from '../lib/schema';
+interface Props { title: string; h1: string; description: string; intro: string; slug: string; faqs: { q: string; a: string }[] }
+const { title, h1, description, intro, slug, faqs } = Astro.props;
+const crumbs = [{ name: 'Tools', href: '/tools' }, { name: h1, href: `/tools/${slug}` }];
+const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, url: `${site.url}/tools/${slug}`, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' }, provider: { '@id': `${site.url}/#organization` } };
+---
+<Base title={title} description={description} breadcrumbs={crumbs} schema={[app, faqSchema(faqs)]}>
+  <section class="page-hero" style="padding-bottom:1.5rem">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <p class="eyebrow">Free tool</p>
+      <h1>{h1}</h1>
+      <p class="lead">{intro}</p>
+    </div>
+  </section>
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap tool"><slot /></div>
+    <div class="wrap"><p class="disclaimer">Estimates only, based on published {new Date().getFullYear()} rates and the simplified assumptions shown. Not tax advice. Your inputs stay in your browser unless you choose to send them to us.</p></div>
+  </section>
+  <slot name="after" />
+  <Faq faqs={faqs} />
+  <CtaBand title="Want a CPA to check the numbers?" body="Book a free discovery call and we'll run your real situation, not just an estimate." />
+</Base>
+<style>
+  .tool { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  @media (max-width: 900px) { .tool { grid-template-columns: 1fr; } }
+  .tool :global(form) { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.75rem; }
+  .tool :global(.result) { position: sticky; top: 96px; }
+</style>

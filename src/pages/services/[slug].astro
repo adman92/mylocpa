@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import { services, pillars, type Service } from '../../data/services';
+import { industries } from '../../data/industries';
+import { faqSchema, serviceSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const related = services.filter((x) => x.pillar === s.pillar && x.slug !== s.slug);
+const relInd = industries.filter((i) => i.services.includes(s.slug));
+const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: `/services/${s.slug}` }];
+---
+<Base title={s.metaTitle} description={s.metaDescription} breadcrumbs={crumbs} schema={[serviceSchema({ name: s.name, description: s.metaDescription, slug: s.slug }), faqSchema(s.faqs)]}>
+  <section class="page-hero">
+    <div class="wrap hero">
+      <div>
+        <Crumbs items={crumbs} />
+        <p class="eyebrow">{pillars[s.pillar].name}</p>
+        <h1>{s.name}</h1>
+        <p class="lead">{s.intro}</p>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.75rem">
+          <Cta />
+          <a class="btn btn-ghost" href="/pricing">View pricing</a>
+        </div>
+      </div>
+      <aside class="card side">
+        {s.priceHint && (<><p class="small muted" style="margin:0">Starting at</p><p class="price">{s.priceHint}</p><p class="small muted">Fixed fee, confirmed before we start. Plus HST.</p></>)}
+        <h3 style="margin-top:.5rem">Ideal for</h3>
+        <ul class="checks">{s.idealFor.map((x) => <li>{x}</li>)}</ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-tight white">
+    <div class="wrap">
+      <h2>What’s included</h2>
+      <div class="grid g3" style="margin-top:1.5rem">
+        {s.includes.map((x) => <div class="inc"><span class="slash" aria-hidden="true">//</span>{x}</div>)}
+      </div>
+    </div>
+  </section>
+
+  {relInd.length > 0 && (
+    <section class="section-tight">
+      <div class="wrap">
+        <h2>Popular with</h2>
+        <div class="grid g3" style="margin-top:1.5rem">
+          {relInd.map((i) => <a class="card" href={`/industries/${i.slug}`}><h3>{i.name}</h3><p>{i.short}</p><span class="more">Learn more →</span></a>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Faq faqs={s.faqs} />
+
+  {related.length > 0 && (
+    <section class="section-tight">
+      <div class="wrap">
+        <h2>Related services</h2>
+        <div class="grid g3" style="margin-top:1.5rem">
+          {related.map((r) => <a class="card" href={`/services/${r.slug}`}><h3>{r.name}</h3><p>{r.short}</p><span class="more">Learn more →</span></a>)}
+        </div>
+      </div>
+    </section>
+  )}
+  <CtaBand />
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: start; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+  .hero h1 { max-width: 18ch; }
+  .side { position: sticky; top: 96px; }
+  .price { font-family: var(--font-display); font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; margin: 0.1rem 0 0.25rem; }
+  .inc { display: flex; gap: 0.6rem; padding: 1rem 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+  .slash { color: var(--mint); font-weight: 800; letter-spacing: -0.08em; }
+</style>

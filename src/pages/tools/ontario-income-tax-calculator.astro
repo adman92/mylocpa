@@ -1,0 +1,43 @@
+---
+import Tool from '../../layouts/Tool.astro';
+const faqs = [
+  { q: 'What are the 2026 Ontario tax brackets?', a: 'For 2026, Ontario taxes income at 5.05% up to $53,891, 9.15% up to $107,785, 11.16% up to $150,000, 12.16% up to $220,000, and 13.16% above that, plus the Ontario surtax and Health Premium.' },
+  { q: 'What are the 2026 federal tax brackets?', a: 'For 2026, federal rates are 14% up to $58,523, 20.5% up to $117,045, 26% up to $181,440, 29% up to $258,482, and 33% above that. The lowest rate dropped from 14.5% in 2025 to 14% in 2026.' },
+  { q: 'What is the top marginal tax rate in Ontario?', a: 'The top combined federal and Ontario marginal rate on ordinary income in 2026 is 53.53%, which applies to taxable income above $258,482.' },
+];
+---
+<Tool title="Ontario Income Tax Calculator 2026" h1="Ontario income tax calculator 2026" slug="ontario-income-tax-calculator" description="Free 2026 Ontario income tax calculator: estimate federal and Ontario tax, surtax, health premium, marginal rate and after-tax income." intro="Enter your taxable income to estimate your 2026 federal and Ontario income tax, your marginal rate and what you keep." faqs={faqs}>
+  <form id="calc" onsubmit="return false">
+    <div class="field"><label for="inc">Taxable income (CAD)</label><input id="inc" inputmode="numeric" value="100,000" /></div>
+    <p class="small muted">Taxable income is your total income after deductions such as RRSP and FHSA contributions. This estimate applies only the basic personal amount credit.</p>
+  </form>
+  <div class="result" aria-live="polite">
+    <p class="small" style="color:#b8c3d4;margin:0">Estimated total income tax</p>
+    <p class="big" id="o-total">–</p>
+    <dl>
+      <dt>Federal tax</dt><dd id="o-fed"></dd>
+      <dt>Ontario tax (incl. surtax and health premium)</dt><dd id="o-on"></dd>
+      <dt>After-tax income</dt><dd id="o-after"></dd>
+      <dt>Average tax rate</dt><dd id="o-avg"></dd>
+      <dt>Marginal tax rate</dt><dd id="o-marg"></dd>
+    </dl>
+  </div>
+</Tool>
+<script>
+  import { personalTax, money, pct } from '../../lib/tax';
+  const inc = document.getElementById('inc') as HTMLInputElement;
+  const $ = (id: string) => document.getElementById(id)!;
+  const num = (v: string) => Number(v.replace(/[^0-9.]/g, '')) || 0;
+  function run() {
+    const r = personalTax(num(inc.value));
+    $('o-total').textContent = money(r.total);
+    $('o-fed').textContent = money(r.federal);
+    $('o-on').textContent = money(r.ontario);
+    $('o-after').textContent = money(r.afterTax);
+    $('o-avg').textContent = pct(r.averageRate);
+    $('o-marg').textContent = pct(r.marginalRate);
+  }
+  inc.addEventListener('input', run);
+  inc.addEventListener('blur', () => { inc.value = num(inc.value).toLocaleString('en-CA'); });
+  run();
+</script>

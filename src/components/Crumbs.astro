@@ -1,0 +1,14 @@
+---
+interface Props { items: { name: string; href: string }[] }
+const { items } = Astro.props;
+---
+<nav aria-label="Breadcrumb" class="crumbs small">
+  <a href="/">Home</a>
+  {items.map((it, i) => (<><span aria-hidden="true">/</span>{i === items.length - 1 ? <span aria-current="page">{it.name}</span> : <a href={it.href}>{it.name}</a>}</>))}
+</nav>
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--ink); }
+  :global(.dark) .crumbs, :global(.dark) .crumbs a { color: #9fb0c8; }
+</style>

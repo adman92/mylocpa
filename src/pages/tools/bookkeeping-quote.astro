@@ -1,0 +1,61 @@
+---
+import Tool from '../../layouts/Tool.astro';
+const faqs = [
+  { q: 'How much does bookkeeping cost for a small business in Toronto?', a: 'Published GTA prices for monthly bookkeeping range from about $300 a month for very simple books to $2,000 or more for high-volume businesses. Transaction volume, payroll, number of bank accounts and how up to date your records are drive most of the price.' },
+  { q: 'Is this quote binding?', a: 'No. It is an estimate range. After a short discovery call we send a fixed-fee proposal, which is the price you pay.' },
+];
+---
+<Tool title="Instant Bookkeeping & Accounting Quote | Toronto" h1="Instant bookkeeping quote" slug="bookkeeping-quote" description="Get an instant price range for bookkeeping, payroll, HST and year-end accounting from Mylo CPA. Takes 30 seconds, no sign-up." intro="Answer a few questions and see what your bookkeeping, payroll and year-end could cost with Mylo CPA." faqs={faqs}>
+  <form id="calc" onsubmit="return false">
+    <div class="field"><label for="type">Business type</label>
+      <select id="type"><option value="corp">Incorporated business or professional corporation</option><option value="sole">Sole proprietor / self-employed</option></select></div>
+    <div class="field"><label for="tx">Transactions per month (all bank and card lines)</label>
+      <select id="tx"><option value="0">Under 75</option><option value="1" selected>75–250</option><option value="2">250–500</option><option value="3">500+</option></select></div>
+    <div class="field"><label for="emp">Employees on payroll (including you)</label><input id="emp" type="number" min="0" max="200" value="0" /></div>
+    <div class="field"><label for="behind">Months of books that are behind</label><input id="behind" type="number" min="0" max="60" value="0" /></div>
+    <label class="checkbox"><input id="cfo" type="checkbox" /> <span>I'm interested in fractional CFO support</span></label>
+  </form>
+  <div class="result" aria-live="polite">
+    <p class="small" style="color:#b8c3d4;margin:0">Estimated monthly fee</p>
+    <p class="big" id="o-mo">–</p>
+    <dl>
+      <dt>Bookkeeping and HST</dt><dd id="o-bk"></dd>
+      <dt>Payroll</dt><dd id="o-pay"></dd>
+      <dt>Year-end and tax (annual)</dt><dd id="o-ye"></dd>
+      <dt>Catch-up (one-time)</dt><dd id="o-cu"></dd>
+      <dt>Fractional CFO</dt><dd id="o-cfo"></dd>
+    </dl>
+    <p class="small" style="color:#b8c3d4;margin:1.25rem 0 1rem">Prices in CAD before HST. Your final fixed fee is confirmed after a free call.</p>
+    <button class="btn btn-primary" id="send" type="button">Get my fixed quote <span class="arrow">→</span></button>
+  </div>
+</Tool>
+<script>
+  import { money } from '../../lib/tax';
+  const $ = (id: string) => document.getElementById(id)!;
+  const v = (id: string) => ($(id) as HTMLInputElement).value;
+  const BK = [350, 750, 1100, 1400];
+  let summary = '';
+  function run() {
+    const corp = v('type') === 'corp';
+    const tx = Number(v('tx'));
+    const emp = Math.max(0, Number(v('emp')) || 0);
+    const behind = Math.max(0, Number(v('behind')) || 0);
+    const cfo = ($('cfo') as HTMLInputElement).checked;
+    const bk = BK[tx];
+    const pay = emp > 0 ? 99 + Math.max(0, emp - 5) * 8 : 0;
+    const ye = corp ? 1950 : 395;
+    const cu = behind * Math.round(bk * 0.9);
+    const lo = bk + pay + (cfo ? 2500 : 0);
+    const hi = Math.round(lo * 1.3 / 10) * 10;
+    $('o-mo').textContent = `${money(lo)} – ${money(hi)}`;
+    $('o-bk').textContent = `from ${money(bk)}/mo`;
+    $('o-pay').textContent = pay ? `from ${money(pay)}/mo` : '–';
+    $('o-ye').textContent = `from ${money(ye)}`;
+    $('o-cu').textContent = cu ? `from ${money(cu)}` : '–';
+    $('o-cfo').textContent = cfo ? 'from $2,500/mo' : '–';
+    summary = `Quote tool: ${corp ? 'corporation' : 'sole prop'}, tx tier ${tx}, ${emp} employees, ${behind} months behind, CFO: ${cfo ? 'yes' : 'no'} → ${money(lo)}–${money(hi)}/mo + year-end ${money(ye)}${cu ? `, catch-up ${money(cu)}` : ''}`;
+  }
+  $('calc').addEventListener('input', run);
+  $('send').addEventListener('click', () => { sessionStorage.setItem('mylo_estimate', summary); location.href = '/contact'; });
+  run();
+</script>

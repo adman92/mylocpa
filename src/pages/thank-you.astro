@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+---
+<Base title="Thank you" description="Thanks for contacting Mylo CPA." noindex>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Received</p>
+      <h1>Thanks. We’re on it.</h1>
+      <p class="lead">Your message is in. {site.responsePromise} In the meantime, try one of our free calculators or read our latest insights.</p>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem">
+        {site.bookingUrl && <a class="btn btn-primary" href={site.bookingUrl} target="_blank" rel="noopener">Book your call now →</a>}
+        <a class="btn btn-ink" href="/tools">Free tools</a>
+        <a class="btn btn-ghost" href="/insights">Insights</a>
+      </div>
+    </div>
+  </section>
+</Base>

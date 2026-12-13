@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { pillars, servicesByPillar } from '../../data/services';
+const keys = Object.keys(pillars) as (keyof typeof pillars)[];
+---
+<Base title="Tax, Accounting & Advisory Services in Toronto" description="Personal and corporate tax, bookkeeping, payroll, HST, year-end financial statements, fractional CFO and transaction support from Mylo CPA in the GTA." breadcrumbs={[{ name: 'Services', href: '/services' }]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs items={[{ name: 'Services', href: '/services' }]} />
+      <p class="eyebrow">Services</p>
+      <h1>Everything your finances need, under one roof.</h1>
+      <p class="lead">Tax, accounting and advisory, delivered by a CPA, on fixed fees and modern cloud software.</p>
+    </div>
+  </section>
+  {keys.map((k, idx) => (
+    <section class={`section-tight ${idx % 2 === 0 ? 'white' : ''}`} id={k}>
+      <div class="wrap">
+        <span class="tag">{pillars[k].name}</span>
+        <h2 style="margin-top:.75rem">{pillars[k].tagline}</h2>
+        <p class="lead">{pillars[k].description}</p>
+        <div class="grid g3" style="margin-top:2rem">
+          {servicesByPillar(k).map((s) => (
+            <a class="card" href={`/services/${s.slug}`}>
+              <h3>{s.name}</h3>
+              <p>{s.short}</p>
+              {s.priceHint && <p class="small" style="color:var(--ink);font-weight:600">{s.priceHint}</p>}
+              <span class="more">Learn more →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="card">
+        <h3>Not offered at this time: audit and review engagements</h3>
+        <p>Mylo CPA does not currently provide audits or review engagements. If your lender or investors require them, we'll coordinate with a licensed public accounting firm and keep the rest of your work with us.</p>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

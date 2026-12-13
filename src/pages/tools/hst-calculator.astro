@@ -1,0 +1,45 @@
+---
+import Tool from '../../layouts/Tool.astro';
+const faqs = [
+  { q: 'What is the HST rate in Ontario?', a: 'The HST rate in Ontario is 13%, made up of the 5% federal GST and the 8% provincial portion.' },
+  { q: 'How do I calculate HST backwards from a total?', a: 'Divide the HST-inclusive total by 1.13 to get the pre-tax amount, and subtract that from the total to find the HST. For example, $113 ÷ 1.13 = $100, so the HST is $13.' },
+  { q: 'When do I need to register for HST?', a: 'Once your taxable revenue exceeds $30,000 in a single calendar quarter or over four consecutive calendar quarters, you must register for a GST/HST account with the CRA.' },
+];
+const rates = [
+  ['ON', 'Ontario (HST)', 13], ['NS', 'Nova Scotia (HST)', 14], ['NB', 'New Brunswick (HST)', 15], ['NL', 'Newfoundland and Labrador (HST)', 15], ['PE', 'Prince Edward Island (HST)', 15],
+  ['AB', 'Alberta (GST)', 5], ['BC', 'British Columbia (GST only)', 5], ['MB', 'Manitoba (GST only)', 5], ['QC', 'Quebec (GST only)', 5], ['SK', 'Saskatchewan (GST only)', 5], ['NT', 'Northwest Territories (GST)', 5], ['NU', 'Nunavut (GST)', 5], ['YT', 'Yukon (GST)', 5],
+];
+---
+<Tool title="HST Calculator Ontario (13%) | Add or Remove HST" h1="HST calculator" slug="hst-calculator" description="Free HST calculator for Ontario (13%) and all Canadian provinces. Add HST to a price or work backwards from an HST-inclusive total." intro="Add HST to a price, or remove it from a total, for Ontario or any other province." faqs={faqs}>
+  <form id="calc" onsubmit="return false">
+    <div class="field"><label for="amt">Amount (CAD)</label><input id="amt" inputmode="decimal" value="1,000" /></div>
+    <div class="field"><label for="prov">Province</label><select id="prov">{rates.map(([c, n, r]) => <option value={r} selected={c === 'ON'}>{n} – {r}%</option>)}</select></div>
+    <fieldset class="field" style="border:0;padding:0">
+      <legend class="legend">Calculation</legend>
+      <div class="chips"><label><input type="radio" name="mode" value="add" checked /> Add tax to amount</label><label><input type="radio" name="mode" value="remove" /> Remove tax from total</label></div>
+    </fieldset>
+    <p class="small muted">PST, QST and RST in BC, Manitoba, Quebec and Saskatchewan are not included.</p>
+  </form>
+  <div class="result" aria-live="polite">
+    <p class="small" style="color:#b8c3d4;margin:0" id="o-label">Total including tax</p>
+    <p class="big" id="o-main">–</p>
+    <dl><dt>Amount before tax</dt><dd id="o-pre"></dd><dt>Tax</dt><dd id="o-tax"></dd><dt>Total</dt><dd id="o-tot"></dd></dl>
+  </div>
+</Tool>
+<script>
+  const $ = (id: string) => document.getElementById(id)!;
+  const amt = $('amt') as HTMLInputElement, prov = $('prov') as HTMLSelectElement;
+  const f = (n: number) => n.toLocaleString('en-CA', { style: 'currency', currency: 'CAD' });
+  function run() {
+    const a = Number(amt.value.replace(/[^0-9.]/g, '')) || 0;
+    const r = Number(prov.value) / 100;
+    const add = (document.querySelector('input[name=mode]:checked') as HTMLInputElement).value === 'add';
+    const pre = add ? a : a / (1 + r);
+    const tax = pre * r;
+    $('o-pre').textContent = f(pre); $('o-tax').textContent = f(tax); $('o-tot').textContent = f(pre + tax);
+    $('o-label').textContent = add ? 'Total including tax' : 'Amount before tax';
+    $('o-main').textContent = f(add ? pre + tax : pre);
+  }
+  document.getElementById('calc')!.addEventListener('input', run);
+  run();
+</script>

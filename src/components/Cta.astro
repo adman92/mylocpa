@@ -1,0 +1,10 @@
+---
+import { site } from '../config/site';
+interface Props { label?: string; variant?: 'primary' | 'ink' | 'ghost'; small?: boolean }
+const { label = 'Book a free discovery call', variant = 'primary' } = Astro.props;
+const href = site.bookingUrl || '/contact';
+const external = !!site.bookingUrl;
+---
+<a class={`btn btn-${variant}`} href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})} data-cta="book">
+  {label} <span class="arrow" aria-hidden="true">→</span>
+</a>
