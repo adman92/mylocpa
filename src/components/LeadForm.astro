@@ -9,7 +9,7 @@ const interests = ['Personal tax', 'Corporate tax', 'Bookkeeping', 'Payroll', 'H
   <input type="hidden" name="access_key" value={site.web3formsKey} />
   <input type="hidden" name="subject" value="New enquiry from mylocpa.ca" />
   <input type="hidden" name="from_name" value="Mylo CPA website" />
-  <input type="hidden" name="page" value={Astro.url.pathname} />
+  <input type="hidden" name="page" value={Astro.url.pathname.replace(/\.html$/, '')} />
   <input type="hidden" name="estimate" value="" />
   <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" />
 

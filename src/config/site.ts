@@ -6,7 +6,9 @@
 export const site = {
   name: 'Mylo CPA',
   legalName: 'Mylo CPA', // TODO: confirm final name once CPA Ontario approves it (e.g. "Mylo CPA Professional Corporation")
-  url: 'https://mylocpa.ca', // TODO: update when the domain is registered
+  url: 'https://mylocpa.adilmansoor92.workers.dev', // TODO: change to https://mylocpa.ca once the domain is connected
+  // Keep false until the placeholder bio/details are replaced. While false, search engines are asked not to index the site.
+  launched: false,
   tagline: 'Accounting that keeps pace.',
   description:
     'Mylo CPA is a CPA-led accounting firm in the Greater Toronto Area offering personal and corporate tax, bookkeeping, payroll, financial statements and fractional CFO advisory for professionals and small businesses across Canada.',

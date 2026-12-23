@@ -14,7 +14,9 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, schema = [], breadcrumbs, ogType = 'website', noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url).href;
+// Clean URLs: drop .html (build.format 'file') and trailing slashes.
+const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/';
+const canonical = new URL(cleanPath, site.url).href;
 const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const ld = [orgSchema(), ...(breadcrumbs ? [breadcrumbSchema([{ name: 'Home', href: '/' }, ...breadcrumbs])] : []), ...schema];
 ---
@@ -26,7 +28,7 @@ const ld = [orgSchema(), ...(breadcrumbs ? [breadcrumbSchema([{ name: 'Home', hr
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || !site.launched) && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0a1a2f" />

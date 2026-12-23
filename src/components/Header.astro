@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Cta from './Cta.astro';
 import { nav } from '../config/site';
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\.html$/, '');
 ---
 <header class="hdr">
   <div class="wrap row">
