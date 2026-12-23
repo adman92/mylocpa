@@ -37,7 +37,7 @@ export const site = {
   // Booking link (create a free Cal.com account and paste the link, e.g. https://cal.com/mylocpa/discovery)
   bookingUrl: '', // TODO
   // Form handling: free key from https://web3forms.com (sends submissions to your email).
-  web3formsKey: '', // TODO
+  web3formsKey: 'c27b3849-31bb-40b5-9c45-4beba3baa82e',
   social: {
     linkedin: '', // TODO
     instagram: '',
