@@ -35,7 +35,7 @@ export const site = {
   hours: 'Mon–Fri, 9am–6pm ET',
   responsePromise: 'We reply within one business day.', // TODO: confirm this is a promise you want to make
   // Booking link (create a free Cal.com account and paste the link, e.g. https://cal.com/mylocpa/discovery)
-  bookingUrl: '', // TODO
+  bookingUrl: 'https://cal.com/mylocpa/consultation',
   // Form handling: free key from https://web3forms.com (sends submissions to your email).
   web3formsKey: 'c27b3849-31bb-40b5-9c45-4beba3baa82e',
   social: {
