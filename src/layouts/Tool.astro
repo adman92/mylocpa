@@ -14,7 +14,6 @@ const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name:
   <section class="page-hero" style="padding-bottom:1.5rem">
     <div class="wrap">
       <Crumbs items={crumbs} />
-      <p class="eyebrow">Free tool</p>
       <h1>{h1}</h1>
       <p class="lead">{intro}</p>
     </div>
@@ -30,6 +29,6 @@ const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name:
 <style>
   .tool { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
   @media (max-width: 900px) { .tool { grid-template-columns: 1fr; } }
-  .tool :global(form) { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.75rem; }
+  .tool :global(form) { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.75rem; }
   .tool :global(.result) { position: sticky; top: 96px; }
 </style>

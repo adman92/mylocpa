@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Cta from './Cta.astro';
-import { nav } from '../config/site';
+import { nav, site } from '../config/site';
 const path = Astro.url.pathname.replace(/\.html$/, '');
 ---
 <header class="hdr">
@@ -10,35 +10,43 @@ const path = Astro.url.pathname.replace(/\.html$/, '');
     <nav aria-label="Main" class="desk">
       {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
     </nav>
-    <div class="desk"><Cta label="Book a call" /></div>
+    <div class="desk right">
+      {site.phone && <a class="tel" href={`tel:${site.phone}`}>{site.phone}</a>}
+      <Cta label={site.bookingUrl ? 'Book a consultation' : 'Contact us'} />
+    </div>
     <details class="mob">
       <summary aria-label="Open menu"><span></span><span></span></summary>
       <nav aria-label="Mobile">
         {nav.map((n) => <a href={n.href}>{n.label}</a>)}
         <a href="/contact">Contact</a>
+        {site.phone && <a href={`tel:${site.phone}`}>Call {site.phone}</a>}
         <Cta />
       </nav>
     </details>
   </div>
 </header>
 <style>
-  .hdr { position: sticky; top: 0; z-index: 50; background: rgb(246 245 241 / 0.85); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 72px; }
+  .hdr { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 76px; }
   .home { text-decoration: none; }
-  nav.desk { display: flex; gap: 0.25rem; }
-  nav.desk a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.96rem; padding: 0.5rem 0.8rem; border-radius: 999px; }
-  nav.desk a:hover, nav.desk a[aria-current] { background: var(--white); }
+  nav.desk { display: flex; gap: 0.1rem; }
+  nav.desk a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.97rem; padding: 0.5rem 0.75rem; border-bottom: 2px solid transparent; }
+  nav.desk a:hover { color: var(--green); }
+  nav.desk a[aria-current] { border-bottom-color: var(--ink); }
+  .right { display: flex; align-items: center; gap: 1.1rem; }
+  .tel { color: var(--ink); font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums; }
+  .right :global(.btn) { padding: 0.8rem 1.1rem; min-height: 44px; }
   .mob { display: none; }
-  @media (max-width: 960px) {
+  @media (max-width: 980px) {
     .desk { display: none !important; }
     .mob { display: block; }
-    .mob summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-content: center; gap: 6px; border-radius: 12px; background: var(--white); border: 1px solid var(--line); }
+    .mob summary { list-style: none; cursor: pointer; width: 46px; height: 46px; display: grid; place-content: center; gap: 6px; border-radius: 6px; border: 1px solid var(--rule); }
     .mob summary::-webkit-details-marker { display: none; }
-    .mob summary span { width: 20px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform 0.2s; }
+    .mob summary span { width: 20px; height: 2px; background: var(--ink); transition: transform 0.2s; }
     .mob[open] summary span:first-child { transform: translateY(4px) rotate(45deg); }
     .mob[open] summary span:last-child { transform: translateY(-4px) rotate(-45deg); }
-    .mob nav { position: absolute; left: 0; right: 0; top: 72px; background: var(--paper); border-bottom: 1px solid var(--line); padding: 1rem 1.25rem 1.5rem; display: grid; gap: 0.25rem; box-shadow: var(--shadow); }
-    .mob nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 550; font-size: 1.1rem; padding: 0.7rem 0.25rem; border-bottom: 1px solid var(--line); }
-    .mob nav .btn { margin-top: 1rem; }
+    .mob nav { position: absolute; left: 0; right: 0; top: 76px; background: #fff; border-bottom: 1px solid var(--rule); padding: 0.75rem 1.25rem 1.5rem; display: grid; box-shadow: 0 12px 24px rgb(15 27 45 / 0.08); }
+    .mob nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 1.1rem; padding: 0.8rem 0.1rem; border-bottom: 1px solid var(--rule); }
+    .mob nav .btn { margin-top: 1.1rem; }
   }
 </style>

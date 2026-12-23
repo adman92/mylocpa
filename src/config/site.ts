@@ -12,12 +12,18 @@ export const site = {
   tagline: 'Accounting that keeps pace.',
   description:
     'Mylo CPA is a CPA-led accounting firm in the Greater Toronto Area offering personal and corporate tax, bookkeeping, payroll, financial statements and fractional CFO advisory for professionals and small businesses across Canada.',
-  email: 'hello@mylocpa.ca', // TODO
+  // Shown publicly only when emailLive is true. hello@mylocpa.ca won't receive mail until the domain is registered.
+  email: 'hello@mylocpa.ca',
+  emailLive: false,
   phone: '', // TODO e.g. '+1-416-000-0000' (leave empty to hide)
   founder: {
-    name: 'Founder Name', // TODO
-    title: 'CPA, Founder',
-    linkedin: '', // TODO
+    name: 'Adil Mansoor',
+    designation: 'CPA, CA',
+    title: 'Founder',
+    since: 2016, // CPA, CA designation year
+    careerStart: 2014,
+    linkedin: 'https://www.linkedin.com/in/adilmansoor1/',
+    photo: '', // TODO: add a headshot at public/adil-mansoor.jpg and set '/adil-mansoor.jpg'
   },
   address: {
     locality: 'Toronto', // TODO: city you register the business in

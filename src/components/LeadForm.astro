@@ -4,7 +4,7 @@ interface Props { compact?: boolean; heading?: string }
 const { compact = false, heading } = Astro.props;
 const interests = ['Personal tax', 'Corporate tax', 'Bookkeeping', 'Payroll', 'HST', 'Year-end statements', 'Tax planning', 'Fractional CFO', 'Transaction support', 'Not sure yet'];
 ---
-<form class="lead-form" id="lead-form" method="POST" action="https://api.web3forms.com/submit" data-key={site.web3formsKey} data-email={site.email}>
+<form class="lead-form" id="lead-form" method="POST" action="https://api.web3forms.com/submit" data-key={site.web3formsKey} data-email={site.emailLive ? site.email : ''}>
   {heading && <h2 class="fh">{heading}</h2>}
   <input type="hidden" name="access_key" value={site.web3formsKey} />
   <input type="hidden" name="subject" value="New enquiry from mylocpa.ca" />
@@ -39,16 +39,16 @@ const interests = ['Personal tax', 'Corporate tax', 'Bookkeeping', 'Payroll', 'H
   <div class="field">
     <label for="lf-msg">Anything we should know? <span class="muted">(optional)</span></label>
     <textarea id="lf-msg" name="message" placeholder="E.g. I'm a real estate agent thinking about a PREC, and my books are a few months behind."></textarea>
-    <p class="small muted" style="margin:0">Please don't include SINs, account numbers or other sensitive details here. We'll send a secure link for documents.</p>
+    <p class="small muted" style="margin:0">Please don't include SINs, account numbers or other sensitive details here. Documents are exchanged securely after you engage us.</p>
   </div>
   <label class="checkbox"><input type="checkbox" name="marketing_consent" value="yes" /> <span>Yes, send me occasional tax deadline reminders and insights from Mylo CPA. You can unsubscribe at any time.</span></label>
   <p class="small muted">By submitting, you agree that we can contact you about your enquiry. See our <a href="/privacy">privacy policy</a>.</p>
-  <button class="btn btn-primary" type="submit">Send my enquiry <span class="arrow" aria-hidden="true">→</span></button>
+  <button class="btn btn-primary" type="submit">Send enquiry</button>
   <p class="status small" role="status" aria-live="polite"></p>
 </form>
 
 <style>
-  .lead-form { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .lead-form { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.25rem); }
   .fh { font-size: 1.5rem; }
   .two { grid-template-columns: 1fr 1fr; gap: 0 1rem; }
   @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
@@ -72,6 +72,10 @@ const interests = ['Personal tax', 'Corporate tax', 'Bookkeeping', 'Payroll', 'H
       data.set('interests', interests);
 
       if (!form.dataset.key) {
+        if (!form.dataset.email) {
+          status.textContent = 'Online enquiries are being connected and will be available shortly. Please check back soon.';
+          return;
+        }
         // Fallback until a Web3Forms key is configured: open the visitor's email app.
         const body = [...data.entries()].filter(([k]) => !['access_key', 'botcheck', 'subject', 'from_name'].includes(k)).map(([k, v]) => `${k}: ${v}`).join('\n');
         location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`;
@@ -86,7 +90,7 @@ const interests = ['Personal tax', 'Corporate tax', 'Bookkeeping', 'Payroll', 'H
         sessionStorage.removeItem('mylo_estimate');
         location.href = '/thank-you';
       } catch {
-        status.textContent = `Something went wrong. Please email us at ${form.dataset.email}.`;
+        status.textContent = form.dataset.email ? `Your message didn't send. Please try again, or email ${form.dataset.email}.` : 'Your message didn\'t send. Please try again in a moment.';
         btn.disabled = false;
       }
     });

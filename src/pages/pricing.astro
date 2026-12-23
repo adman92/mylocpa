@@ -18,10 +18,9 @@ const crumbs = [{ name: 'Pricing', href: '/pricing' }];
   <section class="page-hero">
     <div class="wrap">
       <Crumbs items={crumbs} />
-      <p class="eyebrow">Pricing</p>
       <h1>Clear prices. No surprise invoices.</h1>
       <p class="lead">Where work is repeatable, we publish our starting prices. Every engagement gets a fixed quote before we begin. Prices in CAD, plus HST.</p>
-      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem"><a class="btn btn-ink" href="/tools/bookkeeping-quote">Get an instant quote <span class="arrow">→</span></a><Cta variant="ghost" label="Book a free call" /></div>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem"><a class="btn btn-primary" href="/tools/bookkeeping-quote">Estimate your bookkeeping price</a><Cta variant="ghost" label="Request a free consultation" /></div>
     </div>
   </section>
 
@@ -31,19 +30,18 @@ const crumbs = [{ name: 'Pricing', href: '/pricing' }];
       <div class="grid g3 plans">
         {bookkeepingPlans.map((p) => (
           <div class={`card plan ${p.featured ? 'feat' : ''}`}>
-            {p.featured && <span class="tag" style="align-self:flex-start">Most popular</span>}
-            <h3>{p.name}</h3>
+                        <h3>{p.name}</h3>
             <p>{p.blurb}</p>
             <p class="price"><span class="small muted">from</span> {p.price}<span class="small muted">{p.unit}</span></p>
             <ul class="checks">{p.features.map((f) => <li>{f}</li>)}</ul>
-            <a class={`btn ${p.featured ? 'btn-primary' : 'btn-ink'}`} href="/contact" style="margin-top:auto">Get started</a>
+            <a class={`btn ${p.featured ? 'btn-primary' : 'btn-ghost'}`} href="/contact" style="margin-top:auto">Get started</a>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section-tight white">
+  <section class="section-tight wash">
     <div class="wrap">
       <h2>Tax and compliance</h2>
       <div class="table" role="table" aria-label="Tax and compliance prices">
@@ -66,11 +64,11 @@ const crumbs = [{ name: 'Pricing', href: '/pricing' }];
 </Base>
 <style>
   .plans { margin-top: 1.5rem; }
-  .plan.feat { border: 2px solid var(--mint); box-shadow: var(--shadow); }
-  .price { font-family: var(--font-display); font-size: 2.3rem; font-weight: 700; color: var(--ink) !important; letter-spacing: -0.03em; }
-  .table { margin-top: 1.5rem; border-top: 1px solid var(--line); }
-  .tr { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .plan.feat { border: 1.5px solid var(--ink); }
+  .price { font-family: var(--font-display); font-size: 2.2rem; font-weight: 600; color: var(--ink) !important; font-variant-numeric: tabular-nums; }
+  .table { margin-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .tr { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); align-items: start; }
   .tr p { margin: 0.2rem 0 0; }
-  .amt { font-weight: 700; font-family: var(--font-display); font-size: 1.1rem; white-space: nowrap; text-align: right; }
+  .amt { font-weight: 600; font-family: var(--font-display); font-size: 1.15rem; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
   @media (max-width: 600px) { .tr { grid-template-columns: 1fr; gap: 0.25rem; } .amt { text-align: left; } }
 </style>

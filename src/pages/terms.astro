@@ -13,5 +13,5 @@ import { site } from '../config/site';
   <h2>Services not offered</h2>
   <p>{site.legalName} does not currently provide audit or review engagements.</p>
   <h2>Contact</h2>
-  <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <p>{site.emailLive ? <a href={`mailto:${site.email}`}>{site.email}</a> : <a href="/contact">our contact form</a>}</p>
 </Legal>

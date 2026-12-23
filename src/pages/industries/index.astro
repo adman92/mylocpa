@@ -8,7 +8,6 @@ import { industries } from '../../data/industries';
   <section class="page-hero">
     <div class="wrap">
       <Crumbs items={[{ name: 'Who we serve', href: '/industries' }]} />
-      <p class="eyebrow">Who we serve</p>
       <h1>Specialists in businesses with a rhythm.</h1>
       <p class="lead">Repeatable businesses have repeatable tax and accounting needs. Because we focus on a few industries, we know your rules, deductions and deadlines before you tell us.</p>
     </div>
@@ -19,7 +18,7 @@ import { industries } from '../../data/industries';
         <a class="card" href={`/industries/${i.slug}`}>
           <h2 style="font-size:1.5rem">{i.name}</h2>
           <p>{i.intro}</p>
-          <span class="more">How we help {i.name.toLowerCase()} →</span>
+          <span class="more">How we help {i.name.toLowerCase()}</span>
         </a>
       ))}
     </div>

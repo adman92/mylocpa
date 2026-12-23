@@ -2,49 +2,78 @@
 import Base from '../layouts/Base.astro';
 import Crumbs from '../components/Crumbs.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Portrait from '../components/Portrait.astro';
 import { site } from '../config/site';
+import { timeline, education, boards, years } from '../data/founder';
+const f = site.founder;
+const first = f.name.split(' ')[0];
 const crumbs = [{ name: 'About', href: '/about' }];
-const person = { '@context': 'https://schema.org', '@type': 'Person', name: site.founder.name, jobTitle: site.founder.title, worksFor: { '@id': `${site.url}/#organization` }, knowsLanguage: site.languages, ...(site.founder.linkedin ? { sameAs: [site.founder.linkedin] } : {}) };
-const values = [
-  { t: 'Pace', b: 'Fast replies, fast turnarounds, and deadlines met without chasing.' },
-  { t: 'Clarity', b: 'Plain language, fixed fees and reports you can act on.' },
-  { t: 'Confidence', b: 'Senior CPA judgement on every file, backed by deal and financing experience.' },
-  { t: 'Partnership', b: 'We stay in your corner year-round, not just at tax time.' },
-];
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: f.name, honorificSuffix: f.designation, jobTitle: `${f.title}, Mylo CPA`,
+  worksFor: { '@id': `${site.url}/#organization` }, knowsLanguage: site.languages,
+  alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'University of Toronto' }, { '@type': 'CollegeOrUniversity', name: 'Rotman School of Management' }],
+  hasCredential: [{ '@type': 'EducationalOccupationalCredential', name: 'Chartered Professional Accountant (CPA, CA)', recognizedBy: { '@type': 'Organization', name: 'Chartered Professional Accountants of Ontario' } }],
+  ...(f.linkedin ? { sameAs: [f.linkedin] } : {}),
+};
 ---
-<Base title="About Mylo CPA | A Modern CPA Firm in the GTA" description={`Meet ${site.founder.name}, CPA, founder of Mylo CPA: an accounting firm built for pace and clarity, with experience in tax, M&A, financing and commercial real estate.`} breadcrumbs={crumbs} schema={[person]}>
+<Base title={`About ${f.name}, ${f.designation} | Mylo CPA`} description={`${f.name}, ${f.designation}, founded Mylo CPA after ${years}+ years at Ernst & Young and in senior corporate finance, including five acquisitions from $15M to $135M.`} breadcrumbs={crumbs} schema={[person]}>
   <section class="page-hero">
-    <div class="wrap">
-      <Crumbs items={crumbs} />
-      <p class="eyebrow">About Mylo</p>
-      <h1>A CPA firm built for the pace of modern business.</h1>
-      <p class="lead">Mylo CPA was founded on a simple idea: business owners and professionals deserve an accountant who is fast, clear and genuinely in their corner.</p>
-    </div>
-  </section>
-  <section class="section-tight white">
-    <div class="wrap founder">
-      <div class="photo" aria-hidden="true"><span>Photo</span></div>
+    <div class="wrap top">
       <div>
-        <p class="eyebrow">Founder</p>
-        <h2>{site.founder.name}, CPA</h2>
-        <!-- TODO: replace with real bio from resume/LinkedIn -->
-        <p class="lead" style="color:var(--ink)">[Bio placeholder] {site.founder.name} is a Chartered Professional Accountant with a background spanning tax, accounting, mergers and acquisitions, and debt and equity financing.</p>
-        <p>Before founding Mylo CPA, [he/she/they] advised businesses on transactions and capital raises, giving [him/her/them] a rare view of what lenders, investors and buyers look for in a company’s numbers. [Name] is also a registered real estate agent in Ontario with experience in commercial transactions, which makes Mylo a natural fit for real estate professionals and property owners.</p>
-        <p>[Name] serves clients in {site.languages.join(', ')}.</p>
-        {site.founder.linkedin && <p><a href={site.founder.linkedin} rel="noopener" target="_blank">Connect on LinkedIn →</a></p>}
+        <Crumbs items={crumbs} />
+        <h1>Big Four rigour, with the attention of a firm that knows every client.</h1>
+        <p class="lead">{first} founded Mylo CPA to give professionals and owner-managed businesses the quality of work usually reserved for large companies, with fixed fees and a CPA they can reach directly.</p>
       </div>
+      <div class="pt"><Portrait /></div>
     </div>
   </section>
+
   <section class="section-tight">
-    <div class="wrap">
-      <h2>What we stand for</h2>
-      <div class="grid g4" style="margin-top:1.5rem">{values.map((v) => <div class="card"><h3><span style="color:var(--mint)">//</span> {v.t}</h3><p>{v.b}</p></div>)}</div>
+    <div class="wrap bio">
+      <div class="prose">
+        <h2>{f.name}, {f.designation}</h2>
+        <p>{f.name} is a Chartered Professional Accountant with more than {years} years of experience across public accounting and senior corporate finance.</p>
+        <p>{first} began at Ernst & Young in Toronto, leading audits and SOX compliance programs for publicly listed companies and managing financial due diligence for acquisitions, divestitures and strategic investments.</p>
+        <p>Since 2019, {first} has held senior finance roles at a global engineering and technology firm: first as Finance Director for its $800M Americas business, and now as Head of Strategic Finance and Corporate Development, serving as CFO of a high-growth software business. In those roles {first} has led five acquisitions ranging from $15M to $135M, as well as spin-outs, venture investments, restructurings and debt financing.</p>
+        <p>That experience shapes how Mylo works. Clients get careful, well-documented tax and accounting work, and owners get a CFO’s perspective on pricing, cash flow, financing and growth when they need it.</p>
+        <p>{first} is also a registered real estate agent in Ontario with commercial transaction experience, and serves clients in {site.languages.join(', ')}.</p>
+        {f.linkedin && <p><a href={f.linkedin} rel="noopener" target="_blank">View {first}’s LinkedIn profile</a></p>}
+      </div>
+      <aside>
+        <h3>Credentials</h3>
+        <ul class="ruled small-list">{education.map((e) => <li>{e}</li>)}</ul>
+        <h3 style="margin-top:2rem">Board and other roles</h3>
+        <ul class="ruled small-list">{boards.map((b) => <li>{b}</li>)}</ul>
+      </aside>
     </div>
   </section>
-  <CtaBand />
+
+  <section class="section-tight wash">
+    <div class="wrap">
+      <h2>Career</h2>
+      <ol class="ruled timeline">
+        {timeline.map((t) => (
+          <li><span class="when">{t.when}</span><div><h3>{t.role}</h3><p class="org">{t.org}</p><p class="muted">{t.note}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand title={`Talk to ${first} about your situation.`} />
 </Base>
 <style>
-  .founder { display: grid; grid-template-columns: 340px 1fr; gap: 3rem; align-items: start; }
-  @media (max-width: 860px) { .founder { grid-template-columns: 1fr; } }
-  .photo { aspect-ratio: 4/5; border-radius: var(--radius-lg); background: repeating-linear-gradient(-70deg, var(--ink) 0 26px, var(--ink-2) 26px 40px); display: grid; place-items: center; color: #9fb0c8; }
+  .top { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: end; }
+  .pt { max-width: 340px; justify-self: end; width: 100%; }
+  .bio { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  @media (max-width: 900px) { .top, .bio { grid-template-columns: 1fr; } .pt { justify-self: start; max-width: 300px; } }
+  .bio .prose h2 { margin-top: 0; }
+  aside h3 { font-size: 1.2rem; }
+  .small-list li { padding: 0.75rem 0; font-size: 0.97rem; }
+  .timeline { margin-top: 1.5rem; }
+  .timeline li { display: grid; grid-template-columns: 180px 1fr; gap: 1.5rem; padding: 1.5rem 0; }
+  @media (max-width: 640px) { .timeline li { grid-template-columns: 1fr; gap: 0.25rem; } }
+  .when { font-weight: 600; color: var(--green); font-variant-numeric: tabular-nums; }
+  .timeline h3 { margin: 0; }
+  .org { margin: 0.2rem 0 0.4rem; font-weight: 500; }
+  .timeline p.muted { margin: 0; }
 </style>

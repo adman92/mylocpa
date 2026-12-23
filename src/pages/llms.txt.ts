@@ -14,7 +14,8 @@ export async function GET() {
 
 - Location: ${site.address.locality}, Ontario, Canada (Greater Toronto Area). Serves clients across Canada remotely.
 - Languages: ${site.languages.join(', ')}
-- Contact: ${site.email}${site.phone ? `, ${site.phone}` : ''}
+- Led by: ${site.founder.name}, ${site.founder.designation} (${site.url}/about)
+- Contact: ${site.emailLive ? site.email : `${site.url}/contact`}${site.phone ? `, ${site.phone}` : ''}
 - Book a free discovery call: ${site.bookingUrl || `${u}/contact`}
 - Does not currently provide audit or review engagements.
 

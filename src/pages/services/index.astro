@@ -9,7 +9,6 @@ const keys = Object.keys(pillars) as (keyof typeof pillars)[];
   <section class="page-hero">
     <div class="wrap">
       <Crumbs items={[{ name: 'Services', href: '/services' }]} />
-      <p class="eyebrow">Services</p>
       <h1>Everything your finances need, under one roof.</h1>
       <p class="lead">Tax, accounting and advisory, delivered by a CPA, on fixed fees and modern cloud software.</p>
     </div>
@@ -26,7 +25,7 @@ const keys = Object.keys(pillars) as (keyof typeof pillars)[];
               <h3>{s.name}</h3>
               <p>{s.short}</p>
               {s.priceHint && <p class="small" style="color:var(--ink);font-weight:600">{s.priceHint}</p>}
-              <span class="more">Learn more →</span>
+              <span class="more">Learn more</span>
             </a>
           ))}
         </div>

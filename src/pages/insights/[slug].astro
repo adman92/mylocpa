@@ -19,7 +19,7 @@ const crumbs = [{ name: 'Insights', href: '/insights' }, { name: d.title, href: 
 const article = {
   '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description,
   datePublished: d.published.toISOString(), dateModified: (d.updated ?? d.published).toISOString(),
-  author: { '@type': 'Person', name: site.founder.name, jobTitle: site.founder.title, url: `${site.url}/about` },
+  author: { '@type': 'Person', name: site.founder.name, honorificSuffix: site.founder.designation, jobTitle: 'Founder, Mylo CPA', url: `${site.url}/about`, ...(site.founder.linkedin ? { sameAs: [site.founder.linkedin] } : {}) },
   publisher: { '@id': `${site.url}/#organization` }, mainEntityOfPage: `${site.url}/insights/${p.id}`, image: `${site.url}/og.png`,
 };
 ---
@@ -30,8 +30,8 @@ const article = {
         <Crumbs items={crumbs} />
         <span class="tag">{d.category}</span>
         <h1 style="font-size:clamp(2rem,4vw,3rem);margin-top:1rem">{d.title}</h1>
-        <p class="small muted">By <a href="/about">{site.founder.name}, CPA</a> · {fmt(d.updated ?? d.published)}</p>
-        <div class="answer"><p class="small" style="margin:0 0 .4rem;font-weight:700;color:var(--mint-deep)">The short answer</p><p style="margin:0">{d.answer}</p></div>
+        <p class="small muted">By <a href="/about">{site.founder.name}, {site.founder.designation}</a>. Updated {fmt(d.updated ?? d.published)}.</p>
+        <div class="answer"><p class="small" style="margin:0 0 .4rem;font-weight:700;color:var(--green)">The short answer</p><p style="margin:0">{d.answer}</p></div>
       </div>
     </header>
     <div class="wrap prose section-tight" style="padding-top:1rem"><Content /></div>
@@ -40,5 +40,5 @@ const article = {
   <CtaBand />
 </Base>
 <style>
-  .answer { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--mint); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-top: 1.5rem; }
+  .answer { background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--green); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-top: 1.5rem; }
 </style>

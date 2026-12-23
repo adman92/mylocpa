@@ -21,7 +21,6 @@ const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: `
     <div class="wrap hero">
       <div>
         <Crumbs items={crumbs} />
-        <p class="eyebrow">{pillars[s.pillar].name}</p>
         <h1>{s.name}</h1>
         <p class="lead">{s.intro}</p>
         <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.75rem">
@@ -30,19 +29,17 @@ const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: `
         </div>
       </div>
       <aside class="card side">
-        {s.priceHint && (<><p class="small muted" style="margin:0">Starting at</p><p class="price">{s.priceHint}</p><p class="small muted">Fixed fee, confirmed before we start. Plus HST.</p></>)}
+        {s.priceHint && (<><div class="price">{s.priceHint.startsWith('Quoted') ? s.priceHint : s.priceHint.replace(/^from /, 'From ')}</div><div class="small muted">Fixed fee agreed in writing before work starts. Prices exclude HST.</div><hr class="rule-double" style="margin:1.25rem 0" /></>)}
         <h3 style="margin-top:.5rem">Ideal for</h3>
         <ul class="checks">{s.idealFor.map((x) => <li>{x}</li>)}</ul>
       </aside>
     </div>
   </section>
 
-  <section class="section-tight white">
+  <section class="section-tight wash">
     <div class="wrap">
       <h2>What’s included</h2>
-      <div class="grid g3" style="margin-top:1.5rem">
-        {s.includes.map((x) => <div class="inc"><span class="slash" aria-hidden="true">//</span>{x}</div>)}
-      </div>
+      <ul class="checks inc">{s.includes.map((x) => <li>{x}</li>)}</ul>
     </div>
   </section>
 
@@ -51,7 +48,7 @@ const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: `
       <div class="wrap">
         <h2>Popular with</h2>
         <div class="grid g3" style="margin-top:1.5rem">
-          {relInd.map((i) => <a class="card" href={`/industries/${i.slug}`}><h3>{i.name}</h3><p>{i.short}</p><span class="more">Learn more →</span></a>)}
+          {relInd.map((i) => <a class="card" href={`/industries/${i.slug}`}><h3>{i.name}</h3><p>{i.short}</p><span class="more">Learn more</span></a>)}
         </div>
       </div>
     </section>
@@ -64,7 +61,7 @@ const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: `
       <div class="wrap">
         <h2>Related services</h2>
         <div class="grid g3" style="margin-top:1.5rem">
-          {related.map((r) => <a class="card" href={`/services/${r.slug}`}><h3>{r.name}</h3><p>{r.short}</p><span class="more">Learn more →</span></a>)}
+          {related.map((r) => <a class="card" href={`/services/${r.slug}`}><h3>{r.name}</h3><p>{r.short}</p><span class="more">Learn more</span></a>)}
         </div>
       </div>
     </section>
@@ -76,7 +73,6 @@ const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: `
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
   .hero h1 { max-width: 18ch; }
   .side { position: sticky; top: 96px; }
-  .price { font-family: var(--font-display); font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; margin: 0.1rem 0 0.25rem; }
-  .inc { display: flex; gap: 0.6rem; padding: 1rem 0; border-bottom: 1px solid var(--line); font-weight: 500; }
-  .slash { color: var(--mint); font-weight: 800; letter-spacing: -0.08em; }
+  .price { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--ink); line-height: 1.15; margin-bottom: 0.35rem; }
+  .inc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0.9rem 2.5rem; margin-top: 1.5rem; }
 </style>

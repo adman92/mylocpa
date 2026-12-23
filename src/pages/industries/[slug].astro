@@ -19,13 +19,12 @@ const crumbs = [{ name: 'Who we serve', href: '/industries' }, { name: i.name, h
   <section class="page-hero">
     <div class="wrap">
       <Crumbs items={crumbs} />
-      <p class="eyebrow">Accounting for {i.name.toLowerCase()}</p>
       <h1>{i.name}</h1>
       <p class="lead">{i.intro}</p>
       <div style="margin-top:1.75rem"><Cta /></div>
     </div>
   </section>
-  <section class="section-tight white">
+  <section class="section-tight wash">
     <div class="wrap">
       <h2>What we solve for you</h2>
       <div class="grid g2" style="margin-top:1.5rem">
@@ -37,7 +36,7 @@ const crumbs = [{ name: 'Who we serve', href: '/industries' }, { name: i.name, h
     <div class="wrap">
       <h2>Services {i.name.toLowerCase()} use most</h2>
       <div class="grid g3" style="margin-top:1.5rem">
-        {svc.map((s) => <a class="card" href={`/services/${s.slug}`}><h3>{s.name}</h3><p>{s.short}</p>{s.priceHint && <p class="small" style="color:var(--ink);font-weight:600">{s.priceHint}</p>}<span class="more">Learn more →</span></a>)}
+        {svc.map((s) => <a class="card" href={`/services/${s.slug}`}><h3>{s.name}</h3><p>{s.short}</p>{s.priceHint && <p class="small" style="color:var(--ink);font-weight:600">{s.priceHint}</p>}<span class="more">Learn more</span></a>)}
       </div>
     </div>
   </section>

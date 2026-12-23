@@ -4,32 +4,42 @@ import Crumbs from '../components/Crumbs.astro';
 import LeadForm from '../components/LeadForm.astro';
 import { site } from '../config/site';
 const crumbs = [{ name: 'Contact', href: '/contact' }];
+const next = [
+  { t: 'We review your enquiry', b: `${site.founder.name}, ${site.founder.designation}, reads every enquiry personally. ${site.responsePromise}` },
+  { t: 'A free 20-minute consultation', b: 'By phone or video, at a time that suits you, to understand what you need.' },
+  { t: 'A written, fixed-fee proposal', b: 'Scope, price and timeline in writing. Nothing starts until you approve it.' },
+];
 ---
-<Base title="Contact Mylo CPA | Book a Free Discovery Call" description="Book a free 20-minute discovery call with Mylo CPA or send us a message. We reply within one business day." breadcrumbs={crumbs}>
-  <section class="page-hero">
+<Base title="Contact Mylo CPA | Request a Free Consultation" description={`Request a free 20-minute consultation with ${site.founder.name}, ${site.founder.designation}, at Mylo CPA. ${site.responsePromise}`} breadcrumbs={crumbs}>
+  <section class="page-hero" style="border:0">
     <div class="wrap grid-c">
       <div>
         <Crumbs items={crumbs} />
-        <p class="eyebrow">Contact</p>
-        <h1>Let’s talk.</h1>
-        <p class="lead">Tell us a little about you and we'll come back with next steps and a fixed-fee quote. {site.responsePromise}</p>
-        {site.bookingUrl && <p><a class="btn btn-ink" href={site.bookingUrl} target="_blank" rel="noopener">Pick a time on our calendar <span class="arrow">→</span></a></p>}
-        <ul class="info">
-          <li><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          {site.phone && <li><span>Phone</span><a href={`tel:${site.phone}`}>{site.phone}</a></li>}
-          <li><span>Hours</span>{site.hours}</li>
-          <li><span>Location</span>{site.address.locality}, Ontario. Serving clients across Canada online.</li>
-          <li><span>Languages</span>{site.languages.join(', ')}</li>
-        </ul>
+        <h1>Request a free consultation.</h1>
+        <p class="lead">Tell us a little about your situation. You'll get a reply, a time to talk, and then a fixed-fee proposal.</p>
+        {site.bookingUrl && <p><a class="btn btn-primary" href={site.bookingUrl} target="_blank" rel="noopener">Choose a time on the calendar</a></p>}
+        <h2 class="h3">What happens next</h2>
+        <ol class="ruled next">{next.map((n, i) => <li><span class="n">{i + 1}</span><div><h4>{n.t}</h4><p class="muted">{n.b}</p></div></li>)}</ol>
+        <dl class="info">
+          {site.emailLive && <><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></>}
+          {site.phone && <><dt>Phone</dt><dd><a href={`tel:${site.phone}`}>{site.phone}</a></dd></>}
+          <dt>Hours</dt><dd>{site.hours}</dd>
+          <dt>Location</dt><dd>{site.address.locality}, Ontario. Clients across Canada are served online.</dd>
+          <dt>Languages</dt><dd>{site.languages.join(', ')}</dd>
+        </dl>
       </div>
-      <LeadForm heading="Send us a message" />
+      <LeadForm heading="Your details" />
     </div>
   </section>
 </Base>
 <style>
-  .grid-c { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; }
+  .grid-c { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   @media (max-width: 900px) { .grid-c { grid-template-columns: 1fr; } }
-  .info { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; }
-  .info li { display: grid; gap: 0.1rem; }
-  .info span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+  .h3 { font-size: 1.3rem; margin-top: 2.25rem; }
+  .next li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.75rem; }
+  .next .n { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; color: var(--green); }
+  .next p { margin: 0; }
+  .info { display: grid; grid-template-columns: 7rem 1fr; gap: 0.6rem 1rem; margin: 2rem 0 0; }
+  .info dt { font-weight: 600; }
+  .info dd { margin: 0; color: var(--muted); }
 </style>

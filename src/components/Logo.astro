@@ -1,20 +1,20 @@
 ---
-// Wordmark: "mylo" + forward double-slash (pace) + "cpa"
+// Mark: a statement-total double rule (reconciled, final). Wordmark: "Mylo" in serif + "CPA".
 interface Props { tone?: 'ink' | 'light'; size?: number }
-const { tone = 'ink', size = 26 } = Astro.props;
+const { tone = 'ink', size = 24 } = Astro.props;
 ---
 <span class={`logo ${tone}`} style={`--s:${size}px`} aria-label="Mylo CPA">
   <span class="mark" aria-hidden="true"><i></i><i></i></span>
-  <span class="word" aria-hidden="true">mylo<b>cpa</b></span>
+  <span class="word" aria-hidden="true">Mylo<b>CPA</b></span>
 </span>
 <style>
-  .logo { display: inline-flex; align-items: center; gap: calc(var(--s) * 0.32); font-family: var(--font-display); font-size: var(--s); line-height: 1; }
-  .mark { width: calc(var(--s) * 1.15); height: calc(var(--s) * 1.15); border-radius: calc(var(--s) * 0.32); background: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--s) * 0.09); }
-  .light .mark { background: var(--mint); }
-  .mark i { width: calc(var(--s) * 0.13); height: calc(var(--s) * 0.58); background: var(--mint); border-radius: 2px; transform: skewX(-20deg); }
+  .logo { display: inline-flex; align-items: center; gap: calc(var(--s) * 0.42); line-height: 1; }
+  .mark { width: calc(var(--s) * 1.2); height: calc(var(--s) * 1.2); border-radius: calc(var(--s) * 0.18); background: var(--ink); display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: calc(var(--s) * 0.13); }
+  .mark i { width: 56%; height: calc(var(--s) * 0.1); background: #fff; border-radius: 1px; }
+  .light .mark { background: #fff; }
   .light .mark i { background: var(--ink); }
-  .word { font-weight: 750; letter-spacing: -0.045em; color: var(--ink); }
-  .light .word { color: var(--white); }
-  .word b { font-weight: 400; letter-spacing: -0.02em; margin-left: 0.12em; color: var(--muted); }
-  .light .word b { color: #9fb0c8; }
+  .word { font-family: var(--font-display); font-weight: 600; font-size: calc(var(--s) * 1.05); letter-spacing: -0.01em; color: var(--ink); }
+  .word b { font-family: var(--font-body); font-weight: 600; font-size: 0.62em; letter-spacing: 0.06em; margin-left: 0.45em; color: var(--green); vertical-align: 0.12em; }
+  .light .word { color: #fff; }
+  .light .word b { color: #9fd3bf; }
 </style>

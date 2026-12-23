@@ -20,7 +20,7 @@ export function orgSchema() {
     areaServed: site.areaServed.map((name) => ({ '@type': name === 'Canada' ? 'Country' : name === 'Ontario' ? 'State' : 'City', name })),
     knowsLanguage: site.languages,
     priceRange: '$$',
-    founder: { '@type': 'Person', name: site.founder.name, jobTitle: site.founder.title, ...(site.founder.linkedin ? { sameAs: [site.founder.linkedin] } : {}) },
+    founder: { '@type': 'Person', name: site.founder.name, honorificSuffix: site.founder.designation, jobTitle: 'Founder', url: `${site.url}/about`, ...(site.founder.linkedin ? { sameAs: [site.founder.linkedin] } : {}) },
     ...(sameAs.length ? { sameAs } : {}),
   };
 }
