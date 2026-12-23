@@ -35,7 +35,7 @@ const f = site.founder;
         <h2 class="h" style="margin-top:1.75rem">Contact</h2>
         <ul>
           {site.emailLive && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
-          {site.phone && <li><a href={`tel:${site.phone}`}>{site.phone}</a></li>}
+          {site.phone && <li><a href={`tel:${site.phoneTel}`}>{site.phone}</a></li>}
           <li class="mut">{site.address.locality}, Ontario</li>
           <li class="mut">{site.hours}</li>
           <li class="mut">Service in {site.languages.join(', ')}</li>

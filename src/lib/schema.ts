@@ -15,12 +15,12 @@ export function orgSchema() {
     image: `${site.url}/og.png`,
     description: site.description,
     email: site.email,
-    ...(site.phone ? { telephone: site.phone } : {}),
+    ...(site.phone ? { telephone: site.phoneTel } : {}),
     address: { '@type': 'PostalAddress', addressLocality: site.address.locality, addressRegion: site.address.region, addressCountry: site.address.country },
     areaServed: site.areaServed.map((name) => ({ '@type': name === 'Canada' ? 'Country' : name === 'Ontario' ? 'State' : 'City', name })),
     knowsLanguage: site.languages,
     priceRange: '$$',
-    founder: { '@type': 'Person', name: site.founder.name, honorificSuffix: site.founder.designation, jobTitle: 'Founder', url: `${site.url}/about`, ...(site.founder.linkedin ? { sameAs: [site.founder.linkedin] } : {}) },
+    founder: { '@type': 'Person', name: site.founder.name, ...(site.founder.photo ? { image: `${site.url}${site.founder.photo}` } : {}), honorificSuffix: site.founder.designation, jobTitle: 'Founder', url: `${site.url}/about`, ...(site.founder.linkedin ? { sameAs: [site.founder.linkedin] } : {}) },
     ...(sameAs.length ? { sameAs } : {}),
   };
 }

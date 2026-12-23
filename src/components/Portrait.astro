@@ -7,7 +7,7 @@ const initials = f.name.split(' ').map((w) => w[0]).join('');
 ---
 <figure class={`portrait ${size}`}>
   {f.photo
-    ? <img src={f.photo} alt={`${f.name}, ${f.designation}`} width="600" height="720" loading="eager" />
+    ? <picture><source srcset={f.photo.replace(/\.jpg$/, '.webp')} type="image/webp" /><img src={f.photo} alt={`${f.name}, ${f.designation}, founder of Mylo CPA`} width="600" height="720" loading="eager" decoding="async" /></picture>
     : <div class="mono" role="img" aria-label={`${f.name}, ${f.designation}`}><span>{initials}</span></div>}
   <figcaption>
     <strong>{f.name}, {f.designation}</strong>
@@ -16,7 +16,8 @@ const initials = f.name.split(' ').map((w) => w[0]).join('');
 </figure>
 <style>
   .portrait { margin: 0; }
-  img, .mono { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; border-radius: var(--radius); background: var(--ink); }
+  picture { display: block; }
+  img, .mono { width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius); background: var(--ink); }
   .mono { display: grid; place-items: center; }
   .mono span { font-family: var(--font-display); font-size: clamp(3.5rem, 8vw, 6rem); font-weight: 500; color: #fff; border-bottom: 6px double #fff; line-height: 1; padding-bottom: 0.08em; }
   figcaption { display: grid; gap: 0.1rem; margin-top: 0.9rem; }

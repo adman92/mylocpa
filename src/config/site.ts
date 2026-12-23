@@ -15,7 +15,8 @@ export const site = {
   // Shown publicly only when emailLive is true. hello@mylocpa.ca won't receive mail until the domain is registered.
   email: 'hello@mylocpa.ca',
   emailLive: false,
-  phone: '', // TODO e.g. '+1-416-000-0000' (leave empty to hide)
+  phone: '647-786-4881', // shown on the site
+  phoneTel: '+16477864881', // used for tap-to-call links
   founder: {
     name: 'Adil Mansoor',
     designation: 'CPA, CA',
@@ -23,7 +24,7 @@ export const site = {
     since: 2016, // CPA, CA designation year
     careerStart: 2014,
     linkedin: 'https://www.linkedin.com/in/adilmansoor1/',
-    photo: '', // TODO: add a headshot at public/adil-mansoor.jpg and set '/adil-mansoor.jpg'
+    photo: '/adil-mansoor.jpg',
   },
   address: {
     locality: 'Toronto', // TODO: city you register the business in

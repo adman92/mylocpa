@@ -10,7 +10,7 @@ const first = f.name.split(' ')[0];
 const crumbs = [{ name: 'About', href: '/about' }];
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: f.name, honorificSuffix: f.designation, jobTitle: `${f.title}, Mylo CPA`,
-  worksFor: { '@id': `${site.url}/#organization` }, knowsLanguage: site.languages,
+  worksFor: { '@id': `${site.url}/#organization` }, ...(f.photo ? { image: `${site.url}${f.photo}` } : {}), ...(site.phone ? { telephone: site.phoneTel } : {}), knowsLanguage: site.languages,
   alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'University of Toronto' }, { '@type': 'CollegeOrUniversity', name: 'Rotman School of Management' }],
   hasCredential: [{ '@type': 'EducationalOccupationalCredential', name: 'Chartered Professional Accountant (CPA, CA)', recognizedBy: { '@type': 'Organization', name: 'Chartered Professional Accountants of Ontario' } }],
   ...(f.linkedin ? { sameAs: [f.linkedin] } : {}),

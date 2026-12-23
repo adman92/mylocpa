@@ -22,7 +22,7 @@ const next = [
         <ol class="ruled next">{next.map((n, i) => <li><span class="n">{i + 1}</span><div><h4>{n.t}</h4><p class="muted">{n.b}</p></div></li>)}</ol>
         <dl class="info">
           {site.emailLive && <><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></>}
-          {site.phone && <><dt>Phone</dt><dd><a href={`tel:${site.phone}`}>{site.phone}</a></dd></>}
+          {site.phone && <><dt>Phone</dt><dd><a href={`tel:${site.phoneTel}`}>{site.phone}</a></dd></>}
           <dt>Hours</dt><dd>{site.hours}</dd>
           <dt>Location</dt><dd>{site.address.locality}, Ontario. Clients across Canada are served online.</dd>
           <dt>Languages</dt><dd>{site.languages.join(', ')}</dd>
