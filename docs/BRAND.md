@@ -12,7 +12,7 @@
 
 ## Logo
 - **Mark:** a navy square holding a **double rule**, the double underline under a financial statement total. It stands for reconciled, final, correct.
-- **Wordmark:** "Mylo" in Source Serif 4 Semibold, followed by "CPA" in Inter Semibold, in ledger green.
+- **Wordmark:** "Mylo" in Familjen Grotesk Semibold, followed by "CPA" in Inter Semibold, in ledger green.
 - Use the mark alone for profile pictures, favicons and app icons.
 - Files: `public/logo.png` (mark), `public/favicon.svg`, `public/og.png` (social share card).
 
@@ -30,12 +30,13 @@
 Rule of thumb: mostly white, with ink for text and structure. Green is used sparingly. No bright or neon colours.
 
 ## Type
-- **Headings:** Source Serif 4 (600). It carries authority.
+- **Headings:** Familjen Grotesk (650–680), tight tracking. Body stays Inter.
 - **Body:** Inter (400–600). Figures use tabular numerals.
 - Both are free on Google Fonts. Use the same fonts in Canva, proposals and slides.
 
 ## Signature detail
-- The **double rule** (`3px double`): under key figures, between major sections, under the logo initials, and under calculator totals.
+- The **double rule** (`3px double`) appears only under real totals (calculator results, net income on a statement), as it would on a financial statement. Never as decoration between sections.
+- The **route**: one green line through the stops of a client's year, used in the homepage opening and on the share image.
 - Prefer ruled lists and tables to boxes and cards. Avoid decoration that carries no information.
 
 ## Credibility rules
@@ -55,8 +56,8 @@ Rule of thumb: mostly white, with ink for text and structure. Green is used spar
 |---|---|
 | Website | This site |
 | LinkedIn / Instagram profile picture | Your headshot for LinkedIn; the mark for the firm page |
-| LinkedIn banner | White with an ink headline and a double rule (based on `og.png`) |
-| Social posts | White or ink background, a Source Serif headline, green used sparingly. Content series: "60-second tax answer", "Deadline this month", "Industry tip" (real estate, medical, restaurants), calculator results |
+| LinkedIn banner | White with an ink headline and the green route (based on `og.png`) |
+| Social posts | White or ink background, a Familjen Grotesk headline, green used sparingly. Content series: "60-second tax answer", "Deadline this month", "Industry tip" (real estate, medical, restaurants), calculator results |
 | Email signature | Adil Mansoor, CPA, CA, Founder, Mylo CPA, then phone and booking link. Text only |
 | Proposals and engagement letters | Ink cover page, paper interior, same fonts |
 | Invoices / portal / app | Same palette and mark, so the website, app and documents feel like one product |
