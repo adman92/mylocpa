@@ -28,14 +28,16 @@ const path = Astro.url.pathname.replace(/\.html$/, '');
 <style>
   .hdr { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 76px; }
-  .home { text-decoration: none; }
+  .home { text-decoration: none; display: block; flex: none; padding: 18px 0; }
   nav.desk { display: flex; gap: 0.1rem; }
-  nav.desk a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.97rem; padding: 0.5rem 0.75rem; border-bottom: 2px solid transparent; }
+  nav.desk a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.97rem; padding: 0.5rem 0.75rem; white-space: nowrap; border-bottom: 2px solid transparent; }
   nav.desk a:hover { color: var(--green); }
   nav.desk a[aria-current] { border-bottom-color: var(--ink); }
   .right { display: flex; align-items: center; gap: 1.1rem; }
   .tel { color: var(--ink); font-weight: 600; text-decoration: none; }
-  .right :global(.btn) { padding: 0.8rem 1.1rem; min-height: 44px; }
+  .right :global(.btn) { padding: 0.8rem 1.1rem; min-height: 44px; white-space: nowrap; }
+  .tel { white-space: nowrap; }
+  @media (max-width: 1240px) { .tel { display: none; } nav.desk a { padding: 0.5rem 0.55rem; } }
   .mob { display: none; }
   @media (max-width: 980px) {
     .desk { display: none !important; }

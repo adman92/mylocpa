@@ -11,7 +11,7 @@ const f = site.founder;
   <div class="wrap">
     <div class="top">
       <div class="brand">
-        <Logo tone="light" />
+        <Logo onDark footer />
         <p class="mut">CPA-led tax, accounting and advisory for professionals and owner-managed businesses in the Greater Toronto Area and across Canada.</p>
         <p class="mut small">Led by {f.name}, {f.designation}, a member of Chartered Professional Accountants of Ontario since {f.since}.{f.linkedin && <> <a href={f.linkedin} rel="noopener" target="_blank">LinkedIn profile</a></>}</p>
       </div>
@@ -56,7 +56,7 @@ const f = site.founder;
   @media (max-width: 860px) { .top { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
   @media (max-width: 480px) { .top { grid-template-columns: 1fr; } }
   .mut { color: #aab4c3; }
-  .brand p { margin-top: 1rem; max-width: 38ch; }
+  .brand p { margin-top: 1.25rem; max-width: 38ch; }
   .h { font: 600 0.95rem/1.4 var(--font-body); color: #fff; margin-bottom: 0.9rem; letter-spacing: 0; }
   ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; font-size: 0.95rem; }
   .ftr a { color: #dfe4ea !important; text-decoration: none; }

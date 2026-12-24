@@ -11,8 +11,9 @@
 - The firm name is pending CPA Ontario approval. Don't print signage or business cards until it's approved.
 
 ## Logo
-- **Mark:** a navy square holding a **double rule**, the double underline under a financial statement total. It stands for reconciled, final, correct.
-- **Wordmark:** "Mylo" in Familjen Grotesk Semibold, followed by "CPA" in Inter Semibold, in ledger green.
+- **Logo:** the supplied master SVG in `src/assets/mylo-logo.svg` (M mark with a check, and the "Mylo CPA" lettering as outlines). Never redraw it or edit its paths.
+- **Logo colours:** on light backgrounds `#0B1F3F` with accent `#3F78B5`; on navy `#FFFFFF` with accent `#7FB2E5`. Clear space of at least half the logo's height.
+- **Icon:** `public/favicon.svg`, the white M and light-blue check on navy.
 - Use the mark alone for profile pictures, favicons and app icons.
 - Files: `public/logo.png` (mark), `public/favicon.svg`, `public/og.png` (social share card).
 
