@@ -1,0 +1,25 @@
+---
+// Two-column list of links: name, one line, optional price. Never leaves an orphaned box.
+interface Props { items: { href: string; name: string; short?: string; meta?: string }[]; cols?: 1 | 2 }
+const { items, cols = 2 } = Astro.props;
+---
+<ul class={`ll c${cols}`}>
+  {items.map((i) => (
+    <li><a href={i.href}>
+      <span class="n">{i.name}</span>
+      {i.meta && <span class="m">{i.meta}</span>}
+      {i.short && <span class="s">{i.short}</span>}
+    </a></li>
+  ))}
+</ul>
+<style>
+  .ll { list-style: none; margin: 0; padding: 0; display: grid; column-gap: clamp(2rem, 5vw, 4.5rem); }
+  @media (min-width: 761px) { .c2 { grid-template-columns: 1fr 1fr; } }
+  li { border-top: 1px solid var(--rule); }
+  a { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1.25rem; align-items: baseline; padding: 1.15rem 0 1.25rem; height: 100%; align-content: start; color: var(--ink); text-decoration: none; }
+  .n { font-weight: 600; font-size: 1.12rem; letter-spacing: -0.012em; text-decoration: underline transparent; text-underline-offset: 5px; text-decoration-thickness: 1.5px; transition: text-decoration-color 0.2s; }
+  a:hover .n { text-decoration-color: var(--blue-mark); }
+  .m { font-variant-numeric: tabular-nums; color: var(--blue); font-weight: 600; font-size: 0.98rem; }
+  .s { grid-column: 1 / -1; color: var(--muted); font-size: 0.98rem; line-height: 1.5; max-width: 52ch; }
+  @media (max-width: 420px) { .m { text-align: right; max-width: 9.5rem; } }
+</style>

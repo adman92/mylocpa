@@ -17,7 +17,7 @@ const person = {
 };
 ---
 <Base title={`About ${f.name}, ${f.designation} | Mylo CPA`} description={`${f.name}, ${f.designation}, founded Mylo CPA after ${years}+ years at Ernst & Young and in senior corporate finance, including five acquisitions from $15M to $135M.`} breadcrumbs={crumbs} schema={[person]}>
-  <section class="page-hero">
+  <section class="page-hero dark">
     <div class="wrap top">
       <div>
         <Crumbs items={crumbs} />
@@ -63,6 +63,7 @@ const person = {
 </Base>
 <style>
   .top { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: end; }
+  .pt :global(figcaption span) { color: var(--on-dark); }
   .pt { max-width: 340px; justify-self: end; width: 100%; }
   .bio { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
   @media (max-width: 900px) { .top, .bio { grid-template-columns: 1fr; } .pt { justify-self: start; max-width: 300px; } }
@@ -72,7 +73,7 @@ const person = {
   .timeline { margin-top: 1.5rem; }
   .timeline li { display: grid; grid-template-columns: 180px 1fr; gap: 1.5rem; padding: 1.5rem 0; }
   @media (max-width: 640px) { .timeline li { grid-template-columns: 1fr; gap: 0.25rem; } }
-  .when { font-weight: 600; color: var(--green); font-variant-numeric: tabular-nums; }
+  .when { font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
   .timeline h3 { margin: 0; }
   .org { margin: 0.2rem 0 0.4rem; font-weight: 500; }
   .timeline p.muted { margin: 0; }

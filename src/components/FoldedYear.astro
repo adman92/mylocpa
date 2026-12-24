@@ -1,0 +1,111 @@
+---
+// A client's filing year as one sheet of folded paper. The sheet runs on into the page below the hero.
+import { months, who, year } from '../data/year';
+---
+<div class="year" data-who="corp" id="year">
+  <div class="wrap bar">
+    <div class="pick" role="group" aria-label="Show the filing year for">
+      {who.map((w, i) => <button type="button" data-pick={w.id} aria-pressed={i === 0 ? 'true' : 'false'}>{w.label}</button>)}
+    </div>
+    <p class="next" aria-live="polite"></p>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Filing dates by month">
+    <ol>
+      {months.map((name, i) => (
+        <li data-m={i + 1}>
+          <div class="face">
+            <span class="mo">{name}</span>
+            {who.map((w) => (
+              <span class="set" data-for={w.id}>
+                {year[w.id].filter((x) => x.m === i + 1).map((x) => <span class="it" data-d={x.d} data-t={x.t}><b>{x.d}</b>{x.t}</span>)}
+              </span>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>
+<script is:inline>
+  // Start the sheet at the current month, before first paint.
+  (function () {
+    var ol = document.querySelector('#year ol'), m = new Date().getMonth(), i;
+    for (i = 0; i < m; i++) ol.appendChild(ol.firstElementChild);
+    if (m) ol.querySelector('[data-m="1"] .mo').textContent += ' ' + (new Date().getFullYear() + 1);
+  })();
+</script>
+
+<style>
+  @property --fold { syntax: '<angle>'; inherits: true; initial-value: 7deg; }
+  .year { --fold: 7deg; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 2rem; }
+  .pick { display: flex; gap: 0.25rem; padding: 4px; border-radius: var(--radius); background: var(--ink-2); }
+  .pick button { font: 600 0.95rem/1.2 var(--font-body); color: var(--on-dark); background: none; border: 0; border-radius: 4px; padding: 0.65rem 1rem; min-height: 44px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .pick button:hover { color: #fff; }
+  .pick button[aria-pressed='true'] { background: #fff; color: var(--ink); }
+  .next { margin: 0; color: var(--on-dark); font-size: 1rem; }
+  .next :global(b) { color: #fff; font-weight: 600; }
+
+  .scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-top: 34px; margin-bottom: -1px; }
+  .scroll::-webkit-scrollbar { display: none; }
+  .scroll:focus-visible { outline-offset: -4px; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(118px, 1fr)); }
+  li { height: 232px; }
+  /* Neighbouring panels hinge on a shared edge, so the sheet stays continuous at any width or angle. */
+  .face { height: calc(100% + 40px); padding: 1.35rem 0.6rem 0 0.95rem; color: var(--ink); background: #fff; margin-right: -0.5px; }
+  li:nth-child(odd) .face { transform-origin: 0 0; transform: skewY(calc(var(--fold) * -1)); }
+  li:nth-child(even) .face { transform-origin: 100% 0; transform: skewY(var(--fold)); background: linear-gradient(100deg, #b3cce9 0%, #cfe0f2 55%, #dbe8f6 100%); }
+  /* The shaded faces brighten until the sheet is simply the white page */
+  li:nth-child(even) .face::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(to bottom, rgb(255 255 255 / 0), #fff 72%); z-index: -1; }
+  li:nth-child(even) .face { isolation: isolate; }
+  .mo { display: block; font-weight: 600; font-size: 0.98rem; letter-spacing: -0.01em; margin-bottom: 0.9rem; }
+  .set { display: grid; gap: 0.7rem; }
+  .it { display: block; font-size: 0.86rem; line-height: 1.3; color: #33476a; font-weight: 500; }
+  .it b { display: block; font-size: 1.7rem; line-height: 1.05; font-weight: 300; letter-spacing: -0.04em; color: var(--ink); }
+  li :global(.it.up) b { font-weight: 600; color: var(--blue); }
+  .year[data-who='corp'] .set:not([data-for='corp']),
+  .year[data-who='self'] .set:not([data-for='self']),
+  .year[data-who='individual'] .set:not([data-for='individual']) { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .year { animation: unfold 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    @keyframes unfold { from { --fold: 0deg; } }
+    .it { animation: settle 0.45s ease both; }
+    @keyframes settle { from { opacity: 0; transform: translateY(5px); } }
+  }
+  @media (max-width: 640px) {
+    .bar { flex-direction: column; align-items: stretch; }
+    .pick button { flex: 1 1 auto; padding-inline: 0.5rem; font-size: 0.88rem; white-space: nowrap; }
+    ol { grid-template-columns: repeat(12, 136px); }
+    li { height: 218px; }
+  }
+</style>
+
+<script>
+  import { months, who, year, type Who } from '../data/year';
+  const root = document.getElementById('year')!;
+  const line = root.querySelector('.next')!;
+  const scroll = root.querySelector('.scroll') as HTMLElement;
+  // Next date for this client type, moved off weekends as the CRA does.
+  function upcoming(w: Who) {
+    const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const list = [0, 1].flatMap((y) => year[w].map((x) => {
+      const dt = new Date(today.getFullYear() + y, x.m - 1, x.d);
+      while (!x.fixed && dt.getDay() % 6 === 0) dt.setDate(dt.getDate() + 1);
+      return { ...x, dt };
+    }));
+    return list.filter((x) => x.dt >= today).sort((a, b) => +a.dt - +b.dt)[0];
+  }
+  function show(w: Who, move = false) {
+    root.dataset.who = w;
+    root.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === w)));
+    root.querySelectorAll('.up').forEach((e) => e.classList.remove('up'));
+    const n = upcoming(w);
+    const li = root.querySelector<HTMLElement>(`li[data-m="${n.m}"]`)!;
+    li.querySelector(`[data-for="${w}"] [data-d="${n.d}"]`)?.classList.add('up');
+    line.innerHTML = `Next for ${who.find((x) => x.id === w)!.next}: <b>${n.t}, ${months[n.dt.getMonth()]} ${n.dt.getDate()}</b>`;
+    if (scroll.scrollWidth > scroll.clientWidth + 2) scroll.scrollTo({ left: Math.max(0, li.offsetLeft - 20), behavior: move && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+  }
+  root.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => show(b.dataset.pick as Who, true)));
+  show('corp');
+</script>

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import Cta from '../../components/Cta.astro';
+import LinkList from '../../components/LinkList.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Faq from '../../components/Faq.astro';
 import { services, pillars, type Service } from '../../data/services';
@@ -17,7 +18,7 @@ const relInd = industries.filter((i) => i.services.includes(s.slug));
 const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: `/services/${s.slug}` }];
 ---
 <Base title={s.metaTitle} description={s.metaDescription} breadcrumbs={crumbs} schema={[serviceSchema({ name: s.name, description: s.metaDescription, slug: s.slug }), faqSchema(s.faqs)]}>
-  <section class="page-hero">
+  <section class="page-hero dark">
     <div class="wrap hero">
       <div>
         <Crumbs items={crumbs} />
@@ -36,7 +37,7 @@ const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: `
     </div>
   </section>
 
-  <section class="section-tight wash">
+  <section class="section-tight">
     <div class="wrap">
       <h2>What’s included</h2>
       <ul class="checks inc">{s.includes.map((x) => <li>{x}</li>)}</ul>
@@ -47,22 +48,18 @@ const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: `
     <section class="section-tight">
       <div class="wrap">
         <h2>Popular with</h2>
-        <div class="grid g3" style="margin-top:1.5rem">
-          {relInd.map((i) => <a class="card" href={`/industries/${i.slug}`}><h3>{i.name}</h3><p>{i.short}</p><span class="more">Learn more</span></a>)}
-        </div>
+        <LinkList items={relInd.map((i) => ({ href: `/industries/${i.slug}`, name: i.name, short: i.short }))} />
       </div>
     </section>
   )}
 
-  <Faq faqs={s.faqs} />
+  <div class="wash"><Faq faqs={s.faqs} /></div>
 
   {related.length > 0 && (
     <section class="section-tight">
       <div class="wrap">
         <h2>Related services</h2>
-        <div class="grid g3" style="margin-top:1.5rem">
-          {related.map((r) => <a class="card" href={`/services/${r.slug}`}><h3>{r.name}</h3><p>{r.short}</p><span class="more">Learn more</span></a>)}
-        </div>
+        <LinkList items={related.map((r) => ({ href: `/services/${r.slug}`, name: r.name, short: r.short, meta: r.priceHint }))} />
       </div>
     </section>
   )}
@@ -72,7 +69,8 @@ const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: `
   .hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: start; }
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
   .hero h1 { max-width: 18ch; }
-  .side { position: sticky; top: 96px; }
-  .price { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--ink); line-height: 1.15; margin-bottom: 0.35rem; }
+  .side { border: 0; padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .side .checks { margin: 0; }
+  .price { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 300; letter-spacing: -0.05em; color: var(--ink); line-height: 1.1; margin-bottom: 0.35rem; }
   .inc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0.9rem 2.5rem; margin-top: 1.5rem; }
 </style>

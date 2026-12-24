@@ -7,24 +7,32 @@ const posts = (await getCollection('insights')).sort((a, b) => +b.data.published
 const crumbs = [{ name: 'Insights', href: '/insights' }];
 ---
 <Base title="Tax & Accounting Insights for Ontario Businesses" description="Plain-language guides on Canadian tax deadlines, incorporation, salary vs. dividends, HST and accounting for Ontario professionals and small businesses." breadcrumbs={crumbs}>
-  <section class="page-hero">
+  <section class="page-hero dark">
     <div class="wrap">
       <Crumbs items={crumbs} />
       <h1>Straight answers to tax and money questions.</h1>
       <p class="lead">Written by a CPA, in plain language, for Ontario professionals and small business owners.</p>
     </div>
   </section>
-  <section class="section-tight" style="padding-top:0">
-    <div class="wrap grid g3">
+  <section class="section-tight">
+    <div class="wrap">
       {posts.map((p) => (
-        <a class="card" href={`/insights/${p.id}`}>
-          <span class="tag" style="align-self:flex-start;margin-bottom:1rem">{p.data.category}</span>
-          <h2 style="font-size:1.3rem">{p.data.title}</h2>
-          <p>{p.data.description}</p>
-          <span class="more">Read</span>
+        <a class="post" href={`/insights/${p.id}`}>
+          <span class="cat">{p.data.category}<span>{p.data.published.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', timeZone: 'UTC' })}</span></span>
+          <span><h2>{p.data.title}</h2><p>{p.data.description}</p></span>
         </a>
       ))}
     </div>
   </section>
   <CtaBand />
 </Base>
+<style>
+  .post { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 0.5rem clamp(1.5rem, 4vw, 3rem); padding: clamp(1.75rem, 3.5vw, 2.75rem) 0; color: var(--ink); text-decoration: none; }
+  .post + .post { border-top: 1px solid var(--rule); }
+  .post h2 { font-size: clamp(1.5rem, 2.8vw, 2.25rem); max-width: 26ch; margin-bottom: 0.4em; text-decoration: underline transparent; text-underline-offset: 6px; text-decoration-thickness: 1.5px; transition: text-decoration-color 0.2s; }
+  .post:hover h2 { text-decoration-color: var(--blue-mark); }
+  .post p { margin: 0; color: var(--muted); max-width: 64ch; }
+  .cat { font-weight: 600; color: var(--blue); padding-top: 0.5rem; }
+  .cat span { display: block; font-weight: 400; color: var(--muted); }
+  @media (max-width: 700px) { .post { grid-template-columns: 1fr; } .cat { padding: 0; } .cat span { display: inline; margin-left: 0.75rem; } }
+</style>

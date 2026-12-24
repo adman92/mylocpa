@@ -4,7 +4,7 @@ import { site } from '../config/site';
 interface Props { title?: string; body?: string }
 const { title = 'Talk to a CPA about your situation.', body = `A free 20-minute consultation. You'll leave knowing what you need, what it costs, and what happens next. ${site.responsePromise}` } = Astro.props;
 ---
-<section class="band dark">
+<section class="band">
   <div class="wrap inner">
     <div>
       <h2>{title}</h2>
@@ -14,7 +14,8 @@ const { title = 'Talk to a CPA about your situation.', body = `A free 20-minute 
   </div>
 </section>
 <style>
-  .band { padding: clamp(3.5rem, 7vw, 5rem) 0; }
+  .band { background: var(--tint); padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+  .band .lead { color: #36496a; }
   .inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; }
   .inner h2 { margin-bottom: 0.4em; }
   .inner .lead { margin: 0; }

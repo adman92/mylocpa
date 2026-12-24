@@ -4,9 +4,9 @@ interface Props { title: string; description: string; updated: string }
 const { title, description, updated } = Astro.props;
 ---
 <Base title={title} description={description}>
-  <section class="page-hero"><div class="wrap prose">
+  <section class="page-hero dark"><div class="wrap prose">
     <h1>{title}</h1>
-    <p class="muted small">Last updated {updated}</p>
-    <slot />
+    <p class="muted small" style="margin:0">Last updated {updated}</p>
   </div></section>
+  <div class="wrap prose section-tight"><slot /></div>
 </Base>

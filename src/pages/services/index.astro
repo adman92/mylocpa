@@ -1,44 +1,46 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
+import LinkList from '../../components/LinkList.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { pillars, servicesByPillar } from '../../data/services';
 const keys = Object.keys(pillars) as (keyof typeof pillars)[];
 ---
 <Base title="Tax, Accounting & Advisory Services in Toronto" description="Personal and corporate tax, bookkeeping, payroll, HST, year-end financial statements, fractional CFO and transaction support from Mylo CPA in the GTA." breadcrumbs={[{ name: 'Services', href: '/services' }]}>
-  <section class="page-hero">
+  <section class="page-hero dark">
     <div class="wrap">
       <Crumbs items={[{ name: 'Services', href: '/services' }]} />
       <h1>Everything your finances need, under one roof.</h1>
       <p class="lead">Tax, accounting and advisory, delivered by a CPA, on fixed fees and modern cloud software.</p>
     </div>
   </section>
-  {keys.map((k, idx) => (
-    <section class={`section-tight ${idx % 2 === 0 ? 'white' : ''}`} id={k}>
-      <div class="wrap">
-        <span class="tag">{pillars[k].name}</span>
-        <h2 style="margin-top:.75rem">{pillars[k].tagline}</h2>
-        <p class="lead">{pillars[k].description}</p>
-        <div class="grid g3" style="margin-top:2rem">
-          {servicesByPillar(k).map((s) => (
-            <a class="card" href={`/services/${s.slug}`}>
-              <h3>{s.name}</h3>
-              <p>{s.short}</p>
-              {s.priceHint && <p class="small" style="color:var(--ink);font-weight:600">{s.priceHint}</p>}
-              <span class="more">Learn more</span>
-            </a>
-          ))}
+  <div class="wrap body">
+    {keys.map((k) => (
+      <section class="pillar" id={k}>
+        <div class="side">
+          <h2>{pillars[k].name}</h2>
+          <p class="tl">{pillars[k].tagline}</p>
+          <p class="muted">{pillars[k].description}</p>
         </div>
-      </div>
+        <LinkList cols={1} items={servicesByPillar(k).map((s) => ({ href: `/services/${s.slug}`, name: s.name, short: s.short, meta: s.priceHint }))} />
+      </section>
+    ))}
+    <section class="not">
+      <h2 class="h">Not offered at this time: audit and review engagements</h2>
+      <p>Mylo CPA does not currently provide audits or review engagements. If your lender or investors require them, we'll coordinate with a licensed public accounting firm and keep the rest of your work with us.</p>
     </section>
-  ))}
-  <section class="section-tight">
-    <div class="wrap">
-      <div class="card">
-        <h3>Not offered at this time: audit and review engagements</h3>
-        <p>Mylo CPA does not currently provide audits or review engagements. If your lender or investors require them, we'll coordinate with a licensed public accounting firm and keep the rest of your work with us.</p>
-      </div>
-    </div>
-  </section>
+  </div>
   <CtaBand />
 </Base>
+<style>
+  .body { padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 6rem); }
+  .pillar { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); margin-bottom: clamp(3.5rem, 7vw, 6rem); }
+  .pillar h2 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); margin-bottom: 0.2em; letter-spacing: -0.045em; }
+  .tl { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 0.5rem; }
+  .side .muted { max-width: 40ch; }
+  @media (min-width: 821px) { .side { position: sticky; top: 110px; align-self: start; } }
+  @media (max-width: 820px) { .pillar { grid-template-columns: 1fr; } }
+  .not { background: var(--wash); padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .not .h { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; }
+  .not p { margin: 0; color: var(--muted); max-width: 80ch; }
+</style>

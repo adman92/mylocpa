@@ -5,7 +5,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import { industries } from '../../data/industries';
 ---
 <Base title="Industries We Serve: Real Estate, Legal, Medical & Restaurants" description="Mylo CPA specialises in accounting and tax for real estate agents, lawyers, physicians and dentists, physiotherapy and health clinics, and restaurants in Ontario." breadcrumbs={[{ name: 'Who we serve', href: '/industries' }]}>
-  <section class="page-hero">
+  <section class="page-hero dark">
     <div class="wrap">
       <Crumbs items={[{ name: 'Who we serve', href: '/industries' }]} />
       <h1>Specialists in businesses with a rhythm.</h1>
@@ -13,15 +13,23 @@ import { industries } from '../../data/industries';
     </div>
   </section>
   <section class="section-tight">
-    <div class="wrap grid g2">
+    <div class="wrap">
       {industries.map((i) => (
-        <a class="card" href={`/industries/${i.slug}`}>
-          <h2 style="font-size:1.5rem">{i.name}</h2>
-          <p>{i.intro}</p>
-          <span class="more">How we help {i.name.toLowerCase()}</span>
+        <a class="ind" href={`/industries/${i.slug}`}>
+          <h2>{i.name}</h2>
+          <div><p>{i.intro}</p><span class="more">How we help {i.name.toLowerCase()}</span></div>
         </a>
       ))}
     </div>
   </section>
   <CtaBand />
 </Base>
+<style>
+  .ind { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0.5rem clamp(2rem, 6vw, 5rem); padding: clamp(1.75rem, 3.5vw, 2.75rem) 0; color: var(--ink); text-decoration: none; }
+  .ind + .ind { border-top: 1px solid var(--rule); }
+  .ind h2 { font-size: clamp(1.6rem, 2.8vw, 2.25rem); margin: 0; max-width: 14ch; }
+  .ind p { color: var(--muted); max-width: 62ch; margin-bottom: 0.6rem; }
+  .more { font-weight: 600; color: var(--blue); text-decoration: underline transparent; text-underline-offset: 5px; transition: text-decoration-color 0.2s; }
+  .ind:hover .more { text-decoration-color: var(--blue-mark); }
+  @media (max-width: 760px) { .ind { grid-template-columns: 1fr; } }
+</style>

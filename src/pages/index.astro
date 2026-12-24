@@ -2,46 +2,25 @@
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
 import Faq from '../components/Faq.astro';
+import FoldedYear from '../components/FoldedYear.astro';
 import HeroLedger from '../components/HeroLedger.astro';
+import IndustryPanels from '../components/IndustryPanels.astro';
+import LinkList from '../components/LinkList.astro';
 import { site } from '../config/site';
-import { industries } from '../data/industries';
 import { credentials, years } from '../data/founder';
-import { fixedFees, bookkeepingPlans, advisoryPricing } from '../data/pricing';
+import { pillars, servicesByPillar } from '../data/services';
 import { faqSchema } from '../lib/schema';
 
 const f = site.founder;
 const first = f.name.split(' ')[0];
+const keys = Object.keys(pillars) as (keyof typeof pillars)[];
 
-// The route through a client's year, drawn in one stroke in the opening.
-const route = [
-  { t: 'Free first call' },
-  { t: 'Fixed fee in writing' },
-  { t: 'Books kept monthly' },
-  { t: 'HST filed' },
-  { t: 'Year-end and T2' },
-  { t: 'Your return filed' },
+// Sample report only: illustrative net income, in dollars
+const sample = [
+  { m: 'Jun', v: 14900 }, { m: 'Jul', v: 12100 }, { m: 'Aug', v: 16400 },
+  { m: 'Sep', v: 19800 }, { m: 'Oct', v: 18200 }, { m: 'Nov', v: 22250 },
 ];
-
-const icons: Record<string, string> = {
-  'real-estate-agents': '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
-  lawyers: '<path d="M12 3v18M7 21h10M5 7h14M12 5V3"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
-  'physicians-and-dentists': '<path d="M5 3v6a4 4 0 0 0 8 0V3"/><path d="M9 13v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2"/>',
-  'health-clinics': '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
-  restaurants: '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1.5-3.5 4-3.5 7.5S15 15 17 15"/>',
-  individuals: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-};
-const served = [
-  ...industries.map((i) => ({ href: `/industries/${i.slug}`, name: i.name, short: i.short, icon: icons[i.slug] })),
-  { href: '/services/personal-tax', name: 'Individuals and families', short: 'Employment, investment and rental income, and returns for couples.', icon: icons.individuals },
-];
-
-const prices = [
-  { name: 'Personal tax return', price: fixedFees[0].price, href: '/services/personal-tax' },
-  { name: 'Self-employed or rental return', price: fixedFees[1].price, href: '/services/personal-tax' },
-  { name: 'Monthly bookkeeping', price: `from ${bookkeepingPlans[0].price} a month`, href: '/services/bookkeeping' },
-  { name: 'Corporate year-end (statements and T2)', price: fixedFees.find((x) => x.service.toLowerCase().includes('year-end'))?.price ?? 'from $1,950', href: '/services/corporate-tax' },
-  { name: 'Fractional CFO', price: advisoryPricing[0]?.price ?? 'from $2,500 a month', href: '/services/fractional-cfo' },
-];
+const top = Math.max(...sample.map((x) => x.v));
 
 const faqs = [
   { q: 'What does Mylo CPA do?', a: `Mylo CPA is a CPA-led accounting firm in the Greater Toronto Area, led by ${f.name}, ${f.designation}. It provides personal and corporate tax, bookkeeping, payroll, HST, year-end financial statements and advisory services, including fractional CFO support, for professionals and small businesses across Canada.` },
@@ -56,32 +35,37 @@ const faqs = [
   description={`CPA-led tax, bookkeeping, payroll and fractional CFO services from ${f.name}, ${f.designation}, for real estate agents, lawyers, doctors, clinics, restaurants and small businesses in the GTA and across Canada.`}
   schema={[faqSchema(faqs)]}
 >
-  <!-- 1. Opening: the offer, one paragraph, one action, and the client's year as one route -->
-  <section class="open">
-    <div class="wrap">
-      <div class="open-top">
-        <h1>Tax and books, from first call to filed return.</h1>
-        <div class="open-side">
-          <p>A CPA-led firm for professionals and small corporations in the GTA and across Canada. Fixed fees in writing, and you deal directly with {f.name}, {f.designation}.</p>
-          <Cta />
-        </div>
+  <!-- 1. The offer, and the year it covers -->
+  <section class="open dark">
+    <div class="wrap open-top">
+      <h1>Tax and accounting, looked after all year.</h1>
+      <div class="open-side">
+        <p>A CPA-led firm for professionals and small corporations in the GTA and across Canada. Fixed fees in writing, and you deal directly with {f.name}, {f.designation}.</p>
+        <Cta />
       </div>
+    </div>
+    <FoldedYear />
+  </section>
+  <div class="wrap"><p class="assume">Standard CRA dates. Corporation dates assume a December 31 year-end and quarterly HST. Dates that land on a weekend move to the next business day.</p></div>
 
-      <ol class="route" aria-label="How a year with Mylo CPA works">
-        <svg class="line" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true">
-          <polyline points={route.map((_, i) => `${50 + i * 100},${92 - i * 16.8}`).join(' ')} />
-        </svg>
-        {route.map((s, i) => (
-          <li style={`--i:${i}`}>
-            <span class="dot" aria-hidden="true"></span>
-            <strong>{s.t}</strong>
-          </li>
-        ))}
-      </ol>
+  <!-- 2. Services with starting prices -->
+  <section class="services">
+    <div class="wrap">
+      <h2 class="big">What we do, and what it starts at.</h2>
+      {keys.map((k) => (
+        <div class="pillar">
+          <div>
+            <h3>{pillars[k].name}</h3>
+            <p>{pillars[k].description}</p>
+          </div>
+          <LinkList cols={1} items={servicesByPillar(k).map((s) => ({ href: `/services/${s.slug}`, name: s.name, meta: s.priceHint }))} />
+        </div>
+      ))}
+      <p class="after">You get a fixed fee in writing before any work starts. Prices exclude HST. <a href="/pricing">See all pricing</a></p>
     </div>
   </section>
 
-  <!-- 2. Example: a specific starting point and the result to expect -->
+  <!-- 3. A working example -->
   <section class="section wash" id="estimate">
     <div class="wrap">
       <h2 class="h-est">Earning over $150,000? See what incorporating could defer.</h2>
@@ -89,7 +73,7 @@ const faqs = [
     </div>
   </section>
 
-  <!-- 3. Delivery: one complete deliverable, edge to edge -->
+  <!-- 4. A complete deliverable -->
   <section class="deliver dark">
     <div class="wrap deliver-grid">
       <div class="deliver-copy">
@@ -98,63 +82,61 @@ const faqs = [
       </div>
       <figure class="sheet">
         <div class="sheet-head">
-          <div><strong>Monthly report</strong><span>Example clinic, Professional Corporation · November 2026</span></div>
-          <span class="sample">Sample</span>
+          <div><strong>Monthly report</strong><span>Example clinic, November 2026</span></div>
+          <span class="sample">Sample, illustrative figures</span>
         </div>
-        <dl class="sheet-rows">
-          <div><dt>Revenue</dt><dd>$84,200</dd></div>
-          <div><dt>Expenses</dt><dd>($61,950)</dd></div>
-          <div class="sub"><dt>Net income</dt><dd>$22,250</dd></div>
-          <div><dt>HST owing for Q4, due January 31</dt><dd>$6,480</dd></div>
-          <div><dt>Cash in the bank</dt><dd>$48,310</dd></div>
-        </dl>
+        <div class="sheet-body">
+          <dl class="sheet-rows">
+            <div><dt>Revenue</dt><dd>$84,200</dd></div>
+            <div><dt>Expenses</dt><dd>($61,950)</dd></div>
+            <div class="sub"><dt>Net income</dt><dd>$22,250</dd></div>
+            <div><dt>HST set aside for Q4, due January 31</dt><dd>$6,480</dd></div>
+            <div><dt>Cash in the bank</dt><dd>$48,310</dd></div>
+          </dl>
+          <div class="chart" role="img" aria-label={`Sample net income by month: ${sample.map((x) => `${x.m} $${x.v.toLocaleString('en-CA')}`).join(', ')}`}>
+            <p>Net income, last six months</p>
+            <div class="cols" aria-hidden="true">
+              {sample.map((x, i) => <div class={i === sample.length - 1 ? 'now' : ''}><b>{(x.v / 1000).toFixed(1)}k</b><i style={`height:${(x.v / top) * 100}%`}></i><span>{x.m}</span></div>)}
+            </div>
+          </div>
+        </div>
         <div class="sheet-note">
           <strong>Note from your CPA</strong>
-          <p>Two new hires added to payroll this month. The deadline for 2026 RRSP contributions is March 1, 2027. Worth deciding on salary or dividends before then.</p>
+          <p>Two new hires joined payroll this month. If you want a year-end bonus deducted in 2026, let's settle the amount before December 31.</p>
         </div>
-        <figcaption>Illustrative figures. Your report reflects your own books.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 4. Who does the work -->
-  <section class="section">
-    <div class="wrap two">
-      <div>
-        <h2>The CPA you meet is the one who does your work.</h2>
-        <p class="lead">{f.name} spent five years at Ernst & Young in audit and transaction advisory, then {years - 5}+ years in senior corporate finance, including CFO of a high-growth software company.</p>
-        <p class="muted">Your return, your books and your bigger decisions get the same care applied to public companies and multi-million-dollar acquisitions. {first} is also a registered real estate agent in Ontario.</p>
-        <a href="/about">Read {first}'s background</a>
+  <!-- 5. Who does the work -->
+  <section class="who">
+    <div class="wrap">
+      <div class="who-top">
+        <h2 class="big">The CPA you meet is the one who does your work.</h2>
+        <div>
+          <p class="lead">{f.name} spent five years at Ernst & Young in audit and transaction advisory, then {years - 5}+ years in senior corporate finance, including CFO of a high-growth software company.</p>
+          <p class="muted">{first} is also a registered real estate agent in Ontario, and works in {site.languages.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
+          <a href="/about">Read {first}'s background</a>
+        </div>
       </div>
-      <dl class="record">
+      <dl class="figures">
         {credentials.map((c) => <div><dt>{c.k}</dt><dd>{c.v}</dd></div>)}
       </dl>
     </div>
   </section>
 
-  <!-- 5. Who we serve -->
-  <section class="section wash">
-    <div class="wrap">
-      <h2>Built around steady, repeatable businesses.</h2>
-      <ul class="served">
-        {served.map((t) => (
-          <li>
-            <a href={t.href}>
-              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={t.icon} />
-              <span><strong>{t.name}</strong><span>{t.short}</span></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+  <!-- 6. Who we serve -->
+  <section class="serve">
+    <div class="wrap"><h2 class="big">Built around the way your profession earns.</h2></div>
+    <IndustryPanels />
   </section>
 
-  <!-- 6. Scope: what we handle, what you bring -->
+  <!-- 7. Scope -->
   <section class="section">
     <div class="wrap">
       <h2>What we handle, and what you bring.</h2>
       <div class="scope">
-        <div>
+        <div class="we">
           <h3>We handle</h3>
           <ul>
             <li>Bookkeeping, bank and card reconciliations</li>
@@ -175,182 +157,105 @@ const faqs = [
           </ul>
         </div>
       </div>
+      <p class="after">Mylo CPA does not provide audits or review engagements. If a lender or investor asks for one, we'll tell you on the first call and point you to a licensed firm.</p>
     </div>
   </section>
 
-  <!-- 7. Method: one consequential decision and who makes it -->
-  <section class="section wash">
-    <div class="wrap two">
-      <h2>Salary or dividends? You decide, with the numbers in front of you.</h2>
+  <!-- 8. Questions -->
+  <div class="wash"><Faq faqs={faqs} /></div>
+
+  <!-- 9. The call -->
+  <section class="brief">
+    <div class="wrap brief-grid">
       <div>
-        <p class="lead">How an owner pays themselves changes their tax, RRSP room, CPP and how much stays in the company. We model the options side by side for your actual numbers, and explain the trade-offs in plain language. The choice is yours.</p>
-        <p><a href="/insights/salary-vs-dividends-ontario">Read: salary vs dividends in Ontario</a></p>
+        <h2>Book a free 20&#8209;minute call.</h2>
+        <Cta />
+        <p>Or call <a href={`tel:${site.phoneTel}`}>{site.phone}</a>. {site.responsePromise}</p>
       </div>
-    </div>
-  </section>
-
-  <!-- 8. Limits: who needs a different approach -->
-  <section class="section">
-    <div class="wrap">
-      <h2 class="h-long">When we're not the right fit.</h2>
-      <div class="limits">
-        <div>
-          <h3>You need an audit or a review engagement</h3>
-          <p class="muted">Mylo CPA does not provide audits or reviews. If a lender or investor asks for one, we'll tell you on the first call and point you to a licensed firm.</p>
-        </div>
-        <div>
-          <h3>You want the cheapest return possible</h3>
-          <p class="muted">Our prices are fair, not rock-bottom. You're paying for a CPA's review and advice, not just data entry.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. Prices -->
-  <section class="section wash">
-    <div class="wrap two">
       <div>
-        <h2>Starting prices, published.</h2>
-        <p class="muted">Every engagement gets a fixed fee in writing before work starts. Prices exclude HST.</p>
-        <a href="/pricing">See all pricing</a>
-      </div>
-      <ul class="prices">
-        {prices.map((p) => <li><a href={p.href}><span>{p.name}</span><span class="pr">{p.price}</span></a></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <!-- 10. Questions -->
-  <Faq faqs={faqs} />
-
-  <!-- 11. Brief and contact -->
-  <section class="brief dark">
-    <div class="wrap">
-      <h2>Book a free 20-minute call.</h2>
-      <div class="brief-grid">
-        <div>
-          <p class="lead">To make the call useful, have these to hand:</p>
-          <ul class="checks">
-            <li>Your last tax return or notice of assessment</li>
-            <li>How your business is set up: sole proprietor or corporation</li>
-            <li>A rough idea of yearly revenue</li>
-            <li>What you most want sorted out</li>
-          </ul>
-        </div>
-        <div class="brief-act">
-          <Cta />
-          <p>Or call <a href={`tel:${site.phoneTel}`}>{site.phone}</a>. {site.responsePromise}</p>
-        </div>
+        <h3>Handy to have nearby</h3>
+        <ul class="checks">
+          <li>Your last tax return or notice of assessment</li>
+          <li>How your business is set up: sole proprietor or corporation</li>
+          <li>A rough idea of yearly revenue</li>
+          <li>What you most want sorted out</li>
+        </ul>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  /* Opening */
-  .open { padding: clamp(3rem, 7vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem); }
-  .open-top { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); }
-  .open h1 { font-size: clamp(2.5rem, 5.6vw, 5.4rem); line-height: 0.98; letter-spacing: -0.025em; margin: 0; max-width: 16.5ch; text-wrap: balance; }
-  .open-side { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.5rem; }
-  .open-side p { font-size: 1.15rem; color: var(--muted); margin: 0; max-width: 52ch; }
+  .big { font-size: clamp(2.1rem, 4.6vw, 3.75rem); line-height: 1.08; letter-spacing: -0.032em; max-width: 18ch; }
 
-  .route { list-style: none; margin: clamp(3rem, 6vw, 5rem) 0 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: clamp(220px, 24vw, 320px); }
-  .route .line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-  .route polyline { fill: none; stroke: var(--green); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-  .route li { position: relative; }
-  .route .dot { position: absolute; left: 50%; bottom: calc(8% + var(--i) * 16.8%); width: 14px; height: 14px; margin: 0 0 -7px -7px; border-radius: 50%; background: #fff; border: 2.5px solid var(--green); }
-  .route li:last-child .dot { background: var(--green); width: 18px; height: 18px; margin: 0 0 -9px -9px; }
-  .route strong { position: absolute; left: calc(50% - 0.5rem); right: -1rem; }
-  .route strong { top: calc(92% - var(--i) * 16.8% + 16px); font-size: 1.05rem; line-height: 1.25; }
-  @media (prefers-reduced-motion: no-preference) {
-    .route .line { animation: draw 1.6s cubic-bezier(.4, 0, .2, 1) both 0.2s; }
-    .route li { animation: rise 0.5s ease both; animation-delay: calc(0.3s + var(--i) * 0.24s); }
-    @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-    @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
-  }
-  /* Phones: turn the route upright */
-  @media (max-width: 760px) {
-    .route { display: block; height: auto; margin-top: 2.5rem; padding-left: 2rem; }
-    .route .line { display: none; }
-    .route::before { content: ''; position: absolute; left: 6px; top: 10px; bottom: 14px; width: 2.5px; background: var(--green); }
-    .route li { padding: 0 0 1.4rem; }
-    .route .dot { left: -2rem; bottom: auto; top: 5px; margin: 0; }
-    .route li:last-child { padding-bottom: 0; }
-    .route li:last-child .dot { margin: 0 0 0 -2px; }
-    .route strong { position: static; display: block; }
-  }
+  .open { padding-top: clamp(2.5rem, 5vw, 4.5rem); overflow: hidden; }
+  .open-top { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
+  .open h1 { font-size: clamp(2.6rem, 6.3vw, 5.6rem); line-height: 1.02; letter-spacing: -0.038em; margin: 0; max-width: 16ch; }
+  .open-side { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 3rem; }
+  .open-side p { font-size: 1.15rem; color: var(--on-dark); margin: 0; max-width: 54ch; }
+  .assume { font-size: 0.88rem; color: var(--muted); margin: 0.5rem 0 0; max-width: 90ch; }
 
-  .h-est { max-width: 30ch; margin-bottom: clamp(2rem, 4vw, 3rem); }
-  .h-long { max-width: 24ch; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .services { padding: clamp(4rem, 8vw, 7rem) 0; }
+  .pillar { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem clamp(2rem, 6vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .pillar h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 500; letter-spacing: -0.03em; margin-bottom: 0.35em; }
+  .pillar p { color: var(--muted); max-width: 38ch; margin: 0; }
+  @media (max-width: 760px) { .pillar { grid-template-columns: 1fr; } }
+  .after { margin: clamp(2rem, 4vw, 3rem) 0 0; color: var(--muted); max-width: 75ch; }
 
-  /* Delivery */
-  .deliver { padding: clamp(4rem, 8vw, 7rem) 0; overflow: hidden; }
-  .deliver-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .h-est { max-width: 30ch; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+
+  .deliver { padding: clamp(4rem, 8vw, 7.5rem) 0; overflow: hidden; }
+  .deliver-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
   .deliver-copy { min-width: 0; overflow-wrap: break-word; }
-  .deliver-copy p { color: #c3cbd7; font-size: 1.1rem; max-width: 42ch; }
-  .sheet { margin: 0 calc(-1 * max(1.25rem, (100vw - var(--max)) / 2)) 0 0; background: #fff; color: var(--ink); border-radius: 10px 0 0 10px; padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.5); }
-  .sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: start; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
-  .sheet-head strong { display: block; font-family: var(--font-display); font-size: 1.35rem; }
-  .sheet-head span { color: var(--muted); font-size: 0.92rem; }
-  .sheet-head .sample { color: var(--green); font-weight: 600; white-space: nowrap; }
-  .sheet-rows { margin: 0; max-width: 560px; }
-  .sheet-rows div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
+  .deliver-copy p { color: var(--on-dark); font-size: 1.1rem; max-width: 42ch; }
+  .sheet { margin: 0 calc(-1 * max(1.25rem, (100vw - var(--max)) / 2)) 0 0; background: #fff; color: var(--ink); padding: clamp(1.5rem, 3.2vw, 3rem); padding-right: max(clamp(1.5rem, 3.2vw, 3rem), (100vw - var(--max)) / 2); }
+  .sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; align-items: baseline; margin-bottom: 1.5rem; }
+  .sheet-head strong { display: block; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; }
+  .sheet-head span { color: var(--muted); font-size: 0.95rem; }
+  .sheet-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.75rem, 3.5vw, 3rem); }
+  .sheet-rows { margin: 0; }
+  .sheet-rows div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); }
   .sheet-rows dt { color: var(--muted); }
   .sheet-rows dd { margin: 0 0 0 auto; font-weight: 600; font-variant-numeric: tabular-nums; }
   .sheet-rows .sub dt { color: var(--ink); font-weight: 600; }
   .sheet-rows .sub dd { border-bottom: 3px double var(--ink); }
-  .sheet-note { margin-top: 1.25rem; padding: 1rem 1.1rem; background: var(--green-soft); border-radius: 6px; max-width: 560px; }
-  .sheet-note p { margin: 0.25rem 0 0; font-size: 0.97rem; }
-  .sheet figcaption { margin-top: 0.9rem; font-size: 0.85rem; color: var(--muted); }
-  @media (max-width: 900px) {
-    .deliver-grid { grid-template-columns: 1fr; }
-    .sheet { margin-right: -1.25rem; }
-  }
+  .chart { display: flex; flex-direction: column; min-height: 220px; }
+  .chart p { margin: 0 0 0.75rem; padding-top: 0.65rem; color: var(--muted); }
+  .cols { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .cols div { display: grid; grid-template-rows: 1fr auto; text-align: center; font-size: 0.82rem; color: var(--muted); position: relative; }
+  .cols i { align-self: end; background: var(--sky); grid-row: 1; }
+  .cols b { display: none; }
+  .cols span { margin-top: 0.4rem; }
+  .cols .now i { background: var(--ink); }
+  .cols .now span { color: var(--ink); font-weight: 600; }
+  .sheet-note { margin-top: 1.75rem; padding: 1.1rem 1.25rem; background: var(--tint); }
+  .sheet-note p { margin: 0.2rem 0 0; }
+  @media (max-width: 960px) { .deliver-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .sheet-body { grid-template-columns: 1fr; } .chart { min-height: 190px; } }
 
-  /* Two-column text sections */
-  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-  .two .lead { color: var(--ink); }
-  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  .who { padding: clamp(4.5rem, 9vw, 8rem) 0 clamp(4rem, 7vw, 6rem); }
+  .who-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: end; }
+  .who-top h2 { margin: 0; }
+  .who-top .lead { color: var(--ink); }
+  .figures { margin: clamp(3rem, 6vw, 5rem) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, auto)); justify-content: space-between; gap: 2rem 2.5rem; }
+  .figures dt { font-weight: 300; font-size: clamp(1.9rem, 3.4vw, 2.9rem); letter-spacing: -0.05em; line-height: 1.1; white-space: nowrap; }
+  .figures dd { margin: 0.5rem 0 0; color: var(--muted); max-width: 24ch; font-size: 0.98rem; line-height: 1.5; }
+  @media (max-width: 960px) { .who-top { grid-template-columns: 1fr; } .figures { grid-template-columns: 1fr 1fr; justify-content: stretch; } }
+  @media (max-width: 420px) { .figures { grid-template-columns: 1fr; gap: 1.5rem; } }
 
-  .record { margin: 0; border-top: 2px solid var(--ink); }
-  .record div { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
-  .record dt { font-family: var(--font-display); font-weight: 650; font-size: 1.35rem; }
-  .record dd { margin: 0; color: var(--muted); }
-  @media (max-width: 480px) { .record div { grid-template-columns: 1fr; gap: 0.2rem; } }
+  .serve h2 { margin-bottom: clamp(1.5rem, 3vw, 2rem); }
 
-  .served { list-style: none; margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 4rem); border-top: 1px solid var(--rule); }
-  .served li { border-bottom: 1px solid var(--rule); }
-  .served a { display: flex; gap: 1rem; padding: 1.25rem 0; color: var(--ink); text-decoration: none; align-items: start; }
-  .served svg { color: var(--green); flex: none; margin-top: 2px; }
-  .served strong { display: block; font-size: 1.12rem; }
-  .served a > span > span { color: var(--muted); font-size: 0.97rem; }
-  .served a:hover strong { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  @media (max-width: 760px) { .served { grid-template-columns: 1fr; } }
+  .scope { display: grid; grid-template-columns: 1.15fr 1fr; margin-top: clamp(1.75rem, 3vw, 2.5rem); background: var(--wash); }
+  .scope > div { padding: clamp(1.5rem, 3.5vw, 3rem); }
+  .scope .we { background: var(--tint); }
+  .scope h3 { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; }
+  .scope ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.8rem; }
+  @media (max-width: 760px) { .scope { grid-template-columns: 1fr; margin-inline: -1.25rem; } }
 
-  .scope { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 2px solid var(--ink); }
-  .scope > div { padding: 1.5rem clamp(0rem, 3vw, 2.5rem) 0 0; }
-  .scope > div + div { border-left: 1px solid var(--rule); padding-left: clamp(1.25rem, 3vw, 2.5rem); }
-  .scope h3 { font-size: 1.3rem; }
-  .scope ul { margin: 0; padding: 0; list-style: none; }
-  .scope li { padding: 0.65rem 0; border-bottom: 1px solid var(--rule); }
-  .scope li:last-child { border-bottom: 0; }
-  @media (max-width: 760px) { .scope { grid-template-columns: 1fr; } .scope > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); margin-top: 1.5rem; } }
-
-  .limits { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); margin-left: clamp(0rem, 12vw, 12rem); }
-  .limits h3 { font-size: 1.25rem; }
-  @media (max-width: 760px) { .limits { grid-template-columns: 1fr; margin-left: 0; } }
-
-  .prices { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-  .prices a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
-  .prices a:hover span:first-child { text-decoration: underline; text-underline-offset: 4px; }
-  .prices .pr { font-weight: 600; font-variant-numeric: tabular-nums; }
-
-  /* Brief */
-  .brief { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
-  .brief h2 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); max-width: 14ch; }
-  .brief-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: end; }
-  .brief .checks li { color: #dde3ea; }
-  .brief-act p { color: #c3cbd7; margin-top: 1rem; }
-  .brief-act a:not(.btn) { color: #fff; }
+  .brief { background: var(--tint); padding: clamp(4rem, 8vw, 7rem) 0; }
+  .brief-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: end; }
+  .brief h2 { font-size: clamp(2.4rem, 5.6vw, 4.75rem); line-height: 1.02; letter-spacing: -0.038em; max-width: 12ch; margin-bottom: 0.6em; }
+  .brief p { margin: 1.1rem 0 0; color: #36496a; }
+  .brief .checks { margin: 0; }
   @media (max-width: 860px) { .brief-grid { grid-template-columns: 1fr; } }
 </style>

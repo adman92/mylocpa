@@ -11,24 +11,24 @@ const crumbs = [{ name: 'Tools', href: '/tools' }, { name: h1, href: `/tools/${s
 const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, url: `${site.url}/tools/${slug}`, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' }, provider: { '@id': `${site.url}/#organization` } };
 ---
 <Base title={title} description={description} breadcrumbs={crumbs} schema={[app, faqSchema(faqs)]}>
-  <section class="page-hero" style="padding-bottom:1.5rem">
+  <section class="page-hero dark">
     <div class="wrap">
       <Crumbs items={crumbs} />
       <h1>{h1}</h1>
       <p class="lead">{intro}</p>
     </div>
   </section>
-  <section class="section-tight" style="padding-top:0">
+  <section class="section-tight">
     <div class="wrap tool"><slot /></div>
     <div class="wrap"><p class="disclaimer">Estimates only, based on published {new Date().getFullYear()} rates and the simplified assumptions shown. Not tax advice. Your inputs stay in your browser unless you choose to send them to us.</p></div>
   </section>
   <slot name="after" />
-  <Faq faqs={faqs} />
+  <div class="wash"><Faq faqs={faqs} /></div>
   <CtaBand title="Want a CPA to check the numbers?" body="Book a free discovery call and we'll run your real situation, not just an estimate." />
 </Base>
 <style>
   .tool { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
   @media (max-width: 900px) { .tool { grid-template-columns: 1fr; } }
-  .tool :global(form) { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.75rem; }
+  .tool :global(form) { background: var(--wash); padding: clamp(1.5rem, 3vw, 2.25rem); }
   .tool :global(.result) { position: sticky; top: 96px; }
 </style>

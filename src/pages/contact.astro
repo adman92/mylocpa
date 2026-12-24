@@ -11,13 +11,17 @@ const next = [
 ];
 ---
 <Base title="Contact Mylo CPA | Request a Free Consultation" description={`Request a free 20-minute consultation with ${site.founder.name}, ${site.founder.designation}, at Mylo CPA. ${site.responsePromise}`} breadcrumbs={crumbs}>
-  <section class="page-hero" style="border:0">
-    <div class="wrap grid-c">
-      <div>
+  <section class="page-hero dark">
+    <div class="wrap intro">
         <Crumbs items={crumbs} />
         <h1>Request a free consultation.</h1>
         <p class="lead">Tell us a little about your situation. You'll get a reply, a time to talk, and then a fixed-fee proposal.</p>
         {site.bookingUrl && <p><a class="btn btn-primary" href={site.bookingUrl} target="_blank" rel="noopener">Choose a time on the calendar</a></p>}
+    </div>
+  </section>
+  <section class="body">
+    <div class="wrap grid-c">
+      <div>
         <h2 class="h3">What happens next</h2>
         <ol class="ruled next">{next.map((n, i) => <li><span class="n">{i + 1}</span><div><h4>{n.t}</h4><p class="muted">{n.b}</p></div></li>)}</ol>
         <dl class="info">
@@ -33,11 +37,14 @@ const next = [
   </section>
 </Base>
 <style>
-  .grid-c { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-  @media (max-width: 900px) { .grid-c { grid-template-columns: 1fr; } }
-  .h3 { font-size: 1.3rem; margin-top: 2.25rem; }
+  .body { padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(4rem, 8vw, 6rem); }
+  .grid-c { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .h3 { margin-top: 0; }
+  @media (min-width: 1001px) { .intro > :global(*) { max-width: 480px; } .grid-c :global(.lead-form) { margin-top: -340px; position: relative; z-index: 2; box-shadow: 0 30px 60px -30px rgb(11 31 63 / 0.35); } }
+  @media (max-width: 1000px) { .grid-c { grid-template-columns: 1fr; } .grid-c :global(.lead-form) { order: -1; } }
+  .h3 { font-size: 1.5rem; }
   .next li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.75rem; }
-  .next .n { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; color: var(--green); }
+  .next .n { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; color: var(--blue); }
   .next p { margin: 0; }
   .info { display: grid; grid-template-columns: 7rem 1fr; gap: 0.6rem 1rem; margin: 2rem 0 0; }
   .info dt { font-weight: 600; }

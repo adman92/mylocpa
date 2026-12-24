@@ -11,17 +11,24 @@ const tools = [
 const crumbs = [{ name: 'Tools', href: '/tools' }];
 ---
 <Base title="Free Ontario Tax & Accounting Calculators" description="Free 2026 calculators from Mylo CPA: Ontario income tax, should I incorporate, HST, and an instant bookkeeping quote." breadcrumbs={crumbs}>
-  <section class="page-hero">
+  <section class="page-hero dark">
     <div class="wrap">
       <Crumbs items={crumbs} />
       <h1>Quick answers to common money questions.</h1>
       <p class="lead">Built by a CPA and updated for 2026. Everything runs in your browser, with no sign-up.</p>
     </div>
   </section>
-  <section class="section-tight" style="padding-top:0">
-    <div class="wrap grid g2">
+  <section class="section-tight">
+    <div class="wrap grid g2 tools">
       {tools.map((x) => <a class="card" href={`/tools/${x.slug}`}><h2 style="font-size:1.4rem">{x.t}</h2><p>{x.b}</p><span class="more">Open tool</span></a>)}
     </div>
   </section>
   <CtaBand />
 </Base>
+<style>
+  .tools .card { border: 0; background: var(--wash); padding: clamp(1.5rem, 3vw, 2.5rem); min-height: 220px; transition: background 0.2s; }
+  .tools .card:hover { background: var(--tint); }
+  .tools .card:first-child { background: var(--ink-2); color: #fff; }
+  .tools .card:first-child p, .tools .card:first-child .more { color: var(--on-dark); }
+  .tools h2 { font-size: clamp(1.5rem, 2.4vw, 2rem) !important; max-width: 16ch; }
+</style>

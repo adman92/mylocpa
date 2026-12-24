@@ -11,15 +11,20 @@
       <label for="lg-draw"><span>What you pay yourself</span><output id="lg-draw-o">$120,000</output></label>
       <input id="lg-draw" type="range" min="40000" max="250000" step="5000" value="120000" />
     </div>
-    <p class="fn">Estimate only, at 2026 Ontario rates. Assumes you're paid by salary and a corporation costs about $3,000 a year to run. Deferred tax is paid when profits are taken out later.</p>
+    <p class="fn">Estimate only, at 2026 Ontario rates. Assumes you're paid by salary. Deferred tax is paid when profits are taken out later.</p>
   </div>
 
-  <div class="out">
-    <dl class="rows" aria-live="polite">
-      <div><dt>Tax as a sole proprietor</dt><dd id="lg-sole">$89,472</dd></div>
-      <div><dt>Tax if incorporated</dt><dd id="lg-inc">$47,097</dd></div>
-      <div class="tot"><dt>Tax deferred this year</dt><dd><span id="lg-save">$42,375</span></dd></div>
-    </dl>
+  <div class="out" aria-live="polite">
+    <div class="bar">
+      <p><span>Sole proprietor</span><b id="lg-sole">$89,472</b></p>
+      <div class="track"><i id="lg-b1" style="width:35.8%"></i></div>
+    </div>
+    <div class="bar">
+      <p><span>Incorporated</span><b id="lg-inc">$47,097</b></p>
+      <div class="track"><i id="lg-b2" style="width:18.8%"></i><u id="lg-gap" style="width:17%"></u></div>
+    </div>
+    <p class="key">Tax this year as a share of your profit. The incorporated figure includes $3,000 of running costs.</p>
+    <p class="save"><span>Deferred this year</span><strong id="lg-save">$42,375</strong></p>
     <a class="fl" href="/tools/incorporation-calculator">Open the full calculator</a>
   </div>
 </div>
@@ -31,23 +36,27 @@
   .ctl label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-size: 1.05rem; color: var(--muted); margin-bottom: 0.4rem; }
   .ctl output { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; font-size: 1.15rem; }
   input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; background: transparent; padding: 0; border: 0; min-height: 0; cursor: pointer; }
-  input[type=range]::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right, var(--ink) var(--p, 40%), var(--rule) var(--p, 40%)); border-radius: 2px; }
+  input[type=range]::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right, var(--blue-mark) var(--p, 40%), #c3d2e4 var(--p, 40%)); border-radius: 2px; }
   input[type=range]::-moz-range-track { height: 4px; background: var(--rule); border-radius: 2px; }
   input[type=range]::-moz-range-progress { height: 4px; background: var(--ink); border-radius: 2px; }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); margin-top: -10px; box-shadow: 0 1px 3px rgb(15 27 45 / 0.25); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); margin-top: -10px; box-shadow: 0 1px 3px rgb(11 31 63 / 0.25); }
   input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); }
   input[type=range]:focus-visible { outline: none; }
-  input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(14 94 70 / 0.3); }
-  input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgb(14 94 70 / 0.3); }
+  input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(63 120 181 / 0.35); }
+  input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgb(63 120 181 / 0.35); }
   .fn { font-size: 0.9rem; color: var(--muted); margin: 0.5rem 0 0; max-width: 46ch; }
-  .rows { margin: 0; border-top: 2px solid var(--ink); }
-  .rows div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.95rem 0; border-bottom: 1px solid var(--rule); font-size: 1.1rem; }
-  .rows dt { color: var(--muted); }
-  .rows dd { margin: 0 0 0 auto; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .rows .tot { border-bottom: 0; padding-top: 1.25rem; }
-  .rows .tot dt { color: var(--ink); font-weight: 600; }
-  /* Double underline: the accounting mark for a final total */
-  .rows .tot dd span { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.75rem); color: var(--green); border-bottom: 4px double var(--green); line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .bar { margin-bottom: 1.4rem; }
+  .bar p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin: 0 0 0.5rem; }
+  .bar p span { color: var(--muted); font-size: 1.05rem; }
+  .bar p b { font-weight: 600; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .track { display: flex; height: 44px; background: #fff; }
+  .track i { background: var(--ink); transition: width 0.2s ease-out; }
+  .track u { background: var(--sky); transition: width 0.2s ease-out; }
+  .key { font-size: 0.92rem; color: var(--muted); margin: 0; max-width: 48ch; }
+  .save { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin: 1.75rem 0 0; }
+  .save span { font-weight: 600; font-size: 1.1rem; }
+  .save span::before { content: ''; display: inline-block; width: 0.8rem; height: 0.8rem; background: var(--sky); margin-right: 0.6rem; }
+  .save strong { font-weight: 300; font-size: clamp(2.8rem, 6vw, 4.5rem); letter-spacing: -0.055em; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .fl { display: inline-block; margin-top: 1rem; font-weight: 600; }
 </style>
 
@@ -65,7 +74,11 @@
     $('lg-draw-o').textContent = money(draw);
     $('lg-sole').textContent = money(sole);
     $('lg-inc').textContent = money(inc);
-    $('lg-save').textContent = money(Math.max(0, sole - inc));
+    const gap = Math.max(0, sole - inc);
+    $('lg-save').textContent = money(gap);
+    $('lg-b1').style.width = `${(sole / profit) * 100}%`;
+    $('lg-b2').style.width = `${(inc / profit) * 100}%`;
+    $('lg-gap').style.width = `${(gap / profit) * 100}%`;
     fill(p); fill(d);
   }
   p.addEventListener('input', run); d.addEventListener('input', run);

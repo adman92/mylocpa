@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import Cta from '../../components/Cta.astro';
+import LinkList from '../../components/LinkList.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Faq from '../../components/Faq.astro';
 import { industries, type Industry } from '../../data/industries';
@@ -16,7 +17,7 @@ const svc = i.services.map((slug) => services.find((s) => s.slug === slug)!).fil
 const crumbs = [{ name: 'Who we serve', href: '/industries' }, { name: i.name, href: `/industries/${i.slug}` }];
 ---
 <Base title={i.metaTitle} description={i.metaDescription} breadcrumbs={crumbs} schema={[faqSchema(i.faqs)]}>
-  <section class="page-hero">
+  <section class="page-hero dark">
     <div class="wrap">
       <Crumbs items={crumbs} />
       <h1>{i.name}</h1>
@@ -24,22 +25,26 @@ const crumbs = [{ name: 'Who we serve', href: '/industries' }, { name: i.name, h
       <div style="margin-top:1.75rem"><Cta /></div>
     </div>
   </section>
-  <section class="section-tight wash">
+  <section class="section-tight">
     <div class="wrap">
       <h2>What we solve for you</h2>
-      <div class="grid g2" style="margin-top:1.5rem">
-        {i.challenges.map((c) => <div class="card"><h3>{c.title}</h3><p>{c.body}</p></div>)}
+      <div class="solve">
+        {i.challenges.map((c) => <div><h3>{c.title}</h3><p>{c.body}</p></div>)}
       </div>
     </div>
   </section>
   <section class="section-tight">
     <div class="wrap">
       <h2>Services {i.name.toLowerCase()} use most</h2>
-      <div class="grid g3" style="margin-top:1.5rem">
-        {svc.map((s) => <a class="card" href={`/services/${s.slug}`}><h3>{s.name}</h3><p>{s.short}</p>{s.priceHint && <p class="small" style="color:var(--ink);font-weight:600">{s.priceHint}</p>}<span class="more">Learn more</span></a>)}
-      </div>
+      <LinkList items={svc.map((s) => ({ href: `/services/${s.slug}`, name: s.name, short: s.short, meta: s.priceHint }))} />
     </div>
   </section>
-  <Faq faqs={i.faqs} />
+  <div class="wash"><Faq faqs={i.faqs} /></div>
   <CtaBand />
 </Base>
+<style>
+  .solve { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.75rem, 4vw, 3rem) clamp(2rem, 6vw, 5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .solve h3 { font-size: 1.35rem; margin-bottom: 0.3em; }
+  .solve p { margin: 0; color: var(--muted); max-width: 52ch; }
+  @media (max-width: 760px) { .solve { grid-template-columns: 1fr; } }
+</style>

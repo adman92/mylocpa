@@ -25,20 +25,22 @@ const article = {
 ---
 <Base title={d.title} description={d.description} ogType="article" breadcrumbs={crumbs} schema={[article, ...(d.faqs.length ? [faqSchema(d.faqs)] : [])]}>
   <article>
-    <header class="page-hero" style="padding-bottom:1rem">
+    <header class="page-hero dark">
       <div class="wrap prose">
         <Crumbs items={crumbs} />
-        <span class="tag">{d.category}</span>
-        <h1 style="font-size:clamp(2rem,4vw,3rem);margin-top:1rem">{d.title}</h1>
+        <h1 class="ttl">{d.title}</h1>
         <p class="small muted">By <a href="/about">{site.founder.name}, {site.founder.designation}</a>. Updated {fmt(d.updated ?? d.published)}.</p>
-        <div class="answer"><p class="small" style="margin:0 0 .4rem;font-weight:700;color:var(--green)">The short answer</p><p style="margin:0">{d.answer}</p></div>
       </div>
     </header>
-    <div class="wrap prose section-tight" style="padding-top:1rem"><Content /></div>
+    <div class="wrap prose body"><div class="answer"><strong>The short answer</strong><p>{d.answer}</p></div><Content /></div>
   </article>
-  {d.faqs.length > 0 && <Faq faqs={d.faqs} />}
+  {d.faqs.length > 0 && <div class="wash"><Faq faqs={d.faqs} /></div>}
   <CtaBand />
 </Base>
 <style>
-  .answer { background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--green); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-top: 1.5rem; }
+  .ttl { font-size: clamp(2.1rem, 4.4vw, 3.4rem); max-width: 22ch !important; }
+  .page-hero p { margin: 0; }
+  .body { padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem); }
+  .answer { background: var(--tint); padding: clamp(1.25rem, 3vw, 2rem); margin-bottom: 2rem; }
+  .answer p { margin: 0.35rem 0 0; font-size: 1.15rem; line-height: 1.6; }
 </style>

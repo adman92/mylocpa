@@ -15,7 +15,7 @@ const faqs = [
 const crumbs = [{ name: 'Pricing', href: '/pricing' }];
 ---
 <Base title="Accounting & Tax Pricing in Toronto | Transparent Fixed Fees" description="Transparent starting prices from Mylo CPA: personal tax from $175, bookkeeping from $350/month, corporate year-end from $1,950, fractional CFO from $2,500/month." breadcrumbs={crumbs} schema={[faqSchema(faqs)]}>
-  <section class="page-hero">
+  <section class="page-hero dark">
     <div class="wrap">
       <Crumbs items={crumbs} />
       <h1>Clear prices. No surprise invoices.</h1>
@@ -29,8 +29,8 @@ const crumbs = [{ name: 'Pricing', href: '/pricing' }];
       <h2>Monthly bookkeeping plans</h2>
       <div class="grid g3 plans">
         {bookkeepingPlans.map((p) => (
-          <div class={`card plan ${p.featured ? 'feat' : ''}`}>
-                        <h3>{p.name}</h3>
+          <div class={`plan ${p.featured ? 'feat dark' : ''}`}>
+            <h3>{p.name}</h3>
             <p>{p.blurb}</p>
             <p class="price"><span class="small muted">from</span> {p.price}<span class="small muted">{p.unit}</span></p>
             <ul class="checks">{p.features.map((f) => <li>{f}</li>)}</ul>
@@ -41,7 +41,7 @@ const crumbs = [{ name: 'Pricing', href: '/pricing' }];
     </div>
   </section>
 
-  <section class="section-tight wash">
+  <section class="section-tight">
     <div class="wrap">
       <h2>Tax and compliance</h2>
       <div class="table" role="table" aria-label="Tax and compliance prices">
@@ -59,13 +59,20 @@ const crumbs = [{ name: 'Pricing', href: '/pricing' }];
       </div>
     </div>
   </section>
-  <Faq faqs={faqs} />
+  <div class="wash"><Faq faqs={faqs} /></div>
   <CtaBand title="Want an exact number?" body="Tell us about your situation and we'll send a fixed-fee proposal within one business day." />
 </Base>
 <style>
-  .plans { margin-top: 1.5rem; }
-  .plan.feat { border: 1.5px solid var(--ink); }
-  .price { font-family: var(--font-display); font-size: 2.2rem; font-weight: 600; color: var(--ink) !important; font-variant-numeric: tabular-nums; }
+  .plans { margin-top: 2rem; gap: 0; align-items: stretch; }
+  .plan { background: var(--wash); padding: clamp(1.5rem, 2.8vw, 2.25rem); display: flex; flex-direction: column; }
+  .plan p { color: var(--muted); }
+  .plan h3 { font-size: 1.5rem; font-weight: 500; }
+  .plan.feat { background: var(--ink); }
+  .plan.feat p, .plan.feat .muted { color: var(--on-dark); }
+  .plan.feat .price { color: #fff !important; }
+  .plan .checks { margin-bottom: 2rem; }
+  .price .small { letter-spacing: 0; font-size: 1rem; font-weight: 400; }
+  .price { font-family: var(--font-display); font-size: clamp(2.6rem, 4.2vw, 3.5rem); line-height: 1.1; font-weight: 300; letter-spacing: -0.055em; color: var(--ink) !important; font-variant-numeric: tabular-nums; }
   .table { margin-top: 1.5rem; border-top: 1px solid var(--rule); }
   .tr { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); align-items: start; }
   .tr p { margin: 0.2rem 0 0; }

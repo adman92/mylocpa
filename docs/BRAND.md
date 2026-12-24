@@ -17,27 +17,28 @@
 - Use the mark alone for profile pictures, favicons and app icons.
 - Files: `public/logo.png` (mark), `public/favicon.svg`, `public/og.png` (social share card).
 
-## Colours ("quiet authority")
+## Colours (taken from the logo)
 | Name | Hex | Use |
 |---|---|---|
-| Ink | `#0F1B2D` | Primary: text, buttons, dark bands, the mark |
-| White | `#FFFFFF` | Main background |
-| Wash | `#F4F5F3` | Alternate section background |
-| Ledger green | `#0E5E46` | Emphasis only: links, labels, ticks |
-| Green soft | `#E6EFEB` | Tags, light highlights |
-| Slate | `#556072` | Secondary text |
-| Rule | `#DCDFE3` | Hairline dividers |
+| Navy | `#0B1F3F` | Lead colour: page headers, dark bands, text, buttons |
+| Navy light | `#15335F` | Controls on navy |
+| Logo blue | `#3F78B5` | Shapes, ticks, hover lines |
+| Link blue | `#2C629D` | Links and small blue text (readable on white) |
+| Sky | `#7FB2E5` | Accents on navy, highlighted parts of charts |
+| Tint | `#DFEAF6` | Closing band, notes, highlights |
+| Wash | `#F1F5FA` | Alternate section background |
+| Slate | `#4F607B` | Secondary text |
+| Rule | `#D3DDE9` | Hairline dividers |
 
-Rule of thumb: mostly white, with ink for text and structure. Green is used sparingly. No bright or neon colours.
+Rule of thumb: navy leads, white gives it room, and every other colour is a blue from the same family.
 
 ## Type
-- **Headings:** Familjen Grotesk (650–680), tight tracking. Body stays Inter.
-- **Body:** Inter (400–600). Figures use tabular numerals.
-- Both are free on Google Fonts. Use the same fonts in Canva, proposals and slides.
+- **Type:** Manrope throughout, chosen to sit with the logo lettering. Headings at 500, big figures at 300, labels at 600.
+- Manrope is free on Google Fonts. Use it in Canva, proposals and slides.
 
 ## Signature detail
 - The **double rule** (`3px double`) appears only under real totals (calculator results, net income on a statement), as it would on a financial statement. Never as decoration between sections.
-- The **route**: one green line through the stops of a client's year, used in the homepage opening and on the share image.
+- The **folded sheet**: a client's year as one sheet of folded paper on navy. It opens the homepage, edges every page header, and shapes the industry panels in the logo's blues.
 - Prefer ruled lists and tables to boxes and cards. Avoid decoration that carries no information.
 
 ## Credibility rules
@@ -57,8 +58,8 @@ Rule of thumb: mostly white, with ink for text and structure. Green is used spar
 |---|---|
 | Website | This site |
 | LinkedIn / Instagram profile picture | Your headshot for LinkedIn; the mark for the firm page |
-| LinkedIn banner | White with an ink headline and the green route (based on `og.png`) |
-| Social posts | White or ink background, a Familjen Grotesk headline, green used sparingly. Content series: "60-second tax answer", "Deadline this month", "Industry tip" (real estate, medical, restaurants), calculator results |
+| LinkedIn banner | White with an navy headline and the folded sheet (based on `og.png`) |
+| Social posts | Navy or white background, a Manrope headline, blues from the logo. Content series: "60-second tax answer", "Deadline this month", "Industry tip" (real estate, medical, restaurants), calculator results |
 | Email signature | Adil Mansoor, CPA, CA, Founder, Mylo CPA, then phone and booking link. Text only |
 | Proposals and engagement letters | Ink cover page, paper interior, same fonts |
 | Invoices / portal / app | Same palette and mark, so the website, app and documents feel like one product |
