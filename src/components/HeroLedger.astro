@@ -1,0 +1,79 @@
+---
+// Live, ledger-style incorporation estimate used as the homepage centrepiece.
+---
+<div class="ledger" id="ledger">
+  <div class="lh">
+    <span class="lt">Should you incorporate?</span>
+    <span class="ls">2026 Ontario rates</span>
+  </div>
+
+  <div class="ctl">
+    <label for="lg-profit"><span>Business profit</span><output id="lg-profit-o">$250,000</output></label>
+    <input id="lg-profit" type="range" min="80000" max="500000" step="10000" value="250000" />
+  </div>
+  <div class="ctl">
+    <label for="lg-draw"><span>You pay yourself</span><output id="lg-draw-o">$120,000</output></label>
+    <input id="lg-draw" type="range" min="40000" max="250000" step="5000" value="120000" />
+  </div>
+
+  <dl class="rows">
+    <div><dt>Tax as a sole proprietor</dt><dd id="lg-sole">$89,472</dd></div>
+    <div><dt>Tax if incorporated</dt><dd id="lg-inc">$47,097</dd></div>
+    <div class="tot"><dt>Tax deferred this year</dt><dd><span id="lg-save">$42,375</span></dd></div>
+  </dl>
+
+  <p class="fn">Estimate only. Assumes you're paid by salary and a corporation adds about $3,000 a year in costs. Deferred tax is paid when profits are taken out later.</p>
+  <a class="fl" href="/tools/incorporation-calculator">Open the full calculator</a>
+</div>
+
+<style>
+  .ledger {
+    background: #fff; border: 1px solid var(--rule); border-radius: 12px; padding: 1.75rem 1.75rem 1.5rem;
+    box-shadow: 0 1px 0 rgb(15 27 45 / 0.04), 0 24px 48px -24px rgb(15 27 45 / 0.22);
+    position: relative;
+  }
+  .lh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); margin-bottom: 1.25rem; }
+  .lt { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; }
+  .ls { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+  .ctl { margin-bottom: 1.1rem; }
+  .ctl label { display: flex; justify-content: space-between; font-size: 0.95rem; color: var(--muted); margin-bottom: 0.35rem; }
+  .ctl output { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; padding: 0; border: 0; min-height: 0; cursor: pointer; }
+  input[type=range]::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right, var(--ink) var(--p, 40%), var(--rule) var(--p, 40%)); border-radius: 2px; }
+  input[type=range]::-moz-range-track { height: 4px; background: var(--rule); border-radius: 2px; }
+  input[type=range]::-moz-range-progress { height: 4px; background: var(--ink); border-radius: 2px; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); margin-top: -8px; box-shadow: 0 1px 3px rgb(15 27 45 / 0.25); }
+  input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); }
+  input[type=range]:focus-visible { outline: none; }
+  input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(14 94 70 / 0.25); }
+  .rows { margin: 1.25rem 0 0; border-top: 1px solid var(--rule); }
+  .rows div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
+  .rows dt { color: var(--muted); }
+  .rows dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rows .tot { border-bottom: 0; padding-top: 0.9rem; }
+  .rows .tot dt { color: var(--ink); font-weight: 600; }
+  .rows .tot dd span { font-family: var(--font-display); font-size: 1.6rem; color: var(--green); border-bottom: 3px double var(--green); padding-bottom: 0.05em; line-height: 1.1; }
+  .fn { font-size: 0.82rem; color: var(--muted); margin: 1rem 0 0.6rem; line-height: 1.5; }
+  .fl { font-weight: 600; font-size: 0.95rem; }
+</style>
+
+<script>
+  import { personalTax, corporateTax, money } from '../lib/tax';
+  const $ = (id: string) => document.getElementById(id)!;
+  const p = $('lg-profit') as HTMLInputElement, d = $('lg-draw') as HTMLInputElement;
+  const fill = (el: HTMLInputElement) => el.style.setProperty('--p', `${((+el.value - +el.min) / (+el.max - +el.min)) * 100}%`);
+  const COST = 3000;
+  function run() {
+    const profit = +p.value, draw = Math.min(+d.value, profit);
+    const sole = personalTax(profit).total;
+    const inc = personalTax(draw).total + corporateTax(Math.max(0, profit - draw - COST)) + COST;
+    $('lg-profit-o').textContent = money(profit);
+    $('lg-draw-o').textContent = money(draw);
+    $('lg-sole').textContent = money(sole);
+    $('lg-inc').textContent = money(inc);
+    $('lg-save').textContent = money(Math.max(0, sole - inc));
+    fill(p); fill(d);
+  }
+  p.addEventListener('input', run); d.addEventListener('input', run);
+  run();
+</script>
