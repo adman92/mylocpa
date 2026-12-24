@@ -194,6 +194,13 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
   .open h1 { font-size: clamp(2.6rem, 6.3vw, 5.6rem); line-height: 1.02; letter-spacing: -0.038em; margin: 0; max-width: 19ch; }
   .open-side { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 3rem; }
   .open-side p { font-size: 1.15rem; color: var(--on-dark); margin: 0; max-width: 54ch; }
+  /* Laptops: size the opening to the window height so all three bands show on the first screen. */
+  @media (min-width: 961px) {
+    .open { padding-top: clamp(1.25rem, 4.6vh, 4.5rem); }
+    .open-top { gap: clamp(0.75rem, 2.3vh, 2rem); margin-bottom: clamp(1.1rem, 3.4vh, 3.5rem); }
+    .open h1 { font-size: clamp(3rem, min(6.3vw, 10.4vh), 5.6rem); }
+    .open-side p { max-width: 74ch; font-size: 1.1rem; line-height: 1.55; }
+  }
   .assume { font-size: 0.88rem; color: var(--muted); margin: 0.5rem 0 0; max-width: 90ch; }
 
   .services { padding: clamp(4rem, 8vw, 7rem) 0; }
