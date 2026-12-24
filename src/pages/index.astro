@@ -201,6 +201,12 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
     .open h1 { font-size: clamp(3rem, min(6.3vw, 10.4vh), 5.6rem); }
     .open-side p { max-width: 74ch; font-size: 1.1rem; line-height: 1.55; }
   }
+  /* Wider windows: breathing room grows quickly once there is height to spare. */
+  @media (min-width: 1200px) {
+    .open { padding-top: clamp(1.75rem, 17vh - 80px, 4.5rem); }
+    .open-top { gap: clamp(0.9rem, 12vh - 63px, 2rem); margin-bottom: clamp(1.35rem, 17vh - 88px, 3.5rem); }
+    .open-side { justify-content: space-between; }
+  }
   .assume { font-size: 0.88rem; color: var(--muted); margin: 0.5rem 0 0; max-width: 90ch; }
 
   .services { padding: clamp(4rem, 8vw, 7rem) 0; }
