@@ -52,6 +52,14 @@
   .track { display: flex; height: 44px; background: #fff; }
   .track i { background: var(--ink); transition: width 0.2s ease-out; }
   .track u { background: var(--sky); transition: width 0.2s ease-out; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .track { view-timeline: --track; }
+      .track i, .track u { transform-origin: 0 50%; animation: grow 1s ease-out both; animation-timeline: --track; animation-range: entry 0% cover 28%; }
+      .track u { animation-range: cover 24% cover 36%; }
+      @keyframes grow { from { transform: scaleX(0); } }
+    }
+  }
   .key { font-size: 0.92rem; color: var(--muted); margin: 0; max-width: 48ch; }
   .save { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin: 1.75rem 0 0; }
   .save span { font-weight: 600; font-size: 1.1rem; }

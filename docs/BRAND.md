@@ -38,7 +38,8 @@ Rule of thumb: navy leads, white gives it room, and every other colour is a blue
 
 ## Signature detail
 - The **double rule** (`3px double`) appears only under real totals (calculator results, net income on a statement), as it would on a financial statement. Never as decoration between sections.
-- The **folded sheet**: a client's year as one sheet of folded paper on navy. It opens the homepage, edges every page header, and shapes the industry panels in the logo's blues.
+- The **folded sheet**: a client's year as one sheet of folded paper on navy, with bands for tax, accounting and CFO work. It opens the homepage, edges every page header, and shapes the industry panels in the logo's blues.
+- **Motion** follows the paper: sheets fold and unfold, reports fill in, bars grow. It is tied to scrolling, never blocks reading, and switches off for people who ask for reduced motion.
 - Prefer ruled lists and tables to boxes and cards. Avoid decoration that carries no information.
 
 ## Credibility rules

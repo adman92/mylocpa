@@ -29,6 +29,7 @@ const faqs = [
   { q: 'How much does an accountant cost?', a: 'Mylo CPA publishes starting prices for repeatable work: personal returns from $175, monthly bookkeeping from $350, and corporate year-end packages from $1,950. Advisory work is quoted per project. Every engagement gets a fixed quote in writing before work begins.' },
   { q: 'Which languages do you speak?', a: `Clients are served in ${site.languages.join(', ')}.` },
 ];
+const promise = 'The CPA you meet is the one who does your work.'.split(' ');
 ---
 <Base
   title="Mylo CPA | Accountant in Toronto & the GTA for Professionals and Small Business"
@@ -38,15 +39,15 @@ const faqs = [
   <!-- 1. The offer, and the year it covers -->
   <section class="open dark">
     <div class="wrap open-top">
-      <h1>Tax and accounting, looked after all year.</h1>
+      <h1>Tax, accounting and CFO advice, all year round.</h1>
       <div class="open-side">
-        <p>A CPA-led firm for professionals and small corporations in the GTA and across Canada. Fixed fees in writing, and you deal directly with {f.name}, {f.designation}.</p>
+        <p>One CPA-led firm for your filings, monthly books and reports, and financial planning. Serving professionals and small corporations across Canada, led by {f.name}, {f.designation}.</p>
         <Cta />
       </div>
     </div>
     <FoldedYear />
   </section>
-  <div class="wrap"><p class="assume">Standard CRA dates. Corporation dates assume a December 31 year-end and quarterly HST. Dates that land on a weekend move to the next business day.</p></div>
+  <div class="wrap"><p class="assume">An example for a corporation with a December 31 year-end and quarterly HST. Your services depend on the plan you choose. Filing dates that land on a weekend move to the next business day.</p></div>
 
   <!-- 2. Services with starting prices -->
   <section class="services">
@@ -96,7 +97,7 @@ const faqs = [
           <div class="chart" role="img" aria-label={`Sample net income by month: ${sample.map((x) => `${x.m} $${x.v.toLocaleString('en-CA')}`).join(', ')}`}>
             <p>Net income, last six months</p>
             <div class="cols" aria-hidden="true">
-              {sample.map((x, i) => <div class={i === sample.length - 1 ? 'now' : ''}><b>{(x.v / 1000).toFixed(1)}k</b><i style={`height:${(x.v / top) * 100}%`}></i><span>{x.m}</span></div>)}
+              {sample.map((x, i) => <div class={i === sample.length - 1 ? 'now' : ''}><b>{(x.v / 1000).toFixed(1)}k</b><i style={`height:${(x.v / top) * 100}%;--i:${i}`}></i><span>{x.m}</span></div>)}
             </div>
           </div>
         </div>
@@ -112,7 +113,7 @@ const faqs = [
   <section class="who">
     <div class="wrap">
       <div class="who-top">
-        <h2 class="big">The CPA you meet is the one who does your work.</h2>
+        <h2 class="big ink-in">{promise.map((w, i) => <><span style={`--i:${i}`}>{w}</span>{' '}</>)}</h2>
         <div>
           <p class="lead">{f.name} spent five years at Ernst & Young in audit and transaction advisory, then {years - 5}+ years in senior corporate finance, including CFO of a high-growth software company.</p>
           <p class="muted">{first} is also a registered real estate agent in Ontario, and works in {site.languages.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
@@ -190,7 +191,7 @@ const faqs = [
 
   .open { padding-top: clamp(2.5rem, 5vw, 4.5rem); overflow: hidden; }
   .open-top { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
-  .open h1 { font-size: clamp(2.6rem, 6.3vw, 5.6rem); line-height: 1.02; letter-spacing: -0.038em; margin: 0; max-width: 16ch; }
+  .open h1 { font-size: clamp(2.6rem, 6.3vw, 5.6rem); line-height: 1.02; letter-spacing: -0.038em; margin: 0; max-width: 19ch; }
   .open-side { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 3rem; }
   .open-side p { font-size: 1.15rem; color: var(--on-dark); margin: 0; max-width: 54ch; }
   .assume { font-size: 0.88rem; color: var(--muted); margin: 0.5rem 0 0; max-width: 90ch; }
@@ -204,7 +205,7 @@ const faqs = [
 
   .h-est { max-width: 30ch; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
 
-  .deliver { padding: clamp(4rem, 8vw, 7.5rem) 0; overflow: hidden; }
+  .deliver { padding: clamp(4rem, 8vw, 7.5rem) 0; overflow: clip; }
   .deliver-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
   .deliver-copy { min-width: 0; overflow-wrap: break-word; }
   .deliver-copy p { color: var(--on-dark); font-size: 1.1rem; max-width: 42ch; }
@@ -251,6 +252,34 @@ const faqs = [
   .scope h3 { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; }
   .scope ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.8rem; }
   @media (max-width: 760px) { .scope { grid-template-columns: 1fr; margin-inline: -1.25rem; } }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* Opening: the headline trails the page, so the sheet slides up over it. */
+      .open-top { animation: trail 1s linear both; animation-timeline: scroll(root); animation-range: 0px 600px; }
+      @keyframes trail { to { transform: translateY(56px); } }
+
+      /* Monthly report: the page swings up flat, then fills in from the top. */
+      .sheet { transform-origin: 50% 0; animation: swing 1s ease-out both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+      @keyframes swing { from { transform: perspective(1600px) rotateX(-24deg); } }
+      .sheet-rows div { animation: write 1s ease-out both; animation-timeline: view(); animation-range: entry 60% cover 26%; }
+      @keyframes write { from { opacity: 0; transform: translateY(14px); } }
+      .cols { view-timeline: --cols; }
+      .cols i { transform-origin: 50% 100%; animation: rise 1s ease-out both; animation-timeline: --cols; animation-range: entry calc(20% + var(--i) * 9%) entry calc(75% + var(--i) * 9%); }
+      @keyframes rise { from { transform: scaleY(0); } }
+
+      /* The promise inks in word by word as it is read. */
+      .ink-in { view-timeline: --promise; }
+      .ink-in span { animation: ink 1s linear both; animation-timeline: --promise; animation-range: cover calc(12% + var(--i) * 2.4%) cover calc(20% + var(--i) * 2.4%); }
+      @keyframes ink { from { color: #a9c3df; } }
+
+      @media (min-width: 961px) {
+        .deliver-copy { animation: float 1s linear both; animation-timeline: view(); }
+        @keyframes float { from { transform: translateY(70px); } to { transform: translateY(-70px); } }
+      }
+    }
+  }
+  @media (min-width: 761px) { .pillar > div:first-child { position: sticky; top: 110px; align-self: start; } }
 
   .brief { background: var(--tint); padding: clamp(4rem, 8vw, 7rem) 0; }
   .brief-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: end; }

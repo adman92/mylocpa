@@ -7,5 +7,7 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  // The CSS minifier merges animation-timeline into the animation shorthand, which browsers reject.
+  vite: { build: { cssMinify: false } },
   integrations: [sitemap({ filter: (page) => !page.includes('/thank-you') })],
 });

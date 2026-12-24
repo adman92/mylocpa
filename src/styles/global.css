@@ -163,6 +163,20 @@ a.card:hover .more { text-decoration: underline; }
 .page-hero h1 { max-width: 20ch; }
 .dark .muted { color: var(--on-dark); }
 
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Pages cross-fade instead of flashing white. */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: 0.25s; }
+  /* The folded edge opens as an inner page loads. */
+  .page-hero::after { transform-origin: 50% 100%; animation: edge-open 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  @keyframes edge-open { from { transform: scaleY(0.05); } }
+  /* Scroll-linked motion. Browsers without support get the finished page. */
+  @supports (animation-timeline: view()) {
+    .page-hero > .wrap { animation: drift 1s linear both; animation-timeline: scroll(root); animation-range: 0px 600px; }
+    @keyframes drift { to { transform: translateY(48px); } }
+  }
+}
+
 /* Prose (articles, legal) */
 .prose { max-width: 70ch; }
 .prose h2 { font-size: 1.65rem; margin-top: 2em; }
