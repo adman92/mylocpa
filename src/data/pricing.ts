@@ -1,6 +1,6 @@
 // Proposed "starting at" prices in CAD, before HST.
 // Based on December 2026 research into published GTA firm pricing.
-// TODO: review and confirm every number before launch.
+// Reviewed and kept by the owner, December 2026. The quote tool (src/pages/tools/bookkeeping-quote.astro) must match.
 
 export type Plan = {
   name: string;
