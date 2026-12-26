@@ -17,7 +17,7 @@ export const industries: Industry[] = [
     short: 'Commission income, HST, PRECs and vehicle expenses, handled.',
     metaTitle: 'Accountant for Real Estate Agents in Toronto & Ontario | Mylo CPA',
     metaDescription: 'Tax and accounting for Ontario real estate agents and brokers: commission income, HST, Personal Real Estate Corporations (PRECs), expenses and instalments.',
-    intro: 'Real estate agents earn uneven commission income, charge HST, and spend heavily on marketing and vehicles. Mylo CPA is run by a CPA who is also a registered real estate agent, so we understand how brokerage splits, T4As and PRECs work in practice.',
+    intro: 'Real estate agents earn uneven commission income, charge HST, and spend heavily on marketing and vehicles. Our team is led by a CPA who is also a registered real estate agent, so we understand how brokerage splits, T4As and PRECs work in practice.',
     challenges: [
       { title: 'Personal Real Estate Corporations', body: 'Ontario agents can earn commissions through a PREC. We model whether one saves you money and set it up properly with your brokerage.' },
       { title: 'HST on commissions', body: 'Commissions are taxable once you pass $30,000. We handle registration, filings and input tax credits on your business expenses.' },
@@ -36,7 +36,7 @@ export const industries: Industry[] = [
     short: 'Trust accounting, professional corporations and partner tax.',
     metaTitle: 'Accountant for Lawyers & Law Firms in Ontario | Mylo CPA',
     metaDescription: 'Accounting for Ontario lawyers and small law firms: Law Society trust accounting, monthly reconciliations, professional corporations, HST and partner tax.',
-    intro: 'Sole practitioners and small firms in Ontario must keep trust records to Law Society of Ontario standards on top of running a business. Mylo CPA keeps your general and trust books separate, reconciled monthly, and ready for your annual report.',
+    intro: 'Sole practitioners and small firms in Ontario must keep trust records to Law Society of Ontario standards on top of running a business. We keep your general and trust books separate, reconciled monthly, and ready for your annual report.',
     challenges: [
       { title: 'Trust account reconciliations', body: 'Monthly three-way trust reconciliations prepared on schedule and documented to Law Society of Ontario requirements.' },
       { title: 'Professional corporations', body: 'Advice on whether a law professional corporation fits you, plus the T2, financial statements and owner pay each year.' },

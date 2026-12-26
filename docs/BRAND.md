@@ -70,3 +70,5 @@ Rule of thumb: navy leads, white gives it room, and every other colour is a blue
 - Tax, accounting and CFO-level advice for professionals and growing businesses.
 - Big Four rigour, with the attention of a firm that knows every client.
 - Fixed fees agreed in writing.
+
+**People:** write as a team: we, our team. Name Adil as the founder who leads the team and reviews the work. Don't state a team size, or describe staff or qualifications we don't have yet.

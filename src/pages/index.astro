@@ -24,16 +24,16 @@ const top = Math.max(...sample.map((x) => x.v));
 
 const faqs = [
   { q: 'What does Mylo CPA do?', a: `Mylo CPA is a CPA-led accounting firm in the Greater Toronto Area, led by ${f.name}, ${f.designation}. It provides personal and corporate tax, bookkeeping, payroll, HST, year-end financial statements and advisory services, including fractional CFO support, for professionals and small businesses across Canada.` },
-  { q: 'Who will work on my file?', a: `You work directly with ${f.name}, ${f.designation}, from the first consultation through to filing. You won’t be handed off to a junior team you’ve never met.` },
-  { q: 'Do you work with clients outside Toronto?', a: 'Yes. Mylo CPA is based in the GTA and meets clients in person where it helps, but the process is fully digital, so clients anywhere in Canada are welcome.' },
+  { q: 'Who will work on my file?', a: `Our team, led by ${f.name}, ${f.designation}. We get to know your file, and ${first} stays involved from your first consultation and reviews the work before it’s filed or sent to you.` },
+  { q: 'Do you work with clients outside Toronto?', a: 'Yes. We’re based in the GTA and meet clients in person where it helps, but our process is fully digital, so clients anywhere in Canada are welcome.' },
   { q: 'How much does an accountant cost?', a: 'Mylo CPA publishes starting prices for repeatable work: personal returns from $175, monthly bookkeeping from $350, and corporate year-end packages from $1,950. Advisory work is quoted per project. Every engagement gets a fixed quote in writing before work begins.' },
   { q: 'Which languages do you speak?', a: `Clients are served in ${site.languages.join(', ')}.` },
 ];
-const promise = 'The CPA you meet is the one who does your work.'.split(' ');
+const promise = 'Our team is led by the CPA who reviews your work.'.split(' ');
 ---
 <Base
   title="Mylo CPA | Accountant in Toronto & the GTA for Professionals and Small Business"
-  description={`CPA-led tax, bookkeeping, payroll and fractional CFO services from ${f.name}, ${f.designation}, for real estate agents, lawyers, doctors, clinics, restaurants and small businesses in the GTA and across Canada.`}
+  description={`CPA-led tax, bookkeeping, payroll and fractional CFO services from a team led by ${f.name}, ${f.designation}, for real estate agents, lawyers, doctors, clinics, restaurants and small businesses in the GTA and across Canada.`}
   schema={[faqSchema(faqs)]}
 >
   <!-- 1. The offer, and the year it covers -->
@@ -41,7 +41,7 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
     <div class="wrap open-top">
       <h1>Tax, accounting and CFO advice, all year round.</h1>
       <div class="open-side">
-        <p>One CPA-led firm, using AI to bring you answers sooner. Serving professionals and small corporations across Canada, led by {f.name}, {f.designation}.</p>
+        <p>We're a team led by {f.name}, {f.designation}, using AI to bring you answers sooner. We serve professionals and small corporations across Canada.</p>
         <Cta />
       </div>
     </div>
@@ -85,7 +85,7 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
     <div class="wrap deliver-grid">
       <div class="deliver-copy">
         <h2>Each month, one page that tells you where you stand.</h2>
-        <p>Reconciled books, what you owe and when it's due, and a short note from your CPA. Included with the Growth and Scale bookkeeping plans.</p>
+        <p>Reconciled books, what you owe and when it's due, and a short note from our team. Included with the Growth and Scale bookkeeping plans.</p>
       </div>
       <figure class="sheet">
         <div class="sheet-head">
@@ -108,7 +108,7 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
           </div>
         </div>
         <div class="sheet-note">
-          <strong>Note from your CPA</strong>
+          <strong>Note from our team</strong>
           <p>Two new hires joined payroll this month. If you want a year-end bonus deducted in 2026, let's settle the amount before December 31.</p>
         </div>
       </figure>
@@ -121,9 +121,9 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
       <div class="who-top">
         <h2 class="big ink-in">{promise.map((w, i) => <><span style={`--i:${i}`}>{w}</span>{' '}</>)}</h2>
         <div>
-          <p class="lead">{f.name} spent five years at Ernst & Young in audit and transaction advisory, then {years - 5}+ years in senior corporate finance, including CFO of a high-growth software company.</p>
-          <p class="muted">{first} is also a registered real estate agent in Ontario, and works in {site.languages.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
-          <a href="/about">Read {first}'s background</a>
+          <p class="lead">Our founder, {f.name}, spent five years at Ernst & Young in audit and transaction advisory, then {years - 5}+ years in senior corporate finance, including CFO of a high-growth software company.</p>
+          <p class="muted">{first} is also a registered real estate agent in Ontario. We work in {site.languages.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
+          <a href="/about">About our firm and founder</a>
         </div>
       </div>
       <dl class="figures">
@@ -140,12 +140,12 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
         <p class="lead">We use AI to get to your answers sooner, then spend the time on advice. Every filing and report is reviewed by {f.name}, {f.designation}.</p>
       </div>
       <div class="ai-table" role="table" aria-label="What AI does and what you get">
-        <div class="ai-row head" role="row"><span role="columnheader">AI helps us</span><span role="columnheader">Your CPA</span><span role="columnheader">So you get</span></div>
+        <div class="ai-row head" role="row"><span role="columnheader">AI helps us</span><span role="columnheader">Our team</span><span role="columnheader">So you get</span></div>
         {[
-          ['Read receipts and match transactions', 'Reviews the exceptions and closes the month', 'Numbers early enough to act on'],
-          ['Spot what changed and what looks unusual', 'Finds out why, and what it means for you', 'Problems raised before year-end'],
-          ['Model several scenarios at once', 'Recommends one and explains the trade‑offs', 'Decisions made with real options'],
-        ].map((r) => <div class="ai-row" role="row">{r.map((c, i) => <span role="cell" data-l={['AI helps us', 'Your CPA', 'So you get'][i]}>{c}</span>)}</div>)}
+          ['Read receipts and match transactions', 'Review the exceptions and close the month', 'Numbers early enough to act on'],
+          ['Spot what changed and what looks unusual', 'Find out why, and what it means for you', 'Problems raised before year-end'],
+          ['Model several scenarios at once', 'Recommend one and explain the trade‑offs', 'Decisions made with real options'],
+        ].map((r) => <div class="ai-row" role="row">{r.map((c, i) => <span role="cell" data-l={['AI helps us', 'Our team', 'So you get'][i]}>{c}</span>)}</div>)}
       </div>
       <p class="after">Want this inside your own business? <a href="/services/ai-advisory">See AI for finance and operations</a></p>
     </div>

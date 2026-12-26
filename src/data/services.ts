@@ -232,7 +232,7 @@ export const services: Service[] = [
     short: 'Find where AI pays off, put it to work safely, and measure the result.',
     metaTitle: 'AI Consulting for Finance Teams & Small Business in Toronto | Mylo CPA',
     metaDescription: 'CPA-led AI advisory for Canadian businesses: find the right uses, build the business case, set controls and train your team, measured against an agreed result.',
-    intro: 'Mylo CPA helps you choose where AI will improve a number you care about, then gets it working with the right controls. The work is led by Adil Mansoor, CPA, CA, who built the AI strategy for the finance function of a global engineering and technology firm and now helps deliver AI strategy across its corporate services.',
+    intro: 'We help you choose where AI will improve a number you care about, then get it working with the right controls. Our team is led by Adil Mansoor, CPA, CA, who built the AI strategy for the finance function of a global engineering and technology firm and now helps deliver AI strategy across its corporate services.',
     includes: [
       'AI opportunity review, ranked by value and risk',
       'Business case with a starting number and a target',

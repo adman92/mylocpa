@@ -5,12 +5,12 @@ import LeadForm from '../components/LeadForm.astro';
 import { site } from '../config/site';
 const crumbs = [{ name: 'Contact', href: '/contact' }];
 const next = [
-  { t: 'We review your enquiry', b: `${site.founder.name}, ${site.founder.designation}, reads every enquiry personally. ${site.responsePromise}` },
+  { t: 'We review your enquiry', b: `Our team, led by ${site.founder.name}, ${site.founder.designation}, reads every enquiry. ${site.responsePromise}` },
   { t: 'A free 20-minute consultation', b: 'By phone or video, at a time that suits you, to understand what you need.' },
   { t: 'A written, fixed-fee proposal', b: 'Scope, price and timeline in writing. Nothing starts until you approve it.' },
 ];
 ---
-<Base title="Contact Mylo CPA | Request a Free Consultation" description={`Request a free 20-minute consultation with ${site.founder.name}, ${site.founder.designation}, at Mylo CPA. ${site.responsePromise}`} breadcrumbs={crumbs}>
+<Base title="Contact Mylo CPA | Request a Free Consultation" description={`Request a free 20-minute consultation with our CPA-led team at Mylo CPA. ${site.responsePromise}`} breadcrumbs={crumbs}>
   <section class="page-hero dark">
     <div class="wrap intro">
         <Crumbs items={crumbs} />

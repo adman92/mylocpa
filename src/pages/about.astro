@@ -16,13 +16,13 @@ const person = {
   ...(f.linkedin ? { sameAs: [f.linkedin] } : {}),
 };
 ---
-<Base title={`About ${f.name}, ${f.designation} | Mylo CPA`} description={`${f.name}, ${f.designation}, founded Mylo CPA after ${years}+ years at Ernst & Young and in senior corporate finance, including five acquisitions from $15M to $135M.`} breadcrumbs={crumbs} schema={[person]}>
+<Base title={`About Us | Mylo CPA, led by ${f.name}, ${f.designation}`} description={`${f.name}, ${f.designation}, founded Mylo CPA after ${years}+ years at Ernst & Young and in senior corporate finance, including five acquisitions from $15M to $135M.`} breadcrumbs={crumbs} schema={[person]}>
   <section class="page-hero dark">
     <div class="wrap top">
       <div>
         <Crumbs items={crumbs} />
         <h1>Big Four rigour, with the attention of a firm that knows every client.</h1>
-        <p class="lead">{first} founded Mylo CPA to give professionals and owner-managed businesses the quality of work usually reserved for large companies, with fixed fees and a CPA they can reach directly.</p>
+        <p class="lead">We give professionals and owner-managed businesses the quality of work usually reserved for large companies, with fixed fees and a team they can reach. {first} founded the firm, leads our work and stays close to every client.</p>
       </div>
       <div class="pt"><Portrait /></div>
     </div>
@@ -31,16 +31,16 @@ const person = {
   <section class="section-tight">
     <div class="wrap bio">
       <div class="prose">
-        <h2>{f.name}, {f.designation}</h2>
+        <h2>Our founder, {f.name}, {f.designation}</h2>
         <p>{f.name} is a Chartered Professional Accountant with more than {years} years of experience across public accounting and senior corporate finance.</p>
         <p>{first} began at Ernst & Young in Toronto, leading audits and SOX compliance programs for publicly listed companies and managing financial due diligence for acquisitions, divestitures and strategic investments.</p>
         <p>Since 2019, {first} has held senior finance roles at a global engineering and technology firm: first as Finance Director for its $800M Americas business, and now as Head of Strategic Finance and Corporate Development, serving as CFO of a high-growth software business. In those roles {first} has led five acquisitions ranging from $15M to $135M, as well as spin-outs, venture investments, restructurings and debt financing.</p>
-        <p>That experience shapes how Mylo works. Clients get careful, well-documented tax and accounting work, and owners get a CFO’s perspective on pricing, cash flow, financing and growth when they need it.</p>
-        <p>{first} is also a registered real estate agent in Ontario with commercial transaction experience, and serves clients in {site.languages.join(', ')}.</p>
+        <p>That experience shapes how we work as a team. Our clients get careful, well-documented tax and accounting work, and owners get a CFO’s perspective on pricing, cash flow, financing and growth when they need it.</p>
+        <p>{first} is also a registered real estate agent in Ontario with commercial transaction experience. We serve clients in {site.languages.join(', ')}.</p>
         {f.linkedin && <p><a href={f.linkedin} rel="noopener" target="_blank">View {first}’s LinkedIn profile</a></p>}
       </div>
       <aside>
-        <h3>Credentials</h3>
+        <h3>{first}'s credentials</h3>
         <ul class="ruled small-list">{education.map((e) => <li>{e}</li>)}</ul>
         <h3 style="margin-top:2rem">Board and other roles</h3>
         <ul class="ruled small-list">{boards.map((b) => <li>{b}</li>)}</ul>
@@ -50,7 +50,7 @@ const person = {
 
   <section class="section-tight wash">
     <div class="wrap">
-      <h2>Career</h2>
+      <h2>{first}'s career</h2>
       <ol class="ruled timeline">
         {timeline.map((t) => (
           <li><span class="when">{t.when}</span><div><h3>{t.role}</h3><p class="org">{t.org}</p><p class="muted">{t.note}</p></div></li>
@@ -59,7 +59,7 @@ const person = {
     </div>
   </section>
 
-  <CtaBand title={`Talk to ${first} about your situation.`} />
+  <CtaBand title="Talk to our team about your situation." />
 </Base>
 <style>
   .top { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: end; }
