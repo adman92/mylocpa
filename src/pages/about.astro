@@ -25,7 +25,7 @@ const person = {
         <p class="id"><strong>{f.name}, {f.designation}</strong><span>{f.title}, Mylo CPA</span></p>
       </div>
     </div>
-    <div class="shot"><img src="/adil-table.webp" srcset="/adil-table-1200.webp 1200w, /adil-table.webp 2000w" sizes="(max-width: 900px) 180vw, min(78vw, 1180px)" fetchpriority="high" alt={`${f.name}, ${f.designation}, founder of Mylo CPA, seated at a meeting table`} width="2000" height="1124" decoding="async" /></div>
+    <div class="shot"><img src="/adil-desk.webp" srcset="/adil-desk-900.webp 900w, /adil-desk.webp 1402w" sizes="(max-width: 900px) 100vw, 830px" fetchpriority="high" alt={`${f.name}, ${f.designation}, founder of Mylo CPA, seated at a desk`} width="1402" height="1122" decoding="async" /></div>
   </section>
 
   <section class="section-tight">
@@ -62,29 +62,24 @@ const person = {
   <CtaBand title="Talk to our team about your situation." />
 </Base>
 <style>
-  /* The photo fills the header and fades into the navy behind the headline. */
+  /* A clean split: headline on navy, the photo filling the right side edge to edge. */
   .ab { overflow: clip; isolation: isolate; }
-  .shot { position: relative; }
-  .shot img { width: 100%; height: auto; }
-  .shot::after { content: ''; position: absolute; inset: 0; }
+  .shot img { display: block; width: 100%; height: auto; }
   .id { display: grid; margin: 1.75rem 0 0; }
   .id strong { font-size: 1.1rem; font-weight: 600; }
   .id span { color: var(--on-dark); font-size: 0.95rem; }
   .bio { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
   @media (min-width: 901px) {
-    .ab { display: grid; align-items: center; min-height: min(44vw, 664px); padding: 2.5rem 0; }
-    .ab .top > div { max-width: min(46vw, 590px); }
-    .ab h1 { font-size: clamp(2.3rem, 3.8vw, 3.5rem); }
-    .shot { position: absolute; z-index: -1; right: 0; bottom: 0; width: min(78vw, 1180px); }
-    .shot::after { background: linear-gradient(90deg, var(--ink) 20%, rgb(11 31 63 / 0.85) 40%, transparent 60%), linear-gradient(var(--ink), transparent 14%); }
+    .ab { --photo: min(48vw, 830px); display: grid; align-items: center; min-height: min(45vw, 664px); padding: 2.5rem 0; }
+    .ab .top > div { max-width: min(600px, 100vw - var(--photo) - max(1.25rem, (100vw - var(--max)) / 2) - 3.5rem); }
+    .ab h1 { font-size: clamp(2.1rem, 3.7vw, 3.5rem); }
+    .shot { position: absolute; z-index: -1; right: 0; top: 0; bottom: 0; width: var(--photo); }
+    .shot img { height: 100%; object-fit: cover; object-position: 50% 100%; }
   }
-  @media (min-width: 1181px) { .shot::after { background: linear-gradient(90deg, var(--ink) 20%, rgb(11 31 63 / 0.85) 40%, transparent 60%); } }
   @media (max-width: 900px) {
     .bio { grid-template-columns: 1fr; }
     .ab { padding-bottom: 0; }
-    .shot { margin-top: 1.25rem; }
-    .shot img { aspect-ratio: 1; object-fit: cover; object-position: 88% 50%; max-height: 520px; }
-    .shot::after { background: linear-gradient(var(--ink), transparent 22%); }
+    .shot { margin-top: 2.25rem; }
   }
   .bio .prose h2 { margin-top: 0; }
   aside h3 { font-size: 1.2rem; }
