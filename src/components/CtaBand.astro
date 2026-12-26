@@ -4,7 +4,7 @@ import { site } from '../config/site';
 interface Props { title?: string; body?: string }
 const { title = 'Talk to a CPA about your situation.', body = `A free 20-minute consultation. You'll leave knowing what you need, what it costs, and what happens next. ${site.responsePromise}` } = Astro.props;
 ---
-<section class="band">
+<section class="band widen">
   <div class="wrap inner">
     <div>
       <h2>{title}</h2>

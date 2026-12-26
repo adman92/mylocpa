@@ -52,6 +52,14 @@ const f = site.founder;
 </footer>
 <style>
   .ftr { padding: 4.5rem 0 2rem; }
+  @media screen and (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+    @supports (animation-timeline: view()) {
+      /* The page lifts off the footer rather than pushing it up. */
+      .ftr { overflow: clip; view-timeline: --ftr; }
+      .ftr > .wrap { animation: under 1s linear both; animation-timeline: --ftr; animation-range: entry 0% entry 100%; }
+      @keyframes under { from { transform: translateY(-150px); } }
+    }
+  }
   .top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2.5rem; }
   @media (max-width: 860px) { .top { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
   @media (max-width: 480px) { .top { grid-template-columns: 1fr; } }

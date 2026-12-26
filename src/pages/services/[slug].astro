@@ -66,6 +66,9 @@ const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: `
   <CtaBand />
 </Base>
 <style>
+  @media screen and (prefers-reduced-motion: no-preference) and (min-width: 961px) {
+    @supports (animation-timeline: view()) { .side { animation: lift 1s linear both; animation-timeline: scroll(root); animation-range: 0px 600px; } @keyframes lift { to { transform: translateY(-64px); } } }
+  }
   .hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: start; }
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
   .hero h1 { max-width: 18ch; }

@@ -53,15 +53,21 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
   <section class="services">
     <div class="wrap">
       <h2 class="big">What we do, and what it starts at.</h2>
-      {keys.map((k) => (
-        <div class="pillar">
-          <div>
-            <h3>{pillars[k].name}</h3>
-            <p>{pillars[k].description}</p>
+    </div>
+    <div class="stack">
+      {keys.map((k, i) => (
+        <div class={`pillar p-${k}`} style={`--n:${i}`}>
+          <div class="wrap">
+            <div>
+              <h3>{pillars[k].name}</h3>
+              <p>{pillars[k].description}</p>
+            </div>
+            <LinkList cols={1} items={servicesByPillar(k).map((s) => ({ href: `/services/${s.slug}`, name: s.name, meta: s.priceHint }))} />
           </div>
-          <LinkList cols={1} items={servicesByPillar(k).map((s) => ({ href: `/services/${s.slug}`, name: s.name, meta: s.priceHint }))} />
         </div>
       ))}
+    </div>
+    <div class="wrap">
       <p class="after">You get a fixed fee in writing before any work starts. Prices exclude HST. <a href="/pricing">See all pricing</a></p>
     </div>
   </section>
@@ -121,7 +127,7 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
         </div>
       </div>
       <dl class="figures">
-        {credentials.map((c) => <div><dt>{c.k}</dt><dd>{c.v}</dd></div>)}
+        {credentials.map((c, i) => <div style={`--i:${i}`}><dt>{c.k}</dt><dd>{c.v}</dd></div>)}
       </dl>
     </div>
   </section>
@@ -152,7 +158,7 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
   </section>
 
   <!-- 7. Scope -->
-  <section class="section">
+  <section class="section clip-x">
     <div class="wrap">
       <h2>What we handle, and what you bring.</h2>
       <div class="scope">
@@ -185,7 +191,7 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
   <div class="wash"><Faq faqs={faqs} /></div>
 
   <!-- 9. The call -->
-  <section class="brief">
+  <section class="brief widen">
     <div class="wrap brief-grid">
       <div>
         <h2>Book a free 20&#8209;minute call.</h2>
@@ -229,10 +235,23 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
   .assume { font-size: 0.88rem; color: var(--muted); margin: 0.5rem 0 0; max-width: 90ch; }
 
   .services { padding: clamp(4rem, 8vw, 7rem) 0; }
-  .pillar { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem clamp(2rem, 6vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
-  .pillar h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 500; letter-spacing: -0.03em; margin-bottom: 0.35em; }
-  .pillar p { color: var(--muted); max-width: 38ch; margin: 0; }
-  @media (max-width: 760px) { .pillar { grid-template-columns: 1fr; } }
+  /* The three bands of the calendar, opened up: one sheet per service area. */
+  .stack { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .pillar { background: var(--sheet); color: var(--on, var(--ink)); padding: 1.15rem 0 clamp(2.5rem, 5vw, 4rem); }
+  .pillar > .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.25rem clamp(2rem, 6vw, 5rem); }
+  .pillar h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 1.1rem; }
+  .pillar p { color: var(--soft); max-width: 38ch; margin: 0; }
+  .pillar :global(.ll li) { border-color: var(--line); }
+  .pillar :global(.ll li:first-child) { border-top: 0; }
+  .pillar :global(.ll li:first-child a) { padding-top: 0.45rem; }
+  .pillar :global(.ll a) { color: inherit; }
+  .pillar :global(.ll .m) { color: var(--price); }
+  .pillar :global(.ll a:hover .n) { text-decoration-color: currentColor; }
+  .p-tax { --sheet: #fff; --soft: var(--muted); --line: var(--rule); --price: var(--blue); }
+  .p-accounting { --sheet: #c9def3; --soft: #2f4468; --line: #a9c8e6; --price: var(--ink-2); }
+  .p-advisory { --sheet: #2f6196; --on: #fff; --soft: #e6effa; --line: #6a94c2; --price: #fff; }
+  .p-advisory :global(:focus-visible) { outline-color: #fff; }
+  @media (max-width: 760px) { .pillar { padding-top: 1.75rem; } .pillar > .wrap { grid-template-columns: 1fr; } }
   .after { margin: clamp(2rem, 4vw, 3rem) 0 0; color: var(--muted); max-width: 75ch; }
 
   .h-est { max-width: 30ch; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
@@ -291,6 +310,7 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
   .serve { padding-top: clamp(4rem, 8vw, 7rem); }
   .serve h2 { margin-bottom: clamp(1.5rem, 3vw, 2rem); }
 
+  .clip-x { overflow-x: clip; }
   .scope { display: grid; grid-template-columns: 1.15fr 1fr; margin-top: clamp(1.75rem, 3vw, 2.5rem); background: var(--wash); }
   .scope > div { padding: clamp(1.5rem, 3.5vw, 3rem); }
   .scope .we { background: var(--tint); }
@@ -301,8 +321,39 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
   @media screen and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       /* Opening: the headline trails the page, so the sheet slides up over it. */
-      .open-top { animation: trail 1s linear both; animation-timeline: scroll(root); animation-range: 0px 600px; }
-      @keyframes trail { to { transform: translateY(56px); } }
+      @media (min-width: 961px) {
+        .open-top, .open :global(.bar) { animation: trail 1s linear both; animation-timeline: scroll(root); animation-range: 60px 700px; }
+        .open :global(.bar:has(:focus-visible)) { position: relative; z-index: 3; animation: none; }
+        @keyframes trail { to { transform: translateY(190px); } }
+      }
+
+      /* Services: each sheet slides over the last and leaves its title showing. */
+      @media (min-width: 961px) and (min-height: 700px) {
+        .pillar { position: sticky; top: calc(76px + var(--n) * 68px); }
+        /* A sheet with keyboard focus always comes to the front. */
+        .pillar:has(:focus-visible) { z-index: 2; }
+      }
+
+      /* Track record: the figures settle into line one after another. */
+      .figures { view-timeline: --figures; }
+      .figures div { animation: settle 1s ease-out both; animation-timeline: --figures; animation-range: entry 0% cover 34%; }
+      @keyframes settle { from { transform: translateY(calc(24px + var(--i) * 34px)); } }
+
+      /* AI: the work passes left to right, from tool to CPA to client. */
+      .ai-row { view-timeline: --row; }
+      .ai-row:not(.head) span:nth-child(2), .ai-row:not(.head) span:nth-child(3) { animation: pass 1s ease-in-out both; animation-timeline: --row; }
+      .ai-row:not(.head) span:nth-child(2) { animation-range: cover 6% cover 24%; }
+      .ai-row:not(.head) span:nth-child(3) { animation-range: cover 18% cover 36%; }
+      @keyframes pass { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+      /* Scope: the two halves of the job meet in the middle. */
+      @media (min-width: 761px) {
+        .scope { view-timeline: --scope; background: none; }
+        .scope > div { background: var(--wash); animation: meet 1s ease-out both; animation-timeline: --scope; animation-range: entry 0% cover 42%; }
+        .scope > .we { background: var(--tint); }
+        .scope > .we { --from: -90px; } .scope > div:not(.we) { --from: 90px; }
+        @keyframes meet { from { transform: translateX(var(--from)); } }
+      }
 
       /* Monthly report: the page swings up flat, then fills in from the top. */
       .sheet { transform-origin: 50% 0; animation: swing 1s ease-out both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
@@ -324,8 +375,6 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
       }
     }
   }
-  @media (min-width: 761px) { .pillar > div:first-child { position: sticky; top: 110px; align-self: start; } }
-
   .brief { background: var(--tint); padding: clamp(4rem, 8vw, 7rem) 0; }
   .brief-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: end; }
   .brief h2 { font-size: clamp(2.4rem, 5.6vw, 4.75rem); line-height: 1.02; letter-spacing: -0.038em; max-width: 12ch; margin-bottom: 0.6em; }

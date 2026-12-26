@@ -73,6 +73,18 @@ const person = {
   .timeline { margin-top: 1.5rem; }
   .timeline li { display: grid; grid-template-columns: 180px 1fr; gap: 1.5rem; padding: 1.5rem 0; }
   @media (max-width: 640px) { .timeline li { grid-template-columns: 1fr; gap: 0.25rem; } }
+  /* The career line draws itself as you read down it. */
+  .timeline { position: relative; padding-left: 1.75rem; border-top: 0; }
+  .timeline li:last-child { border-bottom: 0; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--blue-mark); }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .timeline { view-timeline: --career; }
+      .timeline::before { transform-origin: 50% 0; animation: draw 1s linear both; animation-timeline: --career; animation-range: entry 20% exit 0%; }
+      @keyframes draw { from { transform: scaleY(0.04); } }
+      @media (min-width: 901px) { .pt { animation: lift 1s linear both; animation-timeline: scroll(root); animation-range: 0px 600px; } @keyframes lift { to { transform: translateY(-64px); } } }
+    }
+  }
   .when { font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
   .timeline h3 { margin: 0; }
   .org { margin: 0.2rem 0 0.4rem; font-weight: 500; }

@@ -167,6 +167,9 @@ a.card:hover .more { text-decoration: underline; }
   @supports (animation-timeline: view()) {
     .page-hero > .wrap { animation: drift 1s linear both; animation-timeline: scroll(root); animation-range: 0px 600px; }
     @keyframes drift { to { transform: translateY(36px); } }
+    /* Closing bands open out to the full width of the page. */
+    .widen { animation: widen 1s ease-out both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    @keyframes widen { from { clip-path: inset(0 7%); } to { clip-path: inset(0); } }
   }
 }
 

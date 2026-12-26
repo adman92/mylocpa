@@ -24,7 +24,8 @@ const article = {
 };
 ---
 <Base title={d.title} description={d.description} ogType="article" breadcrumbs={crumbs} schema={[article, ...(d.faqs.length ? [faqSchema(d.faqs)] : [])]}>
-  <article>
+  <article class="read">
+    <div class="progress" aria-hidden="true"></div>
     <header class="page-hero dark">
       <div class="wrap prose">
         <Crumbs items={crumbs} />
@@ -38,6 +39,15 @@ const article = {
   <CtaBand />
 </Base>
 <style>
+  /* Reading progress, tucked under the header. */
+  .progress { display: none; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .read { view-timeline: --read; }
+      .progress { display: block; position: fixed; inset: 76px 0 auto; height: 3px; z-index: 49; background: var(--blue-mark); transform-origin: 0 50%; animation: read 1s linear both; animation-timeline: --read; animation-range: contain 0% contain 100%; }
+      @keyframes read { from { transform: scaleX(0); } }
+    }
+  }
   .ttl { font-size: clamp(2.1rem, 4.4vw, 3.4rem); max-width: 22ch !important; }
   .page-hero p { margin: 0; }
   .body { padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem); }
