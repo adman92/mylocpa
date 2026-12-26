@@ -1,4 +1,4 @@
-// An example year for an incorporated client, by month. Printed on the folded sheet on the homepage.
+// An example year for an incorporated client, by month. Shown on the homepage calendar.
 export const lanes = [
   { id: 'all', label: 'The whole year', note: 'An example year for an incorporated client' },
   { id: 'tax', label: 'Tax', note: 'Corporate, personal, HST and payroll filings' },

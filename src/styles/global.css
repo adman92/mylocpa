@@ -154,12 +154,8 @@ a.card:hover .more { text-decoration: underline; }
 .dark .checks li::before { filter: brightness(1.75); }
 .dark .card .checks li::before { filter: none; }
 
-/* Page hero: navy, and the page below begins as a folded sheet */
-.page-hero { position: relative; padding: clamp(3rem, 6vw, 5.25rem) 0 calc(clamp(2.75rem, 5vw, 4.5rem) + 44px); }
-.page-hero::after {
-  content: ''; position: absolute; inset: auto 0 -1px; height: 44px; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 44' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='.1' stop-color='%23b9d0ea'/%3E%3Cstop offset='1' stop-color='%23fff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 20L160 4V44H0z' fill='%23fff'/%3E%3Cpath d='M160 4L320 20V44H160z' fill='url(%23g)'/%3E%3C/svg%3E") left bottom / 320px 44px repeat-x;
-}
+/* Page hero: navy with a clean straight edge */
+.page-hero { position: relative; padding: clamp(3rem, 6vw, 5.25rem) 0 clamp(3.25rem, 6vw, 5.25rem); }
 .page-hero h1 { max-width: 20ch; }
 .dark .muted { color: var(--on-dark); }
 
@@ -167,13 +163,10 @@ a.card:hover .more { text-decoration: underline; }
   /* Pages cross-fade instead of flashing white. */
   @view-transition { navigation: auto; }
   ::view-transition-group(root) { animation-duration: 0.25s; }
-  /* The folded edge opens as an inner page loads. */
-  .page-hero::after { transform-origin: 50% 100%; animation: edge-open 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  @keyframes edge-open { from { transform: scaleY(0.05); } }
   /* Scroll-linked motion. Browsers without support get the finished page. */
   @supports (animation-timeline: view()) {
     .page-hero > .wrap { animation: drift 1s linear both; animation-timeline: scroll(root); animation-range: 0px 600px; }
-    @keyframes drift { to { transform: translateY(48px); } }
+    @keyframes drift { to { transform: translateY(36px); } }
   }
 }
 

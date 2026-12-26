@@ -38,8 +38,8 @@ Rule of thumb: navy leads, white gives it room, and every other colour is a blue
 
 ## Signature detail
 - The **double rule** (`3px double`) appears only under real totals (calculator results, net income on a statement), as it would on a financial statement. Never as decoration between sections.
-- The **folded sheet**: a client's year as one sheet of folded paper on navy, with bands for tax, accounting and CFO work. It opens the homepage, edges every page header, and shapes the industry panels in the logo's blues.
-- **Motion** follows the paper: sheets fold and unfold, reports fill in, bars grow. It is tied to scrolling, never blocks reading, and switches off for people who ask for reduced motion.
+- The **year sheet**: a client's year as one flat calendar under a navy opening, with bands for tax, accounting and CFO work. Edges are straight; colour does the work.
+- **Motion** is quiet: the year fills in, reports write themselves, bars grow. It is tied to scrolling, never blocks reading, and switches off for people who ask for reduced motion.
 - Prefer ruled lists and tables to boxes and cards. Avoid decoration that carries no information.
 
 ## Credibility rules
@@ -59,7 +59,7 @@ Rule of thumb: navy leads, white gives it room, and every other colour is a blue
 |---|---|
 | Website | This site |
 | LinkedIn / Instagram profile picture | Your headshot for LinkedIn; the mark for the firm page |
-| LinkedIn banner | White with an navy headline and the folded sheet (based on `og.png`) |
+| LinkedIn banner | Navy with a white headline and the three service bands (based on `og.png`) |
 | Social posts | Navy or white background, a Manrope headline, blues from the logo. Content series: "60-second tax answer", "Deadline this month", "Industry tip" (real estate, medical, restaurants), calculator results |
 | Email signature | Adil Mansoor, CPA, CA, Founder, Mylo CPA, then phone and booking link. Text only |
 | Proposals and engagement letters | Ink cover page, paper interior, same fonts |

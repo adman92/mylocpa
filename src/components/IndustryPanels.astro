@@ -1,5 +1,5 @@
 ---
-// The same fold, in the logo's blues: one panel per kind of client.
+// One flat panel per kind of client, in the logo's blues.
 import { industries } from '../data/industries';
 const panels = [
   ...industries.map((i) => ({ href: `/industries/${i.slug}`, name: i.name, short: i.short })),
@@ -7,19 +7,16 @@ const panels = [
 ];
 ---
 <ul class="panels">
-  {panels.map((p) => (
-    <li><a href={p.href}><span class="in"><strong>{p.name}</strong><span>{p.short}</span></span></a></li>
+  {panels.map((p, i) => (
+    <li style={`--i:${i}`}><a href={p.href}><span class="in"><strong>{p.name}</strong><span>{p.short}</span></span></a></li>
   ))}
 </ul>
 <style>
-  @property --lean { syntax: '<angle>'; inherits: true; initial-value: 6deg; }
-  .panels { --lean: 6deg; list-style: none; margin: 0; padding: 40px 0 0; display: flex; overflow: clip; }
+  .panels { list-style: none; margin: 0; padding: 0; display: flex; overflow: clip; }
   li { flex: 1 1 0; min-width: 0; transition: flex-grow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
   li:hover, li:focus-within { flex-grow: 1.3; }
-  a { position: relative; isolation: isolate; display: flex; align-items: flex-end; height: 400px; padding: 1.75rem 1.4rem; color: #fff; text-decoration: none; }
-  a::before { content: ''; position: absolute; z-index: -1; inset: 0 -0.5px -60px 0; background: var(--c); }
-  li:nth-child(odd) a::before { transform-origin: 0 0; transform: skewY(calc(var(--lean) * -1)); }
-  li:nth-child(even) a::before { transform-origin: 100% 0; transform: skewY(var(--lean)); }
+  a { position: relative; isolation: isolate; display: flex; align-items: flex-end; height: 340px; padding: 1.75rem 1.4rem; color: #fff; text-decoration: none; }
+  a::before { content: ''; position: absolute; z-index: -1; inset: 0 -0.5px 0 0; background: var(--c); }
   li:nth-child(1) { --c: #0b1f3f; } li:nth-child(2) { --c: #1b4272; } li:nth-child(3) { --c: #12305a; }
   li:nth-child(4) { --c: #2c629d; } li:nth-child(5) { --c: #1b4272; } li:nth-child(6) { --c: #3a72b0; }
   .in { display: grid; gap: 0.6rem; align-content: start; min-height: 11.5rem; }
@@ -30,13 +27,13 @@ const panels = [
   @media (max-width: 1100px) {
     .panels { display: grid; grid-template-columns: 1fr 1fr; padding-top: 0; }
     a { height: 100%; align-items: flex-start; padding: 1.75rem 1.5rem 2rem; }
-    a::before { transform: none !important; inset: 0; }
     .in { min-height: 0; }
   }
   @media screen and (prefers-reduced-motion: no-preference) and (min-width: 1101px) {
     @supports (animation-timeline: view()) {
-      .panels { animation: lean 1s linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
-      @keyframes lean { from { --lean: 0deg; } }
+      .panels { view-timeline: --panels; }
+      a::before { transform-origin: 50% 100%; animation: panel-up 1s ease-out both; animation-timeline: --panels; animation-range: entry calc(var(--i) * 6%) entry calc(45% + var(--i) * 6%); }
+      @keyframes panel-up { from { transform: scaleY(0.55); } }
     }
   }
   @media (max-width: 560px) { .panels { grid-template-columns: 1fr; } a { padding: 1.4rem 1.25rem 1.5rem; } .in { gap: 0.3rem; } }
