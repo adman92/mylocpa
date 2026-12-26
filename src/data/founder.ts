@@ -11,7 +11,7 @@ export const credentials = [
 ];
 
 export const timeline = [
-  { when: '2024 to present', role: 'Head of Strategic Finance and Corporate Development', org: 'Global engineering and technology firm', note: 'Serves as CFO of a high-growth software business. Leads acquisitions, spin-outs, venture investments and financing.' },
+  { when: '2024 to present', role: 'Head of Strategic Finance and Corporate Development', org: 'Global engineering and technology firm', note: 'Serves as CFO of a high-growth software business. Leads acquisitions, spin-outs, venture investments and financing. Built the finance function\'s AI strategy and now helps deliver AI strategy across corporate services.' },
   { when: '2019 to 2024', role: 'Finance Director, Americas Strategy, Analytics and FP&A', org: 'Global engineering and technology firm', note: 'Senior finance partner to regional leadership for an $800M business across the U.S., Canada and Colombia.' },
   { when: '2014 to 2019', role: 'Senior Accountant, then Manager', org: 'Ernst & Young, Toronto', note: 'Audits and SOX programs for public companies; financial due diligence on acquisitions, divestitures and investments.' },
 ];

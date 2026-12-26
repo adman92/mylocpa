@@ -41,7 +41,7 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
     <div class="wrap open-top">
       <h1>Tax, accounting and CFO advice, all year round.</h1>
       <div class="open-side">
-        <p>One CPA-led firm for your filings, monthly books and reports, and financial planning. Serving professionals and small corporations across Canada, led by {f.name}, {f.designation}.</p>
+        <p>One CPA-led firm, using AI to bring you answers sooner. Serving professionals and small corporations across Canada, led by {f.name}, {f.designation}.</p>
         <Cta />
       </div>
     </div>
@@ -123,6 +123,25 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
       <dl class="figures">
         {credentials.map((c) => <div><dt>{c.k}</dt><dd>{c.v}</dd></div>)}
       </dl>
+    </div>
+  </section>
+
+  <!-- How AI is used -->
+  <section class="ai wash">
+    <div class="wrap">
+      <div class="ai-top">
+        <h2 class="big">AI does the legwork. A CPA makes the call.</h2>
+        <p class="lead">We use AI to get to your answers sooner, then spend the time on advice. Every filing and report is reviewed by {f.name}, {f.designation}.</p>
+      </div>
+      <div class="ai-table" role="table" aria-label="What AI does and what you get">
+        <div class="ai-row head" role="row"><span role="columnheader">AI helps us</span><span role="columnheader">Your CPA</span><span role="columnheader">So you get</span></div>
+        {[
+          ['Read receipts and match transactions', 'Reviews the exceptions and closes the month', 'Numbers early enough to act on'],
+          ['Spot what changed and what looks unusual', 'Finds out why, and what it means for you', 'Problems raised before year-end'],
+          ['Model several scenarios at once', 'Recommends one and explains the trade-offs', 'Decisions made with real options'],
+        ].map((r) => <div class="ai-row" role="row">{r.map((c) => <span role="cell">{c}</span>)}</div>)}
+      </div>
+      <p class="after">Want this inside your own business? <a href="/services/ai-advisory">See AI for finance and operations</a></p>
     </div>
   </section>
 
@@ -257,6 +276,19 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
   @media (max-width: 960px) { .who-top { grid-template-columns: 1fr; } .figures { grid-template-columns: 1fr 1fr; justify-content: stretch; } }
   @media (max-width: 420px) { .figures { grid-template-columns: 1fr; gap: 1.5rem; } }
 
+  .ai { padding: clamp(4rem, 8vw, 7rem) 0; }
+  .ai-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: end; margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem); }
+  .ai-top h2, .ai-top p { margin: 0; }
+  .ai-row { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .ai-row span { padding: 1.35rem clamp(1rem, 2.4vw, 2rem); border-top: 1px solid var(--rule); font-size: 1.08rem; line-height: 1.45; }
+  .ai-row span:first-child { background: #fff; color: var(--muted); }
+  .ai-row span:nth-child(2) { background: #c9def3; border-color: #b4cfea; }
+  .ai-row span:last-child { background: var(--ink); color: #fff; font-weight: 600; border-color: var(--rule-dark); }
+  .ai-row.head span { font-size: 0.98rem; font-weight: 600; color: var(--ink); border: 0; padding-block: 1.1rem 0.6rem; }
+  .ai-row.head span:last-child { color: #fff; }
+  @media (max-width: 860px) { .ai-top { grid-template-columns: 1fr; } .ai-row.head { display: none; } .ai-row { grid-template-columns: 1fr; margin-bottom: 1rem; } .ai-row span { padding: 0.9rem 1.1rem; border: 0; font-size: 1.02rem; } }
+
+  .serve { padding-top: clamp(4rem, 8vw, 7rem); }
   .serve h2 { margin-bottom: clamp(1.5rem, 3vw, 2rem); }
 
   .scope { display: grid; grid-template-columns: 1.15fr 1fr; margin-top: clamp(1.75rem, 3vw, 2.5rem); background: var(--wash); }
