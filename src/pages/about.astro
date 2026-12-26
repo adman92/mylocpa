@@ -24,8 +24,8 @@ const person = {
         <p class="lead">We give professionals and owner-managed businesses the quality of work usually reserved for large companies, with fixed fees and a team they can reach. {first} founded the firm, leads our work and stays close to every client.</p>
         <p class="id"><strong>{f.name}, {f.designation}</strong><span>{f.title}, Mylo CPA</span></p>
       </div>
-      <div class="pt"><img src="/adil-portrait.webp" alt={`${f.name}, ${f.designation}, founder of Mylo CPA`} width="800" height="1000" decoding="async" /></div>
     </div>
+    <div class="shot"><img src="/adil-table.webp" alt={`${f.name}, ${f.designation}, founder of Mylo CPA, seated at a meeting table`} width="1600" height="900" decoding="async" /></div>
   </section>
 
   <section class="section-tight">
@@ -62,18 +62,30 @@ const person = {
   <CtaBand title="Talk to our team about your situation." />
 </Base>
 <style>
-  .top { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: end; }
-  /* The portrait stands on the bottom edge of the header, head above a flat blue panel. */
-  .ab { padding-bottom: 0; overflow: clip; }
-  .top > div:first-child { padding-bottom: clamp(3rem, 6vw, 5.25rem); }
+  /* The photo fills the header and fades into the navy behind the headline. */
+  .ab { overflow: clip; isolation: isolate; }
+  .shot { position: relative; }
+  .shot img { width: 100%; height: auto; }
+  .shot::after { content: ''; position: absolute; inset: 0; }
   .id { display: grid; margin: 1.75rem 0 0; }
   .id strong { font-size: 1.1rem; font-weight: 600; }
   .id span { color: var(--on-dark); font-size: 0.95rem; }
-  .pt { position: relative; isolation: isolate; width: 100%; max-width: 430px; justify-self: end; padding: 0 1.25rem; }
-  .pt::before { content: ''; position: absolute; z-index: -1; inset: 6% 0 -60px; background: #7fb2e5; }
-  .pt img { width: 100%; height: auto; }
   .bio { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-  @media (max-width: 900px) { .top, .bio { grid-template-columns: 1fr; } .pt { justify-self: center; max-width: 340px; } .top { gap: 0; } .top > div:first-child { padding-bottom: 2.25rem; } }
+  @media (min-width: 901px) {
+    .ab { display: grid; align-items: center; min-height: min(44vw, 664px); padding: 2.5rem 0; }
+    .ab .top > div { max-width: min(46vw, 590px); }
+    .ab h1 { font-size: clamp(2.3rem, 3.8vw, 3.5rem); }
+    .shot { position: absolute; z-index: -1; right: 0; bottom: 0; width: min(78vw, 1180px); }
+    .shot::after { background: linear-gradient(90deg, var(--ink) 20%, rgb(11 31 63 / 0.85) 40%, transparent 60%), linear-gradient(var(--ink), transparent 14%); }
+  }
+  @media (min-width: 1181px) { .shot::after { background: linear-gradient(90deg, var(--ink) 20%, rgb(11 31 63 / 0.85) 40%, transparent 60%); } }
+  @media (max-width: 900px) {
+    .bio { grid-template-columns: 1fr; }
+    .ab { padding-bottom: 0; }
+    .shot { margin-top: 1.25rem; }
+    .shot img { aspect-ratio: 1; object-fit: cover; object-position: 88% 50%; max-height: 520px; }
+    .shot::after { background: linear-gradient(var(--ink), transparent 22%); }
+  }
   .bio .prose h2 { margin-top: 0; }
   aside h3 { font-size: 1.2rem; }
   .small-list li { padding: 0.75rem 0; font-size: 0.97rem; }
@@ -89,9 +101,9 @@ const person = {
       .timeline { view-timeline: --career; }
       .timeline::before { transform-origin: 50% 0; animation: draw 1s linear both; animation-timeline: --career; animation-range: entry 20% exit 0%; }
       @keyframes draw { from { transform: scaleY(0.04); } }
-      /* The panel moves behind the portrait, for depth. */
-      .pt::before { animation: lift 1s linear both; animation-timeline: scroll(root); animation-range: 0px 600px; }
-      @keyframes lift { to { transform: translateY(-40px); } }
+      /* The photo holds back slightly as the page scrolls. */
+      @media (min-width: 901px) { .shot { animation: hold 1s linear both; animation-timeline: scroll(root); animation-range: 0px 700px; } }
+      @keyframes hold { to { transform: translateY(70px); } }
     }
   }
   .when { font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
