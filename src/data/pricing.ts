@@ -68,6 +68,7 @@ export const fixedFees: { service: string; price: string; note: string }[] = [
 export const advisoryPricing: { service: string; price: string; note: string }[] = [
   { service: 'Fractional CFO', price: 'from $2,500/month', note: 'Forecasting, KPIs, banking relationships and a monthly strategy session.' },
   { service: 'Tax planning session', price: 'from $350', note: 'A focused session on salary vs. dividends, incorporation, or a specific decision. Credited toward any engagement.' },
+  { service: 'AI for finance and operations', price: 'Quoted per project', note: 'Opportunity review, business case, setup, controls and training.' },
   { service: 'Internal control and risk review', price: 'Quoted per project', note: 'Scoped to your processes, systems and size.' },
   { service: 'Transaction, M&A and financing support', price: 'Quoted per project', note: 'Buy-side and sell-side support, debt and equity raises.' },
 ];

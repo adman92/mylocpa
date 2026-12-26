@@ -138,8 +138,8 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
         {[
           ['Read receipts and match transactions', 'Reviews the exceptions and closes the month', 'Numbers early enough to act on'],
           ['Spot what changed and what looks unusual', 'Finds out why, and what it means for you', 'Problems raised before year-end'],
-          ['Model several scenarios at once', 'Recommends one and explains the trade-offs', 'Decisions made with real options'],
-        ].map((r) => <div class="ai-row" role="row">{r.map((c) => <span role="cell">{c}</span>)}</div>)}
+          ['Model several scenarios at once', 'Recommends one and explains the trade‑offs', 'Decisions made with real options'],
+        ].map((r) => <div class="ai-row" role="row">{r.map((c, i) => <span role="cell" data-l={['AI helps us', 'Your CPA', 'So you get'][i]}>{c}</span>)}</div>)}
       </div>
       <p class="after">Want this inside your own business? <a href="/services/ai-advisory">See AI for finance and operations</a></p>
     </div>
@@ -280,13 +280,13 @@ const promise = 'The CPA you meet is the one who does your work.'.split(' ');
   .ai-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: end; margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem); }
   .ai-top h2, .ai-top p { margin: 0; }
   .ai-row { display: grid; grid-template-columns: 1fr 1fr 1fr; }
-  .ai-row span { padding: 1.35rem clamp(1rem, 2.4vw, 2rem); border-top: 1px solid var(--rule); font-size: 1.08rem; line-height: 1.45; }
+  .ai-row span { text-wrap: pretty; padding: 1.35rem clamp(1rem, 2.4vw, 2rem); border-top: 1px solid var(--rule); font-size: 1.08rem; line-height: 1.45; }
   .ai-row span:first-child { background: #fff; color: var(--muted); }
   .ai-row span:nth-child(2) { background: #c9def3; border-color: #b4cfea; }
   .ai-row span:last-child { background: var(--ink); color: #fff; font-weight: 600; border-color: var(--rule-dark); }
   .ai-row.head span { font-size: 0.98rem; font-weight: 600; color: var(--ink); border: 0; padding-block: 1.1rem 0.6rem; }
   .ai-row.head span:last-child { color: #fff; }
-  @media (max-width: 860px) { .ai-top { grid-template-columns: 1fr; } .ai-row.head { display: none; } .ai-row { grid-template-columns: 1fr; margin-bottom: 1rem; } .ai-row span { padding: 0.9rem 1.1rem; border: 0; font-size: 1.02rem; } }
+  @media (max-width: 860px) { .ai-top { grid-template-columns: 1fr; } .ai-row.head { display: none; } .ai-row { grid-template-columns: 1fr; margin-bottom: 1rem; } .ai-row span { padding: 0.9rem 1.1rem; border: 0; font-size: 1.02rem; } .ai-row span::before { content: attr(data-l); display: block; font-size: 0.86rem; font-weight: 600; color: var(--blue); } .ai-row span:nth-child(2)::before { color: var(--ink-2); } .ai-row span:last-child::before { color: var(--sky); } }
 
   .serve { padding-top: clamp(4rem, 8vw, 7rem); }
   .serve h2 { margin-bottom: clamp(1.5rem, 3vw, 2rem); }
