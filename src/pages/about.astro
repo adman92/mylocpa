@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Crumbs from '../components/Crumbs.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Portrait from '../components/Portrait.astro';
 import { site } from '../config/site';
 import { timeline, education, boards, years } from '../data/founder';
 const f = site.founder;
@@ -17,14 +16,15 @@ const person = {
 };
 ---
 <Base title={`About Us | Mylo CPA, led by ${f.name}, ${f.designation}`} description={`${f.name}, ${f.designation}, founded Mylo CPA after ${years}+ years at Ernst & Young and in senior corporate finance, including five acquisitions from $15M to $135M.`} breadcrumbs={crumbs} schema={[person]}>
-  <section class="page-hero dark">
+  <section class="page-hero dark ab">
     <div class="wrap top">
       <div>
         <Crumbs items={crumbs} />
         <h1>Big Four rigour, with the attention of a firm that knows every client.</h1>
         <p class="lead">We give professionals and owner-managed businesses the quality of work usually reserved for large companies, with fixed fees and a team they can reach. {first} founded the firm, leads our work and stays close to every client.</p>
+        <p class="id"><strong>{f.name}, {f.designation}</strong><span>{f.title}, Mylo CPA</span></p>
       </div>
-      <div class="pt"><Portrait /></div>
+      <div class="pt"><img src="/adil-portrait.webp" alt={`${f.name}, ${f.designation}, founder of Mylo CPA`} width="800" height="1000" decoding="async" /></div>
     </div>
   </section>
 
@@ -63,10 +63,17 @@ const person = {
 </Base>
 <style>
   .top { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: end; }
-  .pt :global(figcaption span) { color: var(--on-dark); }
-  .pt { max-width: 340px; justify-self: end; width: 100%; }
+  /* The portrait stands on the bottom edge of the header, head above a flat blue panel. */
+  .ab { padding-bottom: 0; overflow: clip; }
+  .top > div:first-child { padding-bottom: clamp(3rem, 6vw, 5.25rem); }
+  .id { display: grid; margin: 1.75rem 0 0; }
+  .id strong { font-size: 1.1rem; font-weight: 600; }
+  .id span { color: var(--on-dark); font-size: 0.95rem; }
+  .pt { position: relative; isolation: isolate; width: 100%; max-width: 430px; justify-self: end; padding: 0 1.25rem; }
+  .pt::before { content: ''; position: absolute; z-index: -1; inset: 6% 0 -60px; background: #7fb2e5; }
+  .pt img { width: 100%; height: auto; }
   .bio { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-  @media (max-width: 900px) { .top, .bio { grid-template-columns: 1fr; } .pt { justify-self: start; max-width: 300px; } }
+  @media (max-width: 900px) { .top, .bio { grid-template-columns: 1fr; } .pt { justify-self: center; max-width: 340px; } .top { gap: 0; } .top > div:first-child { padding-bottom: 2.25rem; } }
   .bio .prose h2 { margin-top: 0; }
   aside h3 { font-size: 1.2rem; }
   .small-list li { padding: 0.75rem 0; font-size: 0.97rem; }
@@ -82,7 +89,9 @@ const person = {
       .timeline { view-timeline: --career; }
       .timeline::before { transform-origin: 50% 0; animation: draw 1s linear both; animation-timeline: --career; animation-range: entry 20% exit 0%; }
       @keyframes draw { from { transform: scaleY(0.04); } }
-      @media (min-width: 901px) { .pt { animation: lift 1s linear both; animation-timeline: scroll(root); animation-range: 0px 600px; } @keyframes lift { to { transform: translateY(-64px); } } }
+      /* The panel moves behind the portrait, for depth. */
+      .pt::before { animation: lift 1s linear both; animation-timeline: scroll(root); animation-range: 0px 600px; }
+      @keyframes lift { to { transform: translateY(-40px); } }
     }
   }
   .when { font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
