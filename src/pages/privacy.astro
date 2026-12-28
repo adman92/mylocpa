@@ -15,9 +15,22 @@ import { site } from '../config/site';
   <h2>How we use it</h2>
   <p>To respond to your enquiry, prepare a proposal, and provide services you engage us for. If you opt in, we send occasional tax reminders and insights in line with Canada’s Anti-Spam Legislation (CASL). You can unsubscribe at any time.</p>
   <h2>Sharing</h2>
-  <p>We do not sell personal information. We use trusted service providers (for example, form delivery, email, scheduling and practice management software) who process information on our behalf. Some providers may store data outside Canada, where it may be subject to local laws.</p>
+  <p>We do not sell personal information. We use trusted service providers (for example, form delivery, email, scheduling, practice management and AI software) who process information on our behalf. Some providers may store data outside Canada, where it may be subject to local laws.</p>
   <h2>Client files</h2>
   <p>Documents for engagements are exchanged through a secure portal, never through website forms. Client records are kept in line with professional and CRA retention requirements.</p>
+  <h2 id="ai">How we use AI with client information</h2>
+  <p>We use AI tools to help with client work, such as reading receipts, suggesting how transactions are coded, comparing one period with another and preparing drafts. Using AI does not change our duty to keep your information private and confidential.</p>
+  <ul>
+    <li><b>Safeguards first.</b> We review a tool’s security, storage and privacy terms before it is used on client files.</li>
+    <li><b>No training on your data.</b> We only use tools whose providers agree not to use client information to train their models.</li>
+    <li><b>Only what is needed.</b> We limit the information a tool receives to what the task requires, and remove identifying details where practical.</li>
+    <li><b>Limited access.</b> Each client’s records are kept separate, and access is limited to people who need it for the work.</li>
+    <li><b>Human review.</b> AI does not decide tax positions, file returns, sign documents or move money. A CPA reviews the work.</li>
+  </ul>
+  <p>We will tell you which AI tools are used on your file and why. AI providers may process or store information outside Canada, as described under Sharing.</p>
+  <p>You can ask us to leave AI out of your file at any time. We will tell you if that affects timing or fees before we go ahead.</p>
+  <h2>If something goes wrong</h2>
+  <p>If a breach of our safeguards creates a real risk of significant harm to you, we will notify you and report it to the Privacy Commissioner of Canada, as the law requires.</p>
   <h2>Your rights</h2>
-  <p>You may request access to, or correction of, your personal information, or withdraw consent, by emailing {site.emailLive ? <a href={`mailto:${site.email}`}>{site.email}</a> : <a href="/contact">our contact form</a>}.</p>
+  <p>You may request access to, or correction of, your personal information, or withdraw consent, through {site.emailLive ? <a href={`mailto:${site.email}`}>{site.email}</a> : <a href="/contact">our contact form</a>}.</p>
 </Legal>
