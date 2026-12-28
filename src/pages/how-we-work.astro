@@ -25,6 +25,7 @@ const faqs = [
   { q: 'What does an AI-enabled accounting firm do differently?', a: `AI handles much of the reading, matching and comparing, so our team has more time to review your numbers and advise you. At Mylo CPA, the work is reviewed by ${f.name}, ${f.designation}, before it is filed or sent to you.` },
   { q: 'Is it cheaper because you use AI?', a: 'That is not the goal. We use the time AI saves to look at your numbers more often, raise issues earlier and give you better advice. You still get a fixed fee in writing before we start.' },
   { q: 'Will AI make decisions about my taxes?', a: 'No. AI can check figures and prepare comparisons. A CPA decides the tax position, reviews the return and stands behind it.' },
+  { q: 'Is my information kept confidential when you use AI?', a: 'Yes. Our use of AI does not change our duty to keep your information private and confidential. We put appropriate safeguards in place, only use tools that agree not to train on your data, and tell you which ones touch your file. You can also ask us to leave AI out of your file.' },
   { q: 'Is the client view available now?', a: 'We are building it for our bookkeeping clients. The sample on this page shows what we are working towards, using made-up figures. Asking questions of your own numbers is planned for a later version.' },
   { q: 'Do I have to use it?', a: 'No. If you would rather get a report by email and a phone call, that works too.' },
 ];
@@ -68,10 +69,12 @@ const faqs = [
   <section class="limits">
     <div class="no">
       <h2>What AI doesn't do here.</h2>
+      <p>The judgement calls stay with a CPA. AI prepares and checks, and our team decides.</p>
       <ul><li>Decide a tax position</li><li>File a return or sign anything</li><li>Move your money</li><li>Send you advice nobody has checked</li></ul>
     </div>
     <div class="data">
-      <h2>How we treat your data.</h2>
+      <h2>How we protect your data.</h2>
+      <p>Using AI will not compromise the privacy or confidentiality of your information. We put appropriate safeguards in place before a tool is used on your file.</p>
       <ul><li>We tell you which AI tools touch your file, and why</li><li>We only use tools that agree not to train on your data</li><li>Each client's records are kept separate</li><li>You can ask us to leave AI out of your file</li></ul>
     </div>
   </section>
@@ -105,6 +108,7 @@ const faqs = [
   .limits > div { padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 4rem); }
   .no { background: var(--ink); padding-left: max(1.25rem, (100vw - var(--max)) / 2) !important; }
   .data { background: #2f6196; padding-right: max(1.25rem, (100vw - var(--max)) / 2) !important; }
+  .limits p { margin: 0.9rem 0 0; font-size: 1.12rem; max-width: 46ch; }
   .limits ul { list-style: none; margin: 1.5rem 0 0; padding: 0; }
   .limits li { padding: 0.8rem 0; border-top: 1px solid rgb(255 255 255 / 0.28); font-size: 1.08rem; }
   @media (max-width: 860px) {
