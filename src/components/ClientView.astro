@@ -99,7 +99,7 @@ const sum = (r: [string, number][]) => r.reduce((t, [, n]) => t + n, 0);
   .a { margin-top: 0.9rem; }
   .a p { margin: 0; max-width: 62ch; }
   .a .src { margin-top: 0.35rem; color: var(--muted); font-size: 0.92rem; }
-  @media (max-width: 960px) { .app { grid-template-columns: 1fr; } .sample { margin-left: 0; width: 100%; order: -1; margin-bottom: 0.5rem; } }
+  @media (max-width: 960px) { .app { grid-template-columns: 1fr; } .app > .live { order: -1; } .sample { margin-left: 0; width: 100%; order: -1; margin-bottom: 0.5rem; } }
   @media (max-width: 620px) {
     .tabs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.3fr); margin-inline: 0; }
     .sample { grid-column: 1 / -1; }
