@@ -1,0 +1,141 @@
+---
+// A working sample of the client view. All figures come from data/clientView.ts and are made up.
+import { views } from '../data/clientView';
+const $ = (n: number) => '$' + n.toLocaleString('en-CA');
+const sum = (r: [string, number][]) => r.reduce((t, [, n]) => t + n, 0);
+---
+<div class="cv" id="client-view">
+  <div class="tabs" role="group" aria-label="Choose a sample business">
+    {views.map((v, i) => <button type="button" data-view={v.id} aria-pressed={i === 0 ? 'true' : 'false'}>{v.tab}</button>)}
+    <span class="sample">Sample, made-up figures</span>
+  </div>
+  {views.map((v, i) => {
+    const rev = sum(v.revenue), exp = sum(v.expenses), top = Math.max(...v.revenue.map((r) => r[1]), ...v.expenses.map((r) => r[1]));
+    return (
+      <div class="app" data-panel={v.id} hidden={i !== 0}>
+        <section class="report" aria-label={`${v.business}, November report`}>
+          <header><h3>{v.business}</h3><p><strong>November 2026</strong> <span class="ok">Reviewed by your CPA</span></p></header>
+          <dl class="top">
+            <div class="net"><dt>Net income</dt><dd>{$(v.net)}</dd></div>
+            <div><dt>Cash in the bank</dt><dd>{$(v.cash)}</dd></div>
+            <div><dt>{v.watch.label}</dt><dd>{v.watch.value}</dd><dd class="n">{v.watch.note}</dd></div>
+          </dl>
+          <div class="bars">
+            <div><h4><span>{v.revenueTitle}</span><span>{$(rev)}</span></h4>{v.revenue.map(([k, n]) => <p><span>{k}</span><span>{$(n)}</span><i style={`width:${(n / top) * 100}%`}></i></p>)}</div>
+            <div class="ex"><h4><span>Expenses</span><span>{$(exp)}</span></h4>{v.expenses.map(([k, n]) => <p><span>{k}</span><span>{$(n)}</span><i style={`width:${(n / top) * 100}%`}></i></p>)}</div>
+          </div>
+          <p class="note"><strong>Note from our team</strong> {v.note}</p>
+        </section>
+        <section class="live" aria-label="December so far">
+          <header><h3>December so far</h3><p class="count" aria-live="polite"><b>{v.items.length}</b> <span>questions for you</span></p></header>
+          <p class="hint">Live from your bank feed. Not reviewed yet.</p>
+          <ul>
+            {v.items.map((t) => (
+              <li>
+                <p class="t"><strong>{t.what}</strong><span>{t.amount}</span></p>
+                <p class="d">{t.date}. {t.ask}</p>
+                <div class="opts"><button type="button">{t.suggested}</button><button type="button">{t.other}</button><button type="button" data-team>Ask my team</button></div>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section class="ask" aria-label="Ask your numbers">
+          <div class="askq"><h3>Ask your numbers</h3><p>Planned. Here's how it could look.</p></div>
+          <div class="aska"><button type="button" class="q" aria-expanded="false">{v.ask.q}</button><div class="a" hidden><p>{v.ask.a}</p><p class="src">From: {v.ask.from}</p></div></div>
+        </section>
+      </div>
+    );
+  })}
+</div>
+<style>
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; }
+  .tabs button { font: 600 0.98rem/1.2 var(--font-body); min-height: 48px; padding: 0.7rem 1.25rem; border: 0; background: var(--ink-2); color: #fff; cursor: pointer; transition: background 0.2s; }
+  .tabs button:hover { background: #21457c; }
+  .tabs button[aria-pressed='true'] { background: #fff; color: var(--ink); }
+  .tabs button:focus-visible { outline-color: var(--sky); }
+  .sample { margin-left: auto; color: var(--on-dark); font-size: 0.95rem; }
+  .app { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); background: #fff; color: var(--ink); }
+  .app[hidden], .a[hidden] { display: none; }
+  .app > section { padding: clamp(1.25rem, 2.6vw, 2.25rem); }
+  h3 { margin: 0; font-size: 1.35rem; font-weight: 500; letter-spacing: -0.025em; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; }
+  header p { margin: 0; font-size: 0.95rem; }
+  .ok { margin-left: 0.5rem; color: var(--blue); font-weight: 600; }
+  .top { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1rem 1.5rem; margin: 1.6rem 0 1.9rem; }
+  .top dt { color: var(--muted); font-size: 0.92rem; line-height: 1.35; }
+  .top dd { margin: 0.15rem 0 0; font-size: 1.55rem; line-height: 1.15; font-weight: 400; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .top .net dd { font-size: clamp(2.3rem, 4vw, 3.2rem); font-weight: 300; }
+  .top .n { font-size: 0.86rem; letter-spacing: 0; color: var(--muted); }
+  .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.25rem; }
+  h4 { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.6rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); font-size: 0.98rem; }
+  .bars p { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; margin: 0 0 0.75rem; font-size: 0.95rem; line-height: 1.4; }
+  .bars p span:last-of-type, h4 span:last-child { font-variant-numeric: tabular-nums; }
+  .bars i { grid-column: 1 / -1; height: 9px; background: var(--blue-mark); }
+  .ex i { background: #a9c8e6; }
+  .report { display: flex; flex-direction: column; }
+  .note { margin: auto 0 0; padding: 1rem 1.15rem; background: var(--wash); font-size: 0.98rem; }
+  .note strong { display: block; }
+  .live { background: #dfeaf6; }
+  .count b { font-weight: 600; }
+  .count { color: var(--ink-2); font-weight: 600; }
+  .hint { margin: 0.3rem 0 0.9rem; font-size: 0.92rem; color: #3d5070; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-top: 1px solid #b9cfe6; padding: 0.85rem 0 0.95rem; }
+  .t { display: flex; justify-content: space-between; gap: 1rem; margin: 0; line-height: 1.4; }
+  .t span { font-variant-numeric: tabular-nums; }
+  .d { margin: 0 0 0.55rem; font-size: 0.93rem; color: #3d5070; }
+  .opts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .opts button { font: 600 0.88rem/1.2 var(--font-body); min-height: 40px; padding: 0.5rem 0.8rem; border-radius: 4px; border: 1px solid #7f9fc2; background: #fff; color: var(--ink); cursor: pointer; }
+  .opts button:hover { border-color: var(--ink); }
+  .opts button:first-child { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .opts button:first-child:hover { background: var(--ink-2); }
+  .opts button[data-team] { background: none; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding-inline: 0.35rem; }
+  .live :global(.done) { margin: 0; font-size: 0.93rem; font-weight: 600; color: var(--ink-2); }
+  .live :global(.done button) { font: inherit; background: none; border: 0; padding: 0.4rem; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .ask { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem 2.5rem; border-top: 1px solid var(--rule); background: var(--wash); }
+  .askq p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem; }
+  .q { font: 500 1.05rem/1.35 var(--font-body); width: 100%; text-align: left; min-height: 52px; padding: 0.8rem 1rem; background: #fff; border: 1px solid #9db4ce; border-radius: 6px; color: var(--ink); cursor: pointer; }
+  .q:hover { border-color: var(--ink); }
+  .a { margin-top: 0.9rem; }
+  .a p { margin: 0; max-width: 62ch; }
+  .a .src { margin-top: 0.35rem; color: var(--muted); font-size: 0.92rem; }
+  @media (max-width: 960px) { .app { grid-template-columns: 1fr; } .sample { margin-left: 0; width: 100%; order: -1; margin-bottom: 0.5rem; } }
+  @media (max-width: 620px) {
+    .tabs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.3fr); margin-inline: 0; }
+    .sample { grid-column: 1 / -1; }
+    .tabs button { padding: 0.6rem 0.3rem; font-size: 0.88rem; min-width: 0; } .bars { margin-bottom: 1.25rem; }
+    .top { grid-template-columns: 1fr 1fr; } .top .net { grid-column: 1 / -1; }
+    .bars, .ask { grid-template-columns: 1fr; }
+    .ok { margin-left: 0; display: block; }
+  }
+</style>
+<script>
+  const root = document.getElementById('client-view')!;
+  const tabs = root.querySelectorAll<HTMLButtonElement>('[data-view]');
+  tabs.forEach((b) => b.addEventListener('click', () => {
+    tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.view; });
+  }));
+  // Answering a question files it; "Undo" brings the choices back.
+  root.querySelectorAll<HTMLElement>('.live').forEach((live) => {
+    const count = () => {
+      const n = [...live.querySelectorAll<HTMLElement>('.opts')].filter((o) => !o.hidden).length;
+      live.querySelector('.count b')!.textContent = n ? String(n) : '';
+      live.querySelector('.count span')!.textContent = n === 0 ? 'All answered' : n === 1 ? 'question for you' : 'questions for you';
+    };
+    live.querySelectorAll<HTMLElement>('.opts').forEach((opts) => opts.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      const done = opts.nextElementSibling as HTMLElement | null ?? opts.parentElement!.appendChild(opts.parentElement!.querySelector('.d')!.cloneNode() as HTMLElement);
+      done.className = done.className.replace(/\bd\b/, 'done');
+      done.textContent = b.hasAttribute('data-team') ? 'Sent to your team.' : `${b.textContent}. We'll check it at month-end.`;
+      const undo = document.createElement('button');
+      undo.type = 'button'; undo.textContent = 'Undo';
+      undo.addEventListener('click', () => { opts.hidden = false; opts.style.display = ''; done.remove(); count(); b.focus(); });
+      done.append(' ', undo);
+      opts.hidden = true; opts.style.display = 'none'; count(); undo.focus();
+    })));
+  });
+  root.querySelectorAll<HTMLButtonElement>('.q').forEach((q) => q.addEventListener('click', () => {
+    const a = q.nextElementSibling as HTMLElement;
+    a.hidden = !a.hidden; q.setAttribute('aria-expanded', String(!a.hidden));
+  }));
+</script>

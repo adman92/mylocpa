@@ -19,6 +19,9 @@ export async function GET() {
 - Book a free discovery call: ${site.bookingUrl || `${u}/contact`}
 - Does not currently provide audit or review engagements.
 
+## How we work
+- [How Mylo CPA uses AI, reviewed by a CPA](${u}/how-we-work)
+
 ## Services
 ${services.map((s) => `- [${s.name}](${u}/services/${s.slug}): ${s.short}${s.priceHint ? ` Starting at ${s.priceHint}.` : ''}`).join('\n')}
 

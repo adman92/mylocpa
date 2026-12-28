@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import ClientView from '../components/ClientView.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Cta from '../components/Cta.astro';
+import { site } from '../config/site';
+import { faqSchema } from '../lib/schema';
+const f = site.founder;
+const crumbs = [{ name: 'How we work', href: '/how-we-work' }];
+const promises = [
+  { t: 'Your books close on a date we agree in writing.', b: 'You know when each month will be final, so you can plan around real numbers instead of chasing them.' },
+  { t: 'You hear about problems while you can still act.', b: 'A missing receipt, a margin that slips or a tax bill that is building gets raised when we see it, not at year-end.' },
+  { t: 'You see your options before you decide.', b: 'For a big tax or money decision, we model the realistic choices side by side, recommend one and explain why.' },
+];
+const services = [
+  { n: 'Bookkeeping', h: '/services/bookkeeping', ai: 'Reads receipts, suggests how to code each transaction and spots what looks off', get: 'A short list of questions, and a clean month' },
+  { n: 'Monthly reporting', h: '/services/bookkeeping', ai: 'Compares each month with the last and drafts what changed', get: 'One page that says what happened and what to do next' },
+  { n: 'Personal and corporate tax', h: '/services/corporate-tax', ai: 'Checks this year against prior years for gaps and unusual changes', get: 'A second look for missed deductions before we file' },
+  { n: 'Tax planning', h: '/services/tax-planning', ai: 'Runs several scenarios from the same set of facts', get: 'Salary, dividends or incorporating, compared in dollars' },
+  { n: 'Fractional CFO', h: '/services/fractional-cfo', ai: 'Refreshes the cash forecast as new numbers arrive', get: 'Early warning when cash gets tight, and time to respond' },
+];
+const faqs = [
+  { q: 'What does an AI-enabled accounting firm do differently?', a: `AI handles much of the reading, matching and comparing, so our team has more time to review your numbers and advise you. At Mylo CPA, the work is reviewed by ${f.name}, ${f.designation}, before it is filed or sent to you.` },
+  { q: 'Is it cheaper because you use AI?', a: 'That is not the goal. We use the time AI saves to look at your numbers more often, raise issues earlier and give you better advice. You still get a fixed fee in writing before we start.' },
+  { q: 'Will AI make decisions about my taxes?', a: 'No. AI can check figures and prepare comparisons. A CPA decides the tax position, reviews the return and stands behind it.' },
+  { q: 'Is the client view available now?', a: 'We are building it for our bookkeeping clients. The sample on this page shows what we are working towards, using made-up figures. Asking questions of your own numbers is planned for a later version.' },
+  { q: 'Do I have to use it?', a: 'No. If you would rather get a report by email and a phone call, that works too.' },
+];
+---
+<Base title="How We Work: AI-Enabled Accounting, Reviewed by a CPA" description="See how Mylo CPA uses AI to give clients earlier answers: a clear view of their numbers, problems raised sooner and options compared, all reviewed by a CPA." breadcrumbs={crumbs} schema={[faqSchema(faqs)]}>
+  <section class="page-hero dark hw">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <div class="head">
+        <h1>Know where you stand while you can still change it.</h1>
+        <div><p class="lead">AI keeps your numbers current. Our team checks them, tells you what matters and helps you decide.</p><Cta /></div>
+      </div>
+    </div>
+  </section>
+  <section class="view">
+    <div class="wrap">
+      <h2>Your business, in one view.</h2>
+      <p class="lead intro">We're building this for our bookkeeping clients. Pick a business and try answering a question.</p>
+      <ClientView />
+      <p class="cap">Reports are built around how each business earns. Live figures are always marked apart from the ones a CPA has reviewed.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="big">Three things you can hold us to.</h2>
+      <ol class="prom">{promises.map((p) => <li><h3>{p.t}</h3><p>{p.b}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section wash">
+    <div class="wrap">
+      <h2>What it means for each service.</h2>
+      <div class="svc" role="table" aria-label="What AI helps with and what you get, by service">
+        <div class="r hd" role="row"><span role="columnheader">Service</span><span role="columnheader">AI helps us</span><span role="columnheader">You get</span></div>
+        {services.map((s) => <div class="r" role="row"><span role="cell"><a href={s.h}>{s.n}</a></span><span role="cell" data-l="AI helps us">{s.ai}</span><span role="cell" data-l="You get">{s.get}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="limits">
+    <div class="no">
+      <h2>What AI doesn't do here.</h2>
+      <ul><li>Decide a tax position</li><li>File a return or sign anything</li><li>Move your money</li><li>Send you advice nobody has checked</li></ul>
+    </div>
+    <div class="data">
+      <h2>How we treat your data.</h2>
+      <ul><li>We tell you which AI tools touch your file, and why</li><li>We only use tools that agree not to train on your data</li><li>Each client's records are kept separate</li><li>You can ask us to leave AI out of your file</li></ul>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} />
+  <CtaBand title="See what this would look like for your business." />
+</Base>
+<style>
+  .hw { padding-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+  .head { display: grid; gap: 1.6rem; }
+  .head h1 { margin: 0; max-width: 26ch; }
+  .head > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.4rem 3rem; }
+  .head .lead { margin: 0; }
+  .view { background: var(--ink); color: #fff; padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(3rem, 6vw, 5rem); }
+  .view h2 { margin-bottom: 0.3em; }
+  .view .intro { color: var(--on-dark); margin-bottom: 1.75rem; }
+  .cap { margin: 1.25rem 0 0; color: var(--on-dark); max-width: 75ch; }
+  .big { font-size: clamp(2.1rem, 4.6vw, 3.75rem); line-height: 1.08; letter-spacing: -0.032em; }
+  .prom { list-style: none; margin: clamp(2rem, 4vw, 3.25rem) 0 0; padding: 0; }
+  .prom li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0.5rem clamp(2rem, 6vw, 5rem); padding: clamp(1.4rem, 2.6vw, 2.1rem) 0; border-top: 1px solid var(--rule); }
+  .prom h3 { margin: 0; font-size: clamp(1.35rem, 2.3vw, 1.85rem); font-weight: 500; line-height: 1.22; letter-spacing: -0.028em; max-width: 24ch; }
+  .prom p { margin: 0; color: var(--muted); font-size: 1.08rem; }
+  .svc { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+  .r { display: grid; grid-template-columns: 0.8fr 1.25fr 1.25fr; }
+  .r span { padding: 1.2rem clamp(1rem, 2.2vw, 1.75rem); border-top: 1px solid var(--rule); line-height: 1.45; text-wrap: pretty; background: #fff; }
+  .r span:nth-child(2) { color: var(--muted); }
+  .r span:last-child { background: #c9def3; border-color: #b4cfea; font-weight: 600; }
+  .r a { font-weight: 600; color: var(--ink); }
+  .hd span { border: 0; font-weight: 600; padding-block: 1rem 0.7rem; color: var(--ink) !important; }
+  .limits { display: grid; grid-template-columns: 1fr 1fr; color: #fff; }
+  .limits > div { padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 4rem); }
+  .no { background: var(--ink); padding-left: max(1.25rem, (100vw - var(--max)) / 2) !important; }
+  .data { background: #2f6196; padding-right: max(1.25rem, (100vw - var(--max)) / 2) !important; }
+  .limits ul { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .limits li { padding: 0.8rem 0; border-top: 1px solid rgb(255 255 255 / 0.28); font-size: 1.08rem; }
+  @media (max-width: 860px) {
+    .prom li, .limits { grid-template-columns: 1fr; }
+    .hd { display: none; }
+    .r { grid-template-columns: 1fr; margin-bottom: 1rem; }
+    .r span { border: 0; padding: 0.8rem 1.1rem; }
+    .r span[data-l]::before { content: attr(data-l); display: block; font-size: 0.86rem; font-weight: 600; color: var(--ink-2); }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .r:not(.hd) { view-timeline: --row; }
+      .r:not(.hd) span:last-child { animation: pass 1s ease-in-out both; animation-timeline: --row; animation-range: cover 8% cover 28%; }
+      @keyframes pass { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+    }
+  }
+</style>

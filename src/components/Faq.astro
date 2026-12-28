@@ -16,13 +16,13 @@ const { faqs, title = 'Frequently asked questions' } = Astro.props;
   </div>
 </section>
 <style>
-  .faq { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
-  @media (max-width: 860px) { .faq { grid-template-columns: 1fr; gap: 1rem; } }
+  .faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 3rem; }
+  @media (max-width: 860px) { .faq { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
   details { border-bottom: 1px solid var(--rule); padding: 1.1rem 0; }
   summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: '+'; font-size: 1.5rem; line-height: 1; color: var(--blue); transition: transform 0.2s; }
   details[open] summary::after { transform: rotate(45deg); }
-  summary h3 { margin: 0; font-size: 1.12rem; }
+  summary h3 { min-width: 0; overflow-wrap: anywhere; margin: 0; font-size: 1.12rem; }
   details p { margin: 0.75rem 0 0; color: var(--muted); max-width: 65ch; }
 </style>
