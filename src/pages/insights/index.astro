@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights')).sort((a, b) => +b.data.published - +a.data.published || a.id.localeCompare(b.id));
 const groups = [
   { id: 'individuals', t: 'For individuals', c: ['Individuals'] },
-  { id: 'self-employed', t: 'For the self-employed, by profession', c: ['Self-employed', 'By profession'] },
+  { id: 'self-employed', t: 'For the self‑employed, by profession', c: ['Self-employed', 'By profession'] },
   { id: 'planning', t: 'Deadlines and planning', c: null },
   { id: 'ai', t: 'AI in your finances', c: ['AI'] },
 ];
@@ -29,7 +29,7 @@ const crumbs = [{ name: 'Insights', href: '/insights' }];
       {sets.map((g) => (
         <section class="grp" id={g.id}>
           <h2>{g.t}</h2>
-          <div>{g.posts.map((p) => <a class="post" href={`/insights/${p.id}`}><h3>{p.data.title}</h3><p>{p.data.description}</p></a>)}</div>
+          <div>{g.posts.map((p) => <a class="post" href={`/insights/${p.id}`}><h3>{p.data.title.replace(/(\w)-(\w)/g, '$1‑$2')}</h3><p>{p.data.description}</p></a>)}</div>
         </section>
       ))}
     </div>

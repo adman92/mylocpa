@@ -22,7 +22,7 @@ const ON = {
   ],
 };
 
-export const SMALL_BUSINESS_RATE_ON = 0.122; // 9% federal + 3.2% Ontario, first $500k of active business income
+export const SMALL_BUSINESS_RATE_ON = 0.112; // 9% federal + 2.2% Ontario (Ontario was 3.2% before July 1, 2026; years spanning that date are prorated), first $500k of active business income
 export const GENERAL_RATE_ON = 0.265;
 export const SBD_LIMIT = 500000;
 

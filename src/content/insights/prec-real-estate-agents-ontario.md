@@ -2,8 +2,9 @@
 title: "Should a real estate agent in Ontario set up a PREC?"
 description: "What a Personal Real Estate Corporation (PREC) is, how it can save Ontario real estate agents tax, what it costs, and when it makes sense."
 published: 2026-12-13
+updated: 2026-12-30
 category: Real estate
-answer: "A Personal Real Estate Corporation (PREC) lets an Ontario real estate agent or broker earn commissions through a corporation taxed at 12.2% on the first $500,000 of active business income. It usually makes sense once you consistently earn more than you need to live on, because the benefit comes from leaving surplus income in the corporation. If you spend everything you earn, the extra accounting costs can outweigh the savings."
+answer: "A Personal Real Estate Corporation (PREC) lets an Ontario real estate agent or broker earn commissions through a corporation taxed at 11.2% on the first $500,000 of active business income. It usually makes sense once you consistently earn more than you need to live on, because the benefit comes from leaving surplus income in the corporation. If you spend everything you earn, the extra accounting costs can outweigh the savings."
 faqs:
   - q: "When did Ontario allow PRECs?"
     a: "Ontario began permitting Personal Real Estate Corporations on October 1, 2020."
@@ -15,9 +16,9 @@ Since October 1, 2020, registered real estate agents and brokers in Ontario have
 
 ## How a PREC saves tax
 
-As a sole proprietor, every dollar of commission is taxed at your personal marginal rate, up to 53.53% in Ontario. Inside a PREC, active business income is taxed at **12.2%** on the first $500,000. You then pay personal tax only on what you take out as salary or dividends.
+As a sole proprietor, every dollar of commission is taxed at your personal marginal rate, up to 53.53% in Ontario. Inside a PREC, active business income is taxed at **11.2%** on the first $500,000. Ontario lowered its small business rate on July 1, 2026, so a year that spans that date is taxed at a blended rate. You then pay personal tax only on what you take out as salary or dividends.
 
-**Example:** an agent earning $250,000 in net commission who needs $120,000 a year to live could leave around $130,000 in the corporation. Taxed at 12.2% instead of their top personal rate, that's a large deferral every year, which can be invested or used for future slow years.
+**Example:** an agent earning $250,000 in net commission who needs $120,000 a year to live could leave around $130,000 in the corporation. Taxed at 11.2% instead of their top personal rate, that's a large deferral every year, which can be invested or used for future slow years.
 
 ## What it costs
 

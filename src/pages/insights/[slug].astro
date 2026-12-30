@@ -38,7 +38,23 @@ const article = {
   {d.faqs.length > 0 && <div class="wash"><Faq faqs={d.faqs} /></div>}
   <CtaBand />
 </Base>
+<script>
+  // Wide tables stack on phones, so each cell carries its column name.
+  document.querySelectorAll('.body table').forEach((t) => {
+    const heads = [...t.querySelectorAll('thead th')].map((h) => h.textContent ?? '');
+    if (heads.length < 3) return;
+    t.classList.add('stack');
+    t.querySelectorAll('tbody tr').forEach((r) => [...r.children].forEach((c, i) => { if (i) c.setAttribute('data-l', heads[i]); }));
+  });
+</script>
 <style>
+  @media (max-width: 600px) {
+    .body :global(table.stack thead) { display: none; }
+    .body :global(table.stack tr) { display: block; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+    .body :global(table.stack td) { display: block; border: 0; padding: 0.15rem 0; }
+    .body :global(table.stack td:first-child) { font-weight: 600; font-size: 1.05rem; }
+    .body :global(table.stack td[data-l]::before) { content: attr(data-l) ': '; color: var(--muted); }
+  }
   /* Reading progress, tucked under the header. */
   .progress { display: none; }
   @media screen and (prefers-reduced-motion: no-preference) {

@@ -26,7 +26,7 @@ export const industries: Industry[] = [
     ],
     services: ['personal-tax', 'hst', 'corporate-tax', 'bookkeeping', 'tax-planning'],
     faqs: [
-      { q: 'Should a real estate agent in Ontario incorporate?', a: 'A Personal Real Estate Corporation (PREC) usually makes sense once you earn meaningfully more than you spend personally, because retained income is taxed at the 12.2% small business rate instead of your personal rate. It adds annual costs for the T2 and financial statements, so we compare both options with your numbers.' },
+      { q: 'Should a real estate agent in Ontario incorporate?', a: 'A Personal Real Estate Corporation (PREC) usually makes sense once you earn meaningfully more than you spend personally, because retained income is taxed at the 11.2% small business rate instead of your personal rate. It adds annual costs for the T2 and financial statements, so we compare both options with your numbers.' },
       { q: 'Can real estate agents deduct their car?', a: 'Yes, the business-use portion of vehicle costs (fuel, insurance, maintenance, lease or capital cost allowance) is deductible if you keep a mileage log. Commuting to a single brokerage office generally does not count as business use.' },
     ],
   },
@@ -63,7 +63,7 @@ export const industries: Industry[] = [
     ],
     services: ['corporate-tax', 'tax-planning', 'financial-statements', 'personal-tax', 'payroll'],
     faqs: [
-      { q: 'When should a doctor incorporate in Ontario?', a: 'Many physicians benefit once their income exceeds their personal spending, because retained earnings are taxed at 12.2% inside a medicine professional corporation instead of personal rates above 50% at the top bracket. Residents and new graduates should model it first, since incorporation adds annual costs.' },
+      { q: 'When should a doctor incorporate in Ontario?', a: 'Many physicians benefit once their income exceeds their personal spending, because retained earnings are taxed at 11.2% inside a medicine professional corporation instead of personal rates above 50% at the top bracket. Residents and new graduates should model it first, since incorporation adds annual costs.' },
       { q: 'Do doctors have to charge HST?', a: 'Most physician services covered by OHIP and most medically necessary services are HST-exempt. Some services, such as certain cosmetic procedures and medical-legal reports, may be taxable.' },
     ],
   },

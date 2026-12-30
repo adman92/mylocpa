@@ -78,7 +78,7 @@ export const services: Service[] = [
     priceHint: 'from $1,050',
     faqs: [
       { q: 'When is a T2 corporate return due?', a: 'A T2 must be filed within six months of the corporation’s fiscal year-end. Any balance owing is generally due within two months of year-end, or three months for a Canadian-controlled private corporation that claimed the small business deduction and meets certain conditions.' },
-      { q: 'What is the small business tax rate in Ontario?', a: 'For a Canadian-controlled private corporation, the combined federal and Ontario rate on the first $500,000 of active business income is 12.2% (9% federal plus 3.2% Ontario). Income above that is taxed at the general rate of 26.5%.' },
+      { q: 'What is the small business tax rate in Ontario?', a: 'For a Canadian-controlled private corporation, the combined federal and Ontario rate on the first $500,000 of active business income is 11.2% (9% federal plus 2.2% Ontario). Ontario cut its rate from 3.2% on July 1, 2026, so a tax year that spans that date uses a blend of the two. Income above that is taxed at the general rate of 26.5%.' },
       { q: 'Do you prepare the financial statements too?', a: 'Yes. Most clients choose our year-end package, which includes the financial statements, the T2, and the owner’s T4 or T5 slips for one fixed fee.' },
     ],
   },
@@ -101,7 +101,7 @@ export const services: Service[] = [
     idealFor: ['High-income professionals', 'New business owners', 'Real estate investors', 'Families planning ahead'],
     priceHint: 'from $350 per session',
     faqs: [
-      { q: 'When does it make sense to incorporate?', a: 'Incorporation usually pays off when your business earns more than you need to live on, because profits left in the corporation are taxed at 12.2% instead of your personal marginal rate. It also adds costs and paperwork, so we model your numbers before you decide.' },
+      { q: 'When does it make sense to incorporate?', a: 'Incorporation usually pays off when your business earns more than you need to live on, because profits left in the corporation are taxed at 11.2% instead of your personal marginal rate. It also adds costs and paperwork, so we model your numbers before you decide.' },
       { q: 'Is salary or dividends better?', a: 'It depends on your income, RRSP and CPP goals, other income and family situation. Salary creates RRSP room and CPP benefits, while dividends can lower payroll costs. Most owners benefit from a deliberate mix that is reviewed each year.' },
     ],
   },

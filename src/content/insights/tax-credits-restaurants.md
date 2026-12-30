@@ -4,7 +4,7 @@ description: "The tax credits and deductions Ontario restaurants can use in 2026
 published: 2026-12-30
 category: By profession
 industry: restaurants
-answer: "Restaurants have more credits than most small businesses. You may qualify for up to $2,000 a year for each eligible apprentice, such as a cook in the first 24 months of a registered apprenticeship, and up to $3,000 per co-op student placement. HST on almost all of your costs can also be recovered."
+answer: "Restaurants have more credits than most small businesses. You may qualify for up to $2,000 a year for each eligible apprentice, such as a cook in the first 24 months of a registered apprenticeship, and up to $3,000 per co-op student placement. You can also recover the HST you pay on most business costs."
 faqs:
   - q: "Is there a tax credit for hiring an apprentice cook?"
     a: "Yes, there can be. The federal apprenticeship job creation tax credit is 10% of eligible wages, up to $2,000 per apprentice each year, during the first 24 months of a registered contract in a Red Seal trade. Cook is a Red Seal trade."
@@ -22,7 +22,7 @@ Thin margins make small credits worth chasing. These are the ones to raise with 
 |---|---|---|
 | Apprenticeship job creation credit | 10% of eligible wages, up to $2,000 a year per apprentice | A cook or other Red Seal apprentice in the first 24 months of a registered contract |
 | Ontario co-op education credit | 25% to 30% of eligible pay, up to $3,000 per placement. Refundable | Culinary or hospitality students from a qualifying co-op program |
-| HST input tax credits | The HST on nearly all business costs | You're registered |
+| HST input tax credits | The HST you pay on business costs | You're registered |
 | Employer Health Tax exemption | No EHT on the first $1 million of Ontario payroll | Eligible private employers with payroll up to $5 million |
 
 **The apprentice credit isn't refundable.** It reduces the federal tax you owe. If you owe none this year, you can carry it back three years or forward 20.
