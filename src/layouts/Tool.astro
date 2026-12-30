@@ -3,10 +3,14 @@ import Base from './Base.astro';
 import Crumbs from '../components/Crumbs.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
+import LinkList from '../components/LinkList.astro';
+import { getEntry } from 'astro:content';
+import { tools } from '../data/tools';
 import { site } from '../config/site';
 import { faqSchema } from '../lib/schema';
 interface Props { title: string; h1: string; description: string; intro: string; slug: string; faqs: { q: string; a: string }[] }
 const { title, h1, description, intro, slug, faqs } = Astro.props;
+const guides = await Promise.all((tools.find((t) => t.slug === slug)?.guides ?? []).map((id) => getEntry('insights', id)));
 const crumbs = [{ name: 'Tools', href: '/tools' }, { name: h1, href: `/tools/${slug}` }];
 const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, url: `${site.url}/tools/${slug}`, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD' }, provider: { '@id': `${site.url}/#organization` } };
 ---
@@ -20,13 +24,19 @@ const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name:
   </section>
   <section class="section-tight">
     <div class="wrap tool"><slot /></div>
-    <div class="wrap"><p class="disclaimer">Estimates only, based on published {new Date().getFullYear()} rates and the simplified assumptions shown. Not tax advice. Your inputs stay in your browser unless you choose to send them to us.</p></div>
+    <div class="wrap"><p class="disclaimer">Estimates only, based on published rates and the simplified assumptions on this page. Not tax advice. Your inputs stay in your browser unless you choose to send them to us.</p></div>
+    {guides.length > 0 && <div class="wrap more"><h2>Read the guide</h2><LinkList items={guides.map((g) => ({ href: `/insights/${g!.id}`, name: g!.data.title, short: g!.data.description }))} /></div>}
   </section>
   <slot name="after" />
   <div class="wash"><Faq faqs={faqs} /></div>
   <CtaBand title="Want us to check the numbers?" body="Book a free discovery call and we'll run your real situation, not just an estimate." />
 </Base>
 <style>
+  .more { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .more h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: 1rem; }
+  .tool :global(.checkbox) { margin-bottom: 0.9rem; }
+  .tool :global(.result .rl), .tool :global(.result .rm) { color: #c0d0e4; margin: 0; }
+  .tool :global(.result .rm:not(:empty)) { margin-top: 1.25rem; }
   .tool { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
   @media (max-width: 900px) { .tool { grid-template-columns: 1fr; } }
   .tool :global(form) { background: var(--wash); padding: clamp(1.5rem, 3vw, 2.25rem); }

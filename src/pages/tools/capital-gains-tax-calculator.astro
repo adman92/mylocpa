@@ -1,0 +1,40 @@
+---
+import Tool from '../../layouts/Tool.astro';
+const faqs = [
+  { q: 'What is the capital gains tax rate in Ontario?', a: 'There isn’t a separate rate. Half of the gain is added to your income and taxed at your normal rates. For 2026 and 2027, that works out to between 9.53% and 26.76% of the gain, before the Ontario Health Premium.' },
+  { q: 'Did the capital gains inclusion rate go up to two-thirds?', a: 'No. The federal government proposed that increase in 2024 and cancelled it in March 2025. One-half of a capital gain is taxable.' },
+  { q: 'Do I pay tax when I sell my home?', a: 'Usually not, if it was your principal residence for every year you owned it. You still have to report the sale. A home owned for less than 365 days is generally taxed as business income, unless a listed life event applies.' },
+];
+---
+<Tool title="Capital Gains Tax Calculator Ontario 2026 and 2027" h1="Capital gains tax calculator" slug="capital-gains-tax-calculator" description="Free capital gains tax calculator for Ontario, 2026 and 2027. Estimate tax on selling stocks, a cottage or a rental property at the current 50% rate." intro="Estimate the tax on selling an investment, a cottage or a rental property." faqs={faqs}>
+  <form id="calc">
+    <div class="field"><label for="year">Tax year</label><select id="year"><option value="2026" selected>2026</option><option value="2027">2027</option></select></div>
+    <div class="field"><label for="sale">Sale price (CAD)</label><input id="sale" inputmode="numeric" value="700,000" /></div>
+    <div class="field"><label for="cost">What you paid, plus buying costs and improvements (CAD)</label><input id="cost" inputmode="numeric" value="500,000" /></div>
+    <div class="field"><label for="exp">Selling costs, such as commission and legal fees (CAD)</label><input id="exp" inputmode="numeric" value="30,000" /></div>
+    <div class="field"><label for="inc">Your other taxable income that year (CAD)</label><input id="inc" inputmode="numeric" value="90,000" /></div>
+    <p class="small muted">For Ontario individuals. It leaves out the principal residence exemption, the lifetime capital gains exemption, past losses, capital cost allowance that’s taxed back on a rental, and the alternative minimum tax. If you buy and sell often, the profit may be business income.</p>
+  </form>
+  <div class="result" aria-live="polite">
+    <p class="small rl" id="o-label">Estimated extra tax from the sale</p>
+    <p class="big" id="o-main">–</p>
+    <dl>
+      <dt id="l-gain">Capital gain</dt><dd id="o-gain"></dd>
+      <dt id="l-half">Taxable half</dt><dd id="o-half"></dd>
+      <dt id="l-share">Tax as a share of the gain</dt><dd id="o-share"></dd>
+      <dt id="l-keep">Left from the gain after tax</dt><dd id="o-keep"></dd>
+    </dl>
+    <p class="small rm" id="o-msg"></p>
+  </div>
+</Tool>
+<script>
+  import { personalTax, money, pct } from '../../lib/tax';
+  import { val, year, show, start } from '../../lib/calc';
+  start(() => {
+    const gain = val('sale') - val('cost') - val('exp'), inc = val('inc');
+    const g = Math.max(0, gain);
+    const tax = personalTax(inc + g / 2, year()).total - personalTax(inc, year()).total;
+    show('o-main', money(tax)); show('o-gain', money(gain)); show('o-half', money(g / 2)); show('o-share', g ? pct(tax / g) : '–'); show('o-keep', money(g - tax));
+    show('o-msg', gain < 0 ? 'This is a loss. Capital losses can generally offset capital gains this year, the past three years or future years.' : 'The gain is usually taxed in the year the sale closes.');
+  });
+</script>

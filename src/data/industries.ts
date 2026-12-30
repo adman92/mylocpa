@@ -20,7 +20,7 @@ export const industries: Industry[] = [
     short: 'Commission income, HST, PRECs and vehicle expenses, handled.',
     metaTitle: 'Accountant for Real Estate Agents in Toronto & Ontario | Mylo CPA',
     metaDescription: 'Tax and accounting for Ontario real estate agents and brokers: commission income, HST, Personal Real Estate Corporations (PRECs), expenses and instalments.',
-    intro: 'Real estate agents earn uneven commission income, charge HST, and spend heavily on marketing and vehicles. Our founder is a CPA who is also a registered real estate agent, so we understand how brokerage splits, T4As and PRECs work in practice.',
+    intro: 'Real estate agents earn uneven commission income, charge HST, and spend heavily on marketing and vehicles. Our founder is a CPA, a registered real estate agent and co-founder of a real estate brokerage, so we know brokerage splits, T4As and PRECs from both sides.',
     challenges: [
       { title: 'Personal or corporate commissions', body: 'Ontario agents can earn commissions through a Personal Real Estate Corporation (PREC). We compare both options with your numbers, then coordinate the setup with your lawyer and brokerage if it makes sense.' },
       { title: 'HST on commissions', body: 'Commissions are generally taxable, and most active agents pass the small supplier limit quickly. We handle registration, returns and input tax credits on your business costs.' },

@@ -1,0 +1,38 @@
+---
+import Tool from '../../layouts/Tool.astro';
+const faqs = [
+  { q: 'How much is land transfer tax on a $1,000,000 home?', a: 'In most of Ontario, it’s $16,475. In Toronto, the city charges the same again, for $32,950. A qualifying first-time buyer could get back up to $4,000 from Ontario and $4,475 from Toronto.' },
+  { q: 'Who counts as a first-time buyer?', a: 'You must be at least 18, move in within nine months and never have owned a home anywhere in the world. Your spouse can’t have owned one while married to you. You also need to be a Canadian citizen or permanent resident.' },
+  { q: 'When do I pay land transfer tax?', a: 'On closing, usually through your lawyer. Lenders generally won’t add it to your mortgage, so plan for it in cash.' },
+];
+---
+<Tool title="Land Transfer Tax Calculator Ontario and Toronto" h1="Land transfer tax calculator" slug="land-transfer-tax-calculator" description="Free land transfer tax calculator for Ontario and Toronto, with 2026 city rates and first-time home buyer rebates of up to $8,475." intro="Estimate Ontario and Toronto land transfer tax on a home, including first-time buyer rebates." faqs={faqs}>
+  <form id="calc">
+    <div class="field"><label for="price">Purchase price (CAD)</label><input id="price" inputmode="numeric" value="900,000" /></div>
+    <label class="checkbox"><input type="checkbox" id="toronto" checked /> <span>The home is in the City of Toronto</span></label>
+    <label class="checkbox"><input type="checkbox" id="first" /> <span>All buyers qualify as first-time buyers</span></label>
+    <label class="checkbox"><input type="checkbox" id="house" checked /> <span>It has one or two single-family homes, such as a house or condo unit</span></label>
+    <p class="small muted">For agreements signed after November 14, 2016. It leaves out the 25% Ontario and 10% Toronto non-resident speculation taxes for some foreign buyers, HST on new homes, and Toronto’s administration fee. Your lawyer will confirm the final amount.</p>
+  </form>
+  <div class="result" aria-live="polite">
+    <p class="small rl" id="o-label">Land transfer tax due on closing</p>
+    <p class="big" id="o-main">–</p>
+    <dl>
+      <dt id="l-on">Ontario tax</dt><dd id="o-on"></dd>
+      <dt id="l-city">Toronto tax</dt><dd id="o-city"></dd>
+      <dt id="l-reb">First-time buyer rebates</dt><dd id="o-reb"></dd>
+      <dt id="l-share">Share of the price</dt><dd id="o-share"></dd>
+    </dl>
+    <p class="small rm" id="o-msg"></p>
+  </div>
+</Tool>
+<script>
+  import { landTransferTax, money, pct } from '../../lib/tax';
+  import { val, on, show, start } from '../../lib/calc';
+  start(() => {
+    const p = val('price');
+    const r = landTransferTax(p, { toronto: on('toronto'), firstTime: on('first'), house: on('house') });
+    show('o-main', money(r.total)); show('o-on', money(r.ontario)); show('o-city', money(r.city)); show('o-reb', r.rebate ? `−${money(r.rebate)}` : money(0)); show('o-share', p ? pct(r.total / p) : '–');
+    show('o-msg', on('first') ? 'If only some buyers qualify, the rebate is reduced to match their share.' : 'Buying your first home? Tick the box to see the rebates.');
+  });
+</script>

@@ -39,4 +39,4 @@ As a sole proprietor, every dollar of commission is taxed at your personal margi
 
 ## Next step
 
-Run your numbers through our [incorporation calculator](/tools/incorporation-calculator). Mylo's founder is a CPA and a registered real estate agent, so we understand both sides. [Book a free call](/contact) to see if a PREC is right for you.
+Run your numbers through our [incorporation calculator](/tools/incorporation-calculator). Mylo's founder is a CPA, a registered real estate agent and co-founder of a real estate brokerage, so we understand both sides. [Book a free call](/contact) to see if a PREC is right for you.

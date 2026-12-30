@@ -1,0 +1,42 @@
+---
+import Tool from '../../layouts/Tool.astro';
+const faqs = [
+  { q: 'How much does an employee cost an employer in Ontario?', a: 'On top of the wage, you match the employee’s CPP and pay 1.4 times their EI. Vacation pay, WSIB, the Employer Health Tax and benefits may also apply.' },
+  { q: 'Do small businesses pay the Employer Health Tax?', a: 'Often not. Eligible private employers get an exemption on their first $1 million of Ontario payroll. The exemption is shared between associated companies, and isn’t available above $5 million of payroll.' },
+  { q: 'Do I need WSIB coverage?', a: 'Many Ontario businesses do, including restaurants and construction, and generally have to register within 10 days of hiring their first worker. Some professional offices don’t. Check your business activity with the WSIB.' },
+];
+---
+<Tool title="Employee Cost Calculator Ontario 2026 and 2027" h1="Employee cost calculator" slug="employee-cost-calculator" description="Free employee cost calculator for Ontario employers, 2026 and 2027. Add employer CPP, EI, vacation pay, WSIB and health tax to a wage." intro="See what a hire costs you in a year, beyond the wage." faqs={faqs}>
+  <form id="calc">
+    <div class="field"><label for="year">Tax year</label><select id="year"><option value="2026">2026</option><option value="2027" selected>2027</option></select></div>
+    <div class="field"><label for="pay">Wages for the year (CAD)</label><input id="pay" inputmode="numeric" value="50,000" /></div>
+    <div class="field"><label for="vac">Vacation pay added on top (%)</label><input id="vac" inputmode="decimal" value="0" /></div>
+    <div class="field"><label for="wsib">WSIB premium rate, if it applies (%)</label><input id="wsib" inputmode="decimal" value="0" /></div>
+    <div class="field"><label for="ben">Benefits and other yearly costs (CAD)</label><input id="ben" inputmode="numeric" value="0" /></div>
+    <label class="checkbox"><input type="checkbox" id="eht" /> <span>Our payroll is over the health tax exemption</span></label>
+    <p class="small muted">Leave vacation at 0 for a salary that already includes paid time off. Ontario’s minimum is generally 4%, or 6% after five years. The health tax is shown at 1.95%, and WSIB is applied to all wages without the yearly cap.</p>
+  </form>
+  <div class="result" aria-live="polite">
+    <p class="small rl" id="o-label">Total cost for the year</p>
+    <p class="big" id="o-main">–</p>
+    <dl>
+      <dt id="l-extra">Cost above the wage</dt><dd id="o-extra"></dd>
+      <dt id="l-vac">Vacation pay</dt><dd id="o-vac"></dd>
+      <dt id="l-cpp">Employer CPP</dt><dd id="o-cpp"></dd>
+      <dt id="l-ei">Employer EI</dt><dd id="o-ei"></dd>
+      <dt id="l-oth">WSIB and health tax</dt><dd id="o-oth"></dd>
+      <dt id="l-month">Cost per month</dt><dd id="o-month"></dd>
+    </dl>
+    <p class="small rm" id="o-msg"></p>
+  </div>
+</Tool>
+<script>
+  import { employerCost, money } from '../../lib/tax';
+  import { val, on, year, show, start } from '../../lib/calc';
+  start(() => {
+    const pay = val('pay');
+    const r = employerCost(pay, year(), { vacation: val('vac') / 100, wsib: val('wsib') / 100, eht: on('eht') ? 0.0195 : 0, benefits: val('ben') });
+    show('o-main', money(r.total)); show('o-extra', money(r.total - pay)); show('o-vac', money(r.vacation)); show('o-cpp', money(r.cpp)); show('o-ei', money(r.ei)); show('o-oth', money(r.other)); show('o-month', money(r.total / 12));
+    show('o-msg', 'You also send the CRA the tax, CPP and EI you hold back from the employee’s pay.');
+  });
+</script>

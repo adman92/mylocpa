@@ -25,5 +25,6 @@ export const education = [
 export const boards = [
   'Board officer for two technology subsidiaries of a global engineering firm',
   'Board advisor to an early-stage PropTech company, supporting multiple capital raises',
+  'Co-founder of a real estate brokerage',
   'Registered real estate agent in Ontario, with commercial transaction experience',
 ];

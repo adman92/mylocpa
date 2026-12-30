@@ -41,7 +41,6 @@ const promise = 'The CPA who leads the firm reviews your work.'.split(' ');
     </div>
     <YearSheet />
   </section>
-  <div class="wrap"><p class="assume">An example, not a universal calendar. It assumes a Canadian-controlled private corporation with a December 31 year-end, quarterly HST, and the three-month tax payment deadline that some smaller corporations qualify for. Others generally pay two months after year-end. Your dates depend on your year-end and filings, and your services depend on your plan. Dates on a weekend move to the next business day.</p></div>
 
   <!-- 2. Services with starting prices -->
   <section class="services">
@@ -84,7 +83,7 @@ const promise = 'The CPA who leads the firm reviews your work.'.split(' ');
         <h2 class="big ink-in">{promise.map((w, i) => <><span style={`--i:${i}`}>{w}</span>{' '}</>)}</h2>
         <div>
           <p class="lead">Our founder, {f.name}, spent five years at Ernst & Young in audit and transaction advisory, then moved into senior corporate finance roles, including serving as CFO of a high-growth software business.</p>
-          <p class="muted">{first} is also a registered real estate agent in Ontario. We work in {site.languages.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
+          <p class="muted">{first} is also a registered real estate agent in Ontario and co-founder of a real estate brokerage. We work in {site.languages.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
           <a href="/about">About our firm and founder</a>
         </div>
       </div>
@@ -195,7 +194,6 @@ const promise = 'The CPA who leads the firm reviews your work.'.split(' ');
     .open-top { gap: clamp(0.9rem, 12vh - 63px, 2rem); margin-bottom: clamp(1.35rem, 17vh - 88px, 3.5rem); }
     .open-side { justify-content: space-between; }
   }
-  .assume { font-size: 0.88rem; color: var(--muted); margin: 0.5rem 0 0; max-width: 90ch; }
 
   .services { padding: clamp(4rem, 8vw, 7rem) 0; }
   /* The three bands of the calendar, opened up: one sheet per service area. */

@@ -1,0 +1,40 @@
+---
+import Tool from '../../layouts/Tool.astro';
+const faqs = [
+  { q: 'How much tax comes off a paycheque in Ontario?', a: 'It depends on your pay. The usual deductions are federal tax, Ontario tax, CPP and EI. CPP and EI stop once you reach the yearly maximums, so your pay can rise later in the year.' },
+  { q: 'What are the CPP and EI maximums for 2027?', a: 'An employee pays up to $4,209.00 in CPP on earnings to $76,700, up to $428.00 in second additional CPP on earnings between $76,700 and $87,400, and up to $1,161.12 in EI on earnings to $70,800.' },
+  { q: 'Why doesn’t this match my pay stub?', a: 'Pay stubs also reflect benefits, pension contributions, union dues, bonuses and what you entered on your TD1 forms. This estimate spreads a full year evenly.' },
+];
+---
+<Tool title="Ontario Take-Home Pay Calculator 2026 and 2027" h1="Ontario take-home pay calculator" slug="take-home-pay-calculator" description="Free Ontario take-home pay calculator for 2026 and 2027. See your pay after federal and Ontario tax, CPP and EI, by year, month or two weeks." intro="Enter your salary to see what’s left after income tax, CPP and EI." faqs={faqs}>
+  <form id="calc">
+    <div class="field"><label for="year">Tax year</label><select id="year"><option value="2026">2026</option><option value="2027" selected>2027</option></select></div>
+    <div class="field"><label for="pay">Salary for the year, before deductions (CAD)</label><input id="pay" inputmode="numeric" value="80,000" /></div>
+    <div class="field"><label for="rrsp">RRSP contributions for the year (optional)</label><input id="rrsp" inputmode="numeric" value="0" /></div>
+    <p class="small muted">Assumes one job for the full year in Ontario, with only the basic personal, Canada employment, CPP and EI amounts. RRSP contributions lower your tax here, but aren’t subtracted from your take-home pay.</p>
+  </form>
+  <div class="result" aria-live="polite">
+    <p class="small rl" id="o-label">Take-home pay for the year</p>
+    <p class="big" id="o-main">–</p>
+    <dl>
+      <dt id="l-month">Per month</dt><dd id="o-month"></dd>
+      <dt id="l-biweek">Every two weeks (26 pays)</dt><dd id="o-biweek"></dd>
+      <dt id="l-fed">Federal tax</dt><dd id="o-fed"></dd>
+      <dt id="l-on">Ontario tax, with health premium</dt><dd id="o-on"></dd>
+      <dt id="l-cpp">CPP</dt><dd id="o-cpp"></dd>
+      <dt id="l-ei">EI</dt><dd id="o-ei"></dd>
+      <dt id="l-marg">Tax rate on your next dollar</dt><dd id="o-marg"></dd>
+    </dl>
+    <p class="small rm" id="o-msg"></p>
+  </div>
+</Tool>
+<script>
+  import { takeHome, money, pct } from '../../lib/tax';
+  import { val, year, show, start } from '../../lib/calc';
+  start(() => {
+    const r = takeHome(val('pay'), year(), { rrsp: val('rrsp') });
+    show('o-main', money(r.net)); show('o-month', money(r.net / 12)); show('o-biweek', money(r.net / 26));
+    show('o-fed', money(r.tax.federal)); show('o-on', money(r.tax.ontario)); show('o-cpp', money(r.cpp)); show('o-ei', money(r.ei)); show('o-marg', pct(r.marginalRate));
+    show('o-msg', 'The rate on your next dollar covers income tax only.');
+  });
+</script>

@@ -1,0 +1,38 @@
+---
+import Tool from '../../layouts/Tool.astro';
+const faqs = [
+  { q: 'When is the RRSP deadline for the 2026 tax year?', a: 'March 1, 2027. A contribution made in the first 60 days of 2027 can be deducted on your 2026 or 2027 return. FHSA contributions count only for the calendar year you make them.' },
+  { q: 'How much can I contribute to my RRSP?', a: 'Generally 18% of your previous year’s earned income, up to $33,810 for 2026 and $35,390 for 2027, less any pension adjustment, plus unused room. Your notice of assessment shows your own limit.' },
+  { q: 'Is an RRSP deduction a permanent saving?', a: 'Not usually. You pay tax when you withdraw. It works best if your tax rate is lower then. An FHSA withdrawal for a qualifying first home isn’t taxed.' },
+];
+---
+<Tool title="RRSP Tax Savings Calculator Ontario 2026 and 2027" h1="RRSP and FHSA tax savings calculator" slug="rrsp-tax-savings-calculator" description="Free RRSP and FHSA tax savings calculator for Ontario, 2026 and 2027. See how much tax a contribution could save and what it really costs you." intro="See how much tax an RRSP or FHSA contribution could save you." faqs={faqs}>
+  <form id="calc">
+    <div class="field"><label for="year">Tax year</label><select id="year"><option value="2026" selected>2026</option><option value="2027">2027</option></select></div>
+    <div class="field"><label for="inc">Taxable income before the contribution (CAD)</label><input id="inc" inputmode="numeric" value="110,000" /></div>
+    <div class="field"><label for="amt">RRSP or FHSA contribution (CAD)</label><input id="amt" inputmode="numeric" value="10,000" /></div>
+    <p class="small muted">Assumes you have enough contribution room and claim the full deduction in one year. It counts only income tax, not changes to benefits such as the Canada Child Benefit, which can rise when your net income falls.</p>
+  </form>
+  <div class="result" aria-live="polite">
+    <p class="small rl" id="o-label">Estimated tax saving</p>
+    <p class="big" id="o-main">–</p>
+    <dl>
+      <dt id="l-cost">What the contribution costs after tax</dt><dd id="o-cost"></dd>
+      <dt id="l-rate">Saving for each dollar</dt><dd id="o-rate"></dd>
+      <dt id="l-before">Tax without it</dt><dd id="o-before"></dd>
+      <dt id="l-after">Tax with it</dt><dd id="o-after"></dd>
+    </dl>
+    <p class="small rm" id="o-msg"></p>
+  </div>
+</Tool>
+<script>
+  import { personalTax, money, pct } from '../../lib/tax';
+  import { val, year, show, start } from '../../lib/calc';
+  start(() => {
+    const inc = val('inc'), amt = Math.min(val('amt'), inc);
+    const a = personalTax(inc, year()).total, b = personalTax(inc - amt, year()).total;
+    show('o-main', money(a - b)); show('o-cost', money(amt - (a - b))); show('o-rate', amt ? pct((a - b) / amt) : '–'); show('o-before', money(a)); show('o-after', money(b));
+    const cap = year() === 2026 ? 33810 : 35390;
+    show('o-msg', amt > cap ? `That’s more than one year’s RRSP maximum of ${money(cap)}. Check that you have unused room.` : 'Check your room on your notice of assessment before you contribute.');
+  });
+</script>

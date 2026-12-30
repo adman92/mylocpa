@@ -1,34 +1,33 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
+import LinkList from '../../components/LinkList.astro';
+import { tools, toolGroups } from '../../data/tools';
 import CtaBand from '../../components/CtaBand.astro';
-const tools = [
-  { slug: 'incorporation-calculator', t: 'Should I incorporate? Calculator', b: 'Compare tax as a sole proprietor vs. a corporation in Ontario, and estimate the tax you could defer.' },
-  { slug: 'ontario-income-tax-calculator', t: 'Ontario income tax calculator 2026', b: 'Estimate federal and Ontario tax, your marginal rate and your take-home income.' },
-  { slug: 'hst-calculator', t: 'HST calculator', b: 'Add or remove HST/GST for Ontario and every other province.' },
-  { slug: 'bookkeeping-quote', t: 'Instant bookkeeping quote', b: 'A price range for bookkeeping, payroll and year-end in about 30 seconds.' },
-];
 const crumbs = [{ name: 'Tools', href: '/tools' }];
 ---
-<Base title="Free Ontario Tax & Accounting Calculators" description="Free 2026 calculators from Mylo CPA: Ontario income tax, should I incorporate, HST, and an instant bookkeeping quote." breadcrumbs={crumbs}>
+<Base title="Free Ontario Tax & Accounting Calculators" description="Free Ontario calculators for take-home pay, self-employed tax, land transfer tax, capital gains, RRSP savings, salary vs. dividends, HST, incorporating and hiring." breadcrumbs={crumbs}>
   <section class="page-hero dark">
     <div class="wrap">
       <Crumbs items={crumbs} />
       <h1>Quick answers to common money questions.</h1>
-      <p class="lead">Updated for 2026. Everything runs in your browser, with no sign-up. Results are estimates, not advice.</p>
+      <p class="lead">Updated for 2026 and 2027. Everything runs in your browser, with no sign-up. Results are estimates, not advice.</p>
     </div>
   </section>
   <section class="section-tight">
-    <div class="wrap grid g2 tools">
-      {tools.map((x) => <a class="card" href={`/tools/${x.slug}`}><h2 style="font-size:1.4rem">{x.t}</h2><p>{x.b}</p><span class="more">Open tool</span></a>)}
+    <div class="wrap">
+      {toolGroups.map((g) => (
+        <section class="grp">
+          <h2>{g}</h2>
+          <LinkList cols={1} items={tools.filter((t) => t.group === g).map((t) => ({ href: `/tools/${t.slug}`, name: t.name, short: t.blurb }))} />
+        </section>
+      ))}
     </div>
   </section>
   <CtaBand />
 </Base>
 <style>
-  .tools .card { border: 0; background: var(--wash); padding: clamp(1.5rem, 3vw, 2.5rem); min-height: 220px; transition: background 0.2s; }
-  .tools .card:hover { background: var(--tint); }
-  .tools .card:first-child { background: var(--ink-2); color: #fff; }
-  .tools .card:first-child p, .tools .card:first-child .more { color: var(--on-dark); }
-  .tools h2 { font-size: clamp(1.5rem, 2.4vw, 2rem) !important; max-width: 16ch; }
+  .grp { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0.75rem clamp(2rem, 6vw, 5rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .grp h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); max-width: 14ch; margin: 0.8rem 0 0; }
+  @media (max-width: 760px) { .grp { grid-template-columns: minmax(0, 1fr); } .grp h2 { max-width: none; } }
 </style>

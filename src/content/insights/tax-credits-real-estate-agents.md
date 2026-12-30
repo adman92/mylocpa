@@ -64,7 +64,7 @@ If your Personal Real Estate Corporation is eligible, active business income wit
 2. Track kilometres with an app.
 3. Move part of every commission into a tax and HST account on closing day.
 
-Mylo's founder is a CPA and a registered real estate agent. [Book a free consultation](/contact) and we'll look at what you've been claiming.
+Mylo's founder is a CPA, a registered real estate agent and co-founder of a real estate brokerage. [Book a free consultation](/contact) and we'll look at what you've been claiming.
 
 ## Sources
 

@@ -1,7 +1,8 @@
 // Checks the built site. Run with: npm run check
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { personalTax, corporateTax } from '../src/lib/tax.ts';
+import { personalTax, corporateTax, cpp, eiPremium, takeHome, ownerPay, landTransferTax, employerCost } from '../src/lib/tax.ts';
+import { tools } from '../src/data/tools.ts';
 import { bookkeepingPlans, fixedFees } from '../src/data/pricing.ts';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -82,6 +83,36 @@ for (const [inc, rate] of [[40000, 19.05], [56000, 23.15], [80000, 29.65], [1000
 }
 near(corporateTax(100000), 11200, 0.01, 'corporate tax on $100,000');
 near(corporateTax(600000), 56000 + 26500, 0.01, 'corporate tax on $600,000');
+
+// 6. The other calculators, against published figures for both years.
+const next = (f) => (f(1) - f(0)) * 100; // rate on one more dollar
+const rates = {
+  // income: [regular income, capital gains, non-eligible dividends]
+  2026: [[56000, 23.15, 11.58, 12.80], [80000, 29.65, 14.83, 20.28], [100000, 31.48, 15.74, 22.38], [130000, 43.41, 21.70, 36.10], [170000, 44.97, 22.48, 37.90], [200000, 48.26, 24.13, 41.68], [240000, 49.82, 24.91, 43.47], [300000, 53.53, 26.76, 47.74]],
+  2027: [[57000, 23.15, 11.58, 13.95], [80000, 29.65, 14.83, 21.43], [105000, 31.48, 15.74, 23.53], [112000, 33.89, 16.95, 26.31], [118000, 37.91, 18.95, 30.93], [130000, 43.41, 21.70, 37.25], [170000, 44.97, 22.48, 39.05], [200000, 48.26, 24.13, 42.83], [240000, 49.82, 24.91, 44.62], [300000, 53.53, 26.76, 48.89]],
+};
+for (const [y, rows] of Object.entries(rates)) for (const [inc, reg, gain, div] of rows) {
+  const yr = Number(y), tax = (t, x) => { const r = personalTax(t, yr, x); return r.total - r.healthPremium; };
+  near(next((d) => tax(inc + d)), reg, 0.02, `${y} rate at ${inc}`);
+  near(next((d) => tax(inc + d / 2)), gain, 0.02, `${y} capital gains rate at ${inc}`);
+  near(next((d) => tax(inc, { dividends: d })), div, 0.02, `${y} non-eligible dividend rate at ${inc}`);
+}
+near(cpp(74600, 2026).total, 4230.45, 0.01, '2026 CPP maximum');
+near(cpp(200000, 2026).total, 4646.45, 0.01, '2026 CPP and CPP2 maximum');
+near(cpp(76700, 2027).total, 4209, 0.01, '2027 CPP maximum');
+near(cpp(200000, 2027).total, 4637, 0.01, '2027 CPP and CPP2 maximum');
+near(eiPremium(200000, 2026), 1123.07, 0.01, '2026 EI maximum');
+near(eiPremium(200000, 2027), 1161.12, 0.01, '2027 EI maximum');
+near(employerCost(200000, 2027).ei, 1625.57, 0.01, '2027 employer EI maximum');
+near(landTransferTax(368000).ontario, 4000 - 5, 6, 'land transfer tax on $368,000');
+near(landTransferTax(1000000).total, 16475, 0.01, 'land transfer tax on $1,000,000');
+near(landTransferTax(1000000, { toronto: true, firstTime: true }).total, 32950 - 8475, 0.01, 'Toronto first-time buyer at $1,000,000');
+near(landTransferTax(4000000, { toronto: true }).city, 36475 + 25000 + 44000, 0.01, 'Toronto tax on $4,000,000');
+for (const y of [2026, 2027]) for (const p of [40000, 150000, 400000]) for (const s of [0, 50000, p]) {
+  const r = ownerPay(p, s, y); near(r.net + r.personalTax + r.corpTax + r.cpp, p, 0.05, `owner pay adds up (${y}, ${p}, ${s})`);
+  const t = takeHome(p, y); near(t.net + t.tax.total + t.cpp + t.ei, p, 0.01, `take-home adds up (${y}, ${p})`);
+}
+for (const t of tools) if (!pages.has(`/tools/${t.slug}`)) bad('/tools', `missing ${t.slug}`);
 
 console.log(`${pages.size} pages checked`);
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }

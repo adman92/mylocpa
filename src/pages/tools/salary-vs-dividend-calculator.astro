@@ -1,0 +1,50 @@
+---
+import Tool from '../../layouts/Tool.astro';
+const faqs = [
+  { q: 'What changes for dividends in Ontario in 2027?', a: 'Ontario’s credit on non-eligible dividends drops from 2.9863% to 1.9863% on January 1, 2027, following its small business tax cut. The top rate on these dividends rises from 47.74% to 48.89%.' },
+  { q: 'Is it better to take salary or dividends in Ontario?', a: 'There isn’t one answer. Salary builds RRSP room and CPP, but costs CPP premiums. Dividends are simpler and avoid CPP, but build neither. The gap in cash is often mostly CPP.' },
+  { q: 'Do owners pay EI on their salary?', a: 'Generally not, if you control more than 40% of the corporation’s voting shares. This calculator assumes you do.' },
+];
+---
+<Tool title="Salary vs. Dividend Calculator Ontario 2027" h1="Salary or dividends calculator" slug="salary-vs-dividend-calculator" description="Free 2027 salary vs. dividend calculator for Ontario owners. Compare tax, CPP, RRSP room and cash in hand, including Ontario’s lower dividend tax credit." intro="See what reaches you in 2027 if your corporation pays all salary, all dividends or a mix of the two." faqs={faqs}>
+  <form id="calc">
+    <div class="field"><label for="profit">Company profit before paying yourself (CAD)</label><input id="profit" inputmode="numeric" value="150,000" /></div>
+    <div class="field"><label for="mix">Salary in your mix. The rest is paid as dividends (CAD)</label><input id="mix" inputmode="numeric" value="80,000" /></div>
+    <p class="small muted">Assumes an Ontario corporation that qualifies for the small business rate of 11.2%, pays out all its profit, has one owner with no other income, and has no Ontario Employer Health Tax. Profit is capped at $500,000. It doesn’t model income splitting, RRSP contributions or money left in the company.</p>
+  </form>
+  <div class="result" aria-live="polite">
+    <p class="small rl" id="o-label">Cash you keep with your mix</p>
+    <p class="big" id="o-main">–</p>
+    <p class="small rm" id="o-msg"></p>
+  </div>
+  <div class="cmp">
+    <h2>Side by side</h2>
+    <table>
+      <thead><tr><th scope="col">2027</th><th scope="col">All salary</th><th scope="col">Your mix</th><th scope="col">All dividends</th></tr></thead>
+      <tbody>
+        {[['net', 'Cash you keep'], ['personalTax', 'Personal tax'], ['corpTax', 'Corporate tax'], ['cpp', 'CPP, both halves'], ['rrspRoom', 'New RRSP room']].map(([k, l]) => <tr><th scope="row">{l}</th>{[0, 1, 2].map((i) => <td id={`c-${k}-${i}`}></td>)}</tr>)}
+      </tbody>
+    </table>
+  </div>
+</Tool>
+<script>
+  import { ownerPay, money } from '../../lib/tax';
+  import { val, show, start } from '../../lib/calc';
+  start(() => {
+    const p = Math.min(val('profit'), 500000);
+    const all = [ownerPay(p, p, 2027), ownerPay(p, val('mix'), 2027), ownerPay(p, 0, 2027)];
+    show('o-main', money(all[1].net));
+    (['net', 'personalTax', 'corpTax', 'cpp', 'rrspRoom'] as const).forEach((k) => all.forEach((r, i) => show(`c-${k}-${i}`, money(k === 'rrspRoom' ? Math.min(r[k], 36390) : r[k]))));
+    const gap = all[2].net - all[0].net;
+    show('o-msg', val('profit') > 500000 ? 'Shown for the first $500,000 of profit. Profit above that is taxed differently.' : `All dividends leaves ${money(Math.abs(gap))} ${gap >= 0 ? 'more' : 'less'} in hand than all salary. All salary puts ${money(all[0].cpp)} into CPP and builds RRSP room.`);
+  });
+</script>
+<style>
+  .cmp { grid-column: 1 / -1; margin-top: 1rem; }
+  .cmp h2 { font-size: 1.5rem; }
+  .cmp table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .cmp th, .cmp td { padding: 0.8rem 0.4rem; border-bottom: 1px solid var(--rule); text-align: right; }
+  .cmp th { font-weight: 600; } .cmp th:first-child { text-align: left; padding-left: 0; }
+  .cmp tbody tr:first-child td { font-weight: 600; }
+  @media (max-width: 480px) { .cmp table { font-size: 0.86rem; } .cmp th, .cmp td { padding-inline: 0.25rem; } }
+</style>

@@ -6,17 +6,19 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights')).sort((a, b) => +b.data.published - +a.data.published || a.id.localeCompare(b.id));
 const groups = [
   { id: 'individuals', t: 'For individuals', c: ['Individuals'] },
-  { id: 'self-employed', t: 'For the self‑employed, by profession', c: ['Self-employed', 'By profession'] },
-  { id: 'planning', t: 'Deadlines and planning', c: null },
+  { id: 'home', t: 'Home and property', c: ['Home and property'] },
+  { id: 'self-employed', t: 'For the self‑employed', c: ['Self-employed'] },
+  { id: 'planning', t: 'Running a corporation or a team', c: null },
+  { id: 'professions', t: 'Tax credits by profession', c: ['By profession'] },
   { id: 'ai', t: 'AI in your finances', c: ['AI'] },
 ];
 const named = groups.flatMap((g) => g.c ?? []);
-const order = ['missed-tax-deductions-credits-ontario', 'tax-deductions-checklist-individuals', 'self-employed-tax-deductions-ontario'];
+const order = ['ontario-tax-brackets-2027', 'rrsp-vs-tfsa-vs-fhsa', 'missed-tax-deductions-credits-ontario', 'tax-deductions-checklist-individuals', 'self-employed-how-much-tax-ontario', 'self-employed-tax-deductions-ontario', 'hst-registration-ontario', 'first-time-home-buyer-ontario', 'land-transfer-tax-ontario-toronto', 'capital-gains-tax-ontario', 'canadian-tax-deadlines-2027', 'how-to-incorporate-ontario', 'salary-vs-dividends-ontario', 'hiring-first-employee-ontario'];
 const rank = (id: string) => (order.includes(id) ? order.indexOf(id) : 99);
 const sets = groups.map((g) => ({ ...g, posts: posts.filter((p) => (g.c ? g.c.includes(p.data.category) : !named.includes(p.data.category))).sort((a, b) => rank(a.id) - rank(b.id)) }));
 const crumbs = [{ name: 'Insights', href: '/insights' }];
 ---
-<Base title="Tax, Accounting & AI Insights for Ontario Businesses" description="Plain-language guides on tax deductions and credits, deadlines, incorporation, salary vs. dividends, HST and using AI in your finances, for Ontario professionals and small businesses." breadcrumbs={crumbs}>
+<Base title="Tax, Accounting & AI Insights for Ontario Businesses" description="Plain-language guides on tax brackets, deductions, buying a home, rentals, self-employment, incorporating, HST and using AI in your finances, for Ontario professionals and small businesses." breadcrumbs={crumbs}>
   <section class="page-hero dark">
     <div class="wrap">
       <Crumbs items={crumbs} />

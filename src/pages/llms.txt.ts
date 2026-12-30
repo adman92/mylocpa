@@ -2,6 +2,7 @@ import { site } from '../config/site';
 import { services } from '../data/services';
 import { industries } from '../data/industries';
 import { fixedFees, bookkeepingPlans, advisoryPricing } from '../data/pricing';
+import { tools } from '../data/tools';
 import { getCollection } from 'astro:content';
 
 // llms.txt: a plain-text summary for AI assistants (https://llmstxt.org)
@@ -37,10 +38,7 @@ ${[...fixedFees, ...advisoryPricing].map((f) => `- ${f.service}: ${f.price}. ${f
 Full details: ${u}/pricing
 
 ## Free tools
-- [Should I incorporate? calculator](${u}/tools/incorporation-calculator)
-- [Ontario income tax calculator 2026](${u}/tools/ontario-income-tax-calculator)
-- [HST calculator](${u}/tools/hst-calculator)
-- [Instant bookkeeping quote](${u}/tools/bookkeeping-quote)
+${tools.map((t) => `- [${t.name}](${u}/tools/${t.slug}): ${t.blurb}`).join('\n')}
 
 ## Insights
 ${posts.map((p) => `- [${p.data.title}](${u}/insights/${p.id}): ${p.data.description}`).join('\n')}

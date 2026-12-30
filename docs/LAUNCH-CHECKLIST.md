@@ -56,7 +56,7 @@ The site says these today. Change them if they aren't true:
 
 - [ ] **Massage therapy HST:** update the clinic page and guide if the Budget 2026 exemption becomes law
 - [ ] **Full first-year equipment write-off** and the **$10,000 trades travel limit:** update the guides if enacted
-- [ ] **Every January:** `src/lib/tax.ts`, the calculator titles and the deadlines article
+- [ ] **Every January:** `src/lib/tax.ts`, the calculator titles, and the yearly figures in the guides (tax brackets, deadlines, RRSP/TFSA/FHSA, self-employed, salary vs. dividends, hiring). Run `npm run check` after
 - [ ] Legal review of the terms of use, which are still marked as a draft
 
 ## 6. Going live

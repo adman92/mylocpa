@@ -1,0 +1,40 @@
+---
+import Tool from '../../layouts/Tool.astro';
+const faqs = [
+  { q: 'How much should I set aside for taxes if I’m self-employed in Ontario?', a: 'It depends on your profit. This calculator gives you a percentage for your own numbers. If you charge HST, keep that money separate, because it isn’t yours to spend.' },
+  { q: 'Do self-employed people pay CPP twice?', a: 'You pay both halves: the part an employee pays and the part an employer pays. The employer half is a deduction, and most of the rest earns a tax credit. The 2026 maximum is $9,292.90, and the 2027 maximum is $9,274.00.' },
+  { q: 'Do I have to pay EI if I’m self-employed?', a: 'No. EI is optional for self-employed people. If you register, you can receive special benefits such as maternity and parental benefits, with conditions.' },
+];
+---
+<Tool title="Self-Employed Tax Calculator Ontario 2026 and 2027" h1="Self-employed tax calculator" slug="self-employed-tax-calculator" description="Free self-employed tax calculator for Ontario, 2026 and 2027. Estimate income tax and both halves of CPP on your profit, and how much to set aside." intro="Enter your profit to estimate your income tax and CPP, and how much to put away each month." faqs={faqs}>
+  <form id="calc">
+    <div class="field"><label for="year">Tax year</label><select id="year"><option value="2026" selected>2026</option><option value="2027">2027</option></select></div>
+    <div class="field"><label for="profit">Business profit, after expenses (CAD)</label><input id="profit" inputmode="numeric" value="90,000" /></div>
+    <div class="field"><label for="other">Other taxable income, such as rent or interest (optional)</label><input id="other" inputmode="numeric" value="0" /></div>
+    <p class="small muted">Profit is what’s left after your business expenses, before HST. This estimate covers a sole proprietor in Ontario with no salary from a job, and uses only the basic personal and CPP amounts.</p>
+  </form>
+  <div class="result" aria-live="polite">
+    <p class="small rl" id="o-label">Set aside for income tax and CPP</p>
+    <p class="big" id="o-main">–</p>
+    <dl>
+      <dt id="l-share">Share of your profit</dt><dd id="o-share"></dd>
+      <dt id="l-month">Per month</dt><dd id="o-month"></dd>
+      <dt id="l-tax">Income tax</dt><dd id="o-tax"></dd>
+      <dt id="l-cpp">CPP, both halves</dt><dd id="o-cpp"></dd>
+      <dt id="l-left">Left after tax and CPP</dt><dd id="o-left"></dd>
+      <dt id="l-marg">Tax rate on your next dollar</dt><dd id="o-marg"></dd>
+    </dl>
+    <p class="small rm" id="o-msg"></p>
+  </div>
+</Tool>
+<script>
+  import { selfEmployed, money, pct } from '../../lib/tax';
+  import { val, year, show, start } from '../../lib/calc';
+  start(() => {
+    const p = val('profit'), other = val('other');
+    const r = selfEmployed(p, year(), other);
+    show('o-main', money(r.total)); show('o-share', p ? pct(r.total / p) : '–'); show('o-month', money(r.total / 12));
+    show('o-tax', money(r.tax.total)); show('o-cpp', money(r.cpp)); show('o-left', money(p + other - r.total)); show('o-marg', pct(r.marginalRate));
+    show('o-msg', r.tax.total > 3000 ? 'At this level the CRA may ask you to pay by instalments, usually starting the year after.' : 'Keep any HST you collect in a separate account.');
+  });
+</script>
