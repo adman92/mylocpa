@@ -25,6 +25,15 @@ const path = Astro.url.pathname.replace(/\.html$/, '');
     </details>
   </div>
 </header>
+<script>
+  // Escape closes the phone menu and returns focus to its button.
+  const menu = document.querySelector<HTMLDetailsElement>('.mob');
+  menu?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>
 <style>
   .hdr { position: sticky; top: 0; z-index: 50; background: var(--ink); }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 76px; }

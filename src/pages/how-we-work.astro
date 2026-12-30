@@ -15,23 +15,23 @@ const promises = [
   { often: 'You get one answer, with little explanation of what else was possible.', here: 'You see your options before you decide.', why: 'We compare the realistic choices, recommend one and explain why.' },
 ];
 const steps = [
-  { who: 'You', t: 'Send your records', b: 'Connect your bank feed and snap your receipts.' },
+  { who: 'You', t: 'Send your records', b: 'Share your statements or read-only bank access, and photograph your receipts.' },
   { who: 'AI', t: 'Sorts and flags', b: 'It suggests how to code each item and points out what looks off.' },
-  { who: 'Our team', t: 'Checks and closes', b: 'We review the exceptions, ask you what we need to and close the month.' },
+  { who: 'We', t: 'Check and close', b: 'We go through the exceptions, ask you what we need to and close the month. A CPA reviews it.' },
   { who: 'You', t: 'Know what to do next', b: 'You get a clear report, what changed, and our advice on it.' },
 ];
 const services = [
-  { n: 'Bookkeeping', h: '/services/bookkeeping', d: 'AI suggests the coding and flags the odd ones, so you answer a short list of questions, not a long email.' },
-  { n: 'Personal tax', h: '/services/personal-tax', d: 'AI compares this year with prior years, so missed slips and deductions get a second look before we file.' },
-  { n: 'Corporate tax', h: '/services/corporate-tax', d: 'AI checks the return against your books and last year, so unusual changes are explained before they become questions.' },
-  { n: 'Tax planning', h: '/services/tax-planning', d: 'AI runs the scenarios, so you can compare salary, dividends or incorporating in dollars.' },
-  { n: 'Fractional CFO', h: '/services/fractional-cfo', d: 'AI refreshes the forecast as numbers arrive, so you have time to respond when cash gets tight.' },
+  { n: 'Bookkeeping', h: '/services/bookkeeping', d: 'AI can suggest the coding and flag the odd ones, so you answer a short list of questions, not a long email.' },
+  { n: 'Personal tax', h: '/services/personal-tax', d: 'AI can compare this year with prior years, so missed slips and deductions get a second look before we file.' },
+  { n: 'Corporate tax', h: '/services/corporate-tax', d: 'AI can check the return against your books and last year, so unusual changes are explained before they become questions.' },
+  { n: 'Tax planning', h: '/services/tax-planning', d: 'AI can help run the scenarios, so you can compare salary, dividends or incorporating in dollars.' },
+  { n: 'Fractional CFO', h: '/services/fractional-cfo', d: 'AI can help update the forecast as numbers arrive, so you have time to respond when cash gets tight.' },
 ];
 const faqs = [
-  { q: 'What does an AI-enabled accounting firm do differently?', a: `AI handles much of the reading, matching and comparing, so our team has more time to review your numbers and advise you. At Mylo CPA, the work is reviewed by ${f.name}, ${f.designation}, before it is filed or sent to you.` },
+  { q: 'What does an AI-enabled accounting firm do differently?', a: `AI can help organize documents, extract information, suggest classifications and point out possible issues. That leaves more time to review your numbers and advise you. ${f.name}, ${f.designation}, reviews the work before it’s filed or sent to you.` },
   { q: 'Is it cheaper because you use AI?', a: 'That is not the goal. We use the time AI saves to look at your numbers more often, raise issues earlier and give you better advice. You still get a fixed fee in writing before we start.' },
-  { q: 'Is my information kept confidential when you use AI?', a: 'Yes. Our use of AI does not change our duty to keep your information private and confidential. We put appropriate safeguards in place, only use tools that agree not to train on your data, and tell you which ones touch your file. You can also ask us to leave AI out of your file.' },
-  { q: 'Is the client view available now, and do I have to use it?', a: 'We are building it for our bookkeeping clients. The sample on this page shows what we are working towards, using made-up figures, and asking questions of your own numbers is planned for a later version. It will be optional. If you would rather get a report by email and a phone call, that works too.' },
+  { q: 'Is my information kept confidential when you use AI?', a: 'Our professional duty of confidentiality applies whichever tools we use. Before client information goes into a tool, we assess its security, storage and training terms and decide whether to approve it. No system is free of risk, so we’ll explain how your information is handled, and you can talk to us if you’d prefer that AI isn’t used on your file. Our privacy policy is still in draft while those details are confirmed.' },
+  { q: 'Is the client view available now, and do I have to use it?', a: 'No, it isn’t available yet. It’s in development for our bookkeeping clients, and features may change. The sample on this page uses made-up figures. For now, reports come to you directly and we go through them with you. When the client view is ready, it will be optional.' },
 ];
 ---
 <Base title="How We Work: AI-Enabled Accounting, Reviewed by a CPA" description="See how Mylo CPA uses AI to give clients earlier answers: a clear view of their numbers, problems raised sooner and options compared, all reviewed by a CPA." breadcrumbs={crumbs} schema={[faqSchema(faqs)]}>
@@ -40,7 +40,7 @@ const faqs = [
       <Crumbs items={crumbs} />
       <div class="head">
         <h1>Know where you stand while you can still change it.</h1>
-        <div><p class="lead">Taxes, books or bigger decisions: AI does the sorting and checking, so our team has more time to look ahead and advise you.</p><Cta /></div>
+        <div><p class="lead">Taxes, books or bigger decisions: AI helps with the sorting and checking, so we have more time to look ahead and advise you.</p><Cta /></div>
       </div>
     </div>
   </section>
@@ -64,10 +64,10 @@ const faqs = [
 
   <section class="view">
     <div class="wrap">
-      <h2>Coming next: your business, in one view.</h2>
-      <p class="lead intro">We're building this for our bookkeeping clients. Pick a business and try answering a question.</p>
+      <h2>In development: your business, in one view.</h2>
+      <p class="lead intro">This isn't available yet. It's a sample of what we're building for bookkeeping clients, with made-up figures. Pick a business and try it.</p>
       <ClientView />
-      <p class="cap">Reports are built around how each business earns. Live figures are always marked apart from the ones a CPA has reviewed.</p>
+      <p class="cap">We plan to mark figures a CPA has reviewed apart from those still waiting for review.</p>
     </div>
   </section>
 
@@ -81,14 +81,14 @@ const faqs = [
   <section class="limits">
     <div class="no">
       <h2>What AI doesn't do here.</h2>
-      <p>The judgement calls stay with a CPA. AI prepares and checks, and our team decides.</p>
+      <p>The judgement calls stay with a CPA. AI helps prepare and check, and a CPA decides.</p>
       <ul><li>Decide a tax position</li><li>File a return or sign anything</li><li>Move your money</li><li>Send you advice nobody has checked</li></ul>
     </div>
     <div class="data">
       <h2>How we protect your data.</h2>
-      <p>Using AI will not compromise the privacy or confidentiality of your information. We put appropriate safeguards in place before a tool is used on your file.</p>
-      <ul><li>We tell you which AI tools touch your file, and why</li><li>We only use tools that agree not to train on your data</li><li>Each client's records are kept separate</li><li>You can ask us to leave AI out of your file</li></ul>
-      <p class="pl"><a href="/privacy#ai">Read our privacy policy</a></p>
+      <p>Our duty of confidentiality doesn't change because we use AI. These are the standards we hold a tool to before it's used on your file.</p>
+      <ul><li>We assess its security, storage and training terms first</li><li>It gets only the information the task needs</li><li>We tell you which AI tools we use on your file, and why</li><li>You can talk to us about leaving AI out</li></ul>
+      <p class="pl"><a href="/privacy#ai">Read our draft privacy policy</a></p>
     </div>
   </section>
 

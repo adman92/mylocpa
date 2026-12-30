@@ -1,6 +1,6 @@
 # mylocpa.ca
 
-The website for Mylo CPA. It is built with [Astro](https://astro.build) as a fast static site and hosted free on Cloudflare Pages.
+The website for Mylo CPA. It is built with [Astro](https://astro.build) as a fast static site and hosted free on Cloudflare Workers.
 
 ## Where to change things
 | What | File |
@@ -20,6 +20,15 @@ npm install
 ```bash
 npm run dev
 ```
+
+## Check before publishing
+```bash
+npm run build
+```
+```bash
+npm run check
+```
+This looks for broken links, missing page details, mismatched prices, tax maths errors, and wording we've agreed not to use. Open items before launch are in `docs/LAUNCH-CHECKLIST.md`.
 
 ## Deploy (Cloudflare Workers static assets, free)
 1. Push this repo to GitHub.

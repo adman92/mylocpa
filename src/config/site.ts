@@ -11,7 +11,7 @@ export const site = {
   launched: false,
   tagline: 'Accounting that keeps pace.',
   description:
-    'Mylo CPA is a CPA-led accounting firm in the Greater Toronto Area offering personal and corporate tax, bookkeeping, payroll, financial statements and fractional CFO advisory for professionals and small businesses across Canada.',
+    'Mylo CPA is a CPA-led accounting firm in the Greater Toronto Area offering personal and corporate tax, bookkeeping, payroll, HST, year-end accounts and advice for professionals and small businesses.',
   // Shown publicly only when emailLive is true. hello@mylocpa.ca won't receive mail until the domain is registered.
   email: 'hello@mylocpa.ca',
   emailLive: false,

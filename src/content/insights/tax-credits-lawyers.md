@@ -53,7 +53,7 @@ Changes that make your office accessible, such as ramps, power door openers or a
 
 ## Professional corporations
 
-Active business income left in a professional corporation is taxed at a combined **11.2%** on the first $500,000, following Ontario's July 1, 2026 rate cut. If you're a partner, special rules can limit access to that rate. Get advice before you change the structure.
+In an eligible professional corporation, active business income within the $500,000 small business limit is taxed at a combined **11.2%**, following Ontario's July 1, 2026 rate cut. A tax year that spans that date is generally prorated. If you're a partner, special rules can limit access to that rate. Get advice before you change the structure.
 
 ## Keep trust money out of it
 

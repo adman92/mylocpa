@@ -1,0 +1,100 @@
+---
+// The sample monthly report: what recurring clients get on the Growth and Scale plans. Every figure is made up.
+// Revenue - expenses = net income, and net income matches the last bar in the chart.
+const sample = [
+  { m: 'Jun', v: 14900 }, { m: 'Jul', v: 12100 }, { m: 'Aug', v: 16400 },
+  { m: 'Sep', v: 19800 }, { m: 'Oct', v: 18200 }, { m: 'Nov', v: 22250 },
+];
+const top = Math.max(...sample.map((x) => x.v));
+---
+<section class="deliver dark">
+  <div class="wrap deliver-grid">
+    <div class="deliver-copy">
+      <h2>Each month, one page that tells you where you stand.</h2>
+      <p>Know where you stand while you can still change it. We close the month, explain what moved and suggest what to do next.</p>
+      <dl class="plan-by">
+        <div><dt>Growth</dt><dd>Profit and loss, balance sheet, cash, receivables, payables and a note from us</dd></div>
+        <div><dt>Scale</dt><dd>All of that, plus budget compared with actual</dd></div>
+      </dl>
+      <p class="less">Essentials clients get a quarterly profit and loss review. We add figures for your industry where your records support them. <a href="/pricing">Compare plans</a></p>
+    </div>
+    <figure class="sheet">
+      <div class="sheet-head">
+        <div><strong>Monthly report</strong><span>Example clinic, November 2026</span></div>
+        <span class="sample">Sample, illustrative figures</span>
+      </div>
+      <div class="sheet-body">
+        <dl class="sheet-rows">
+          <div><dt>Revenue</dt><dd>$84,200</dd></div>
+          <div><dt>Expenses</dt><dd>($61,950)</dd></div>
+          <div class="sub"><dt>Net income</dt><dd>$22,250</dd></div>
+          <div><dt>Cash in the bank</dt><dd>$48,310</dd></div>
+          <div><dt>HST set aside for Q4, due January 31</dt><dd>$6,480</dd></div>
+          <div><dt>Owed to you</dt><dd>$12,640</dd></div>
+          <div><dt>Owed to suppliers</dt><dd>$7,920</dd></div>
+        </dl>
+        <div class="chart" role="img" aria-label={`Sample net income by month: ${sample.map((x) => `${x.m} $${x.v.toLocaleString('en-CA')}`).join(', ')}`}>
+          <p>Net income, last six months</p>
+          <div class="cols" aria-hidden="true">
+            {sample.map((x, i) => <div class={i === sample.length - 1 ? 'now' : ''}><b>{(x.v / 1000).toFixed(1)}k</b><i style={`height:${(x.v / top) * 100}%;--i:${i}`}></i><span>{x.m}</span></div>)}
+          </div>
+        </div>
+      </div>
+      <div class="sheet-note">
+        <strong>What your CPA would look at next</strong>
+        <p>Two new hires joined payroll, so staff cost is now over half of revenue. Check their hours against bookings before you hire again. $2,180 in insurer claims is more than 60 days old, so follow those up this week.</p>
+      </div>
+    </figure>
+  </div>
+</section>
+<style>
+  .deliver { padding: clamp(4rem, 8vw, 7.5rem) 0; overflow: clip; }
+  .deliver-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .deliver-copy { min-width: 0; overflow-wrap: break-word; }
+  .deliver-copy p { color: var(--on-dark); font-size: 1.1rem; max-width: 42ch; }
+  .plan-by { margin: 1.5rem 0; max-width: 42ch; }
+  .plan-by div { padding: 0.8rem 0; border-top: 1px solid rgb(255 255 255 / 0.28); }
+  .plan-by dt { font-weight: 600; } .plan-by dd { margin: 0.15rem 0 0; color: var(--on-dark); }
+  .deliver-copy .less { font-size: 0.97rem; margin: 0; }
+  .less a { color: #fff; }
+  .sheet { margin: 0 calc(-1 * max(1.25rem, (100vw - var(--max)) / 2)) 0 0; background: #fff; color: var(--ink); padding: clamp(1.5rem, 3.2vw, 3rem); padding-right: max(clamp(1.5rem, 3.2vw, 3rem), (100vw - var(--max)) / 2); }
+  .sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; align-items: baseline; margin-bottom: 1.5rem; }
+  .sheet-head strong { display: block; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; }
+  .sheet-head span { color: var(--muted); font-size: 0.95rem; }
+  .sheet-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.75rem, 3.5vw, 3rem); }
+  .sheet-rows { margin: 0; }
+  .sheet-rows div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); }
+  .sheet-rows dt { color: var(--muted); }
+  .sheet-rows dd { margin: 0 0 0 auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sheet-rows .sub dt { color: var(--ink); font-weight: 600; }
+  .sheet-rows .sub dd { border-bottom: 3px double var(--ink); }
+  .chart { display: flex; flex-direction: column; min-height: 220px; }
+  .chart p { margin: 0 0 0.75rem; padding-top: 0.65rem; color: var(--muted); }
+  .cols { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .cols div { display: grid; grid-template-rows: 1fr auto; text-align: center; font-size: 0.82rem; color: var(--muted); position: relative; }
+  .cols i { align-self: end; background: var(--sky); grid-row: 1; }
+  .cols b { display: none; }
+  .cols span { margin-top: 0.4rem; }
+  .cols .now i { background: var(--ink); }
+  .cols .now span { color: var(--ink); font-weight: 600; }
+  .sheet-note { margin-top: 1.75rem; padding: 1.1rem 1.25rem; background: var(--tint); }
+  .sheet-note p { margin: 0.2rem 0 0; }
+  @media (max-width: 960px) { .deliver-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .sheet-body { grid-template-columns: 1fr; } .chart { min-height: 190px; } }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      /* The page swings up flat, then fills in from the top. */
+      .sheet { transform-origin: 50% 0; animation: swing 1s ease-out both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+      @keyframes swing { from { transform: perspective(1600px) rotateX(-24deg); } }
+      .sheet-rows div { animation: write 1s ease-out both; animation-timeline: view(); animation-range: entry 60% cover 26%; }
+      @keyframes write { from { opacity: 0; transform: translateY(14px); } }
+      .cols { view-timeline: --cols; }
+      .cols i { transform-origin: 50% 100%; animation: rise 1s ease-out both; animation-timeline: --cols; animation-range: entry calc(20% + var(--i) * 9%) entry calc(75% + var(--i) * 9%); }
+      @keyframes rise { from { transform: scaleY(0); } }
+      @media (min-width: 961px) {
+        .deliver-copy { animation: float 1s linear both; animation-timeline: view(); }
+        @keyframes float { from { transform: translateY(70px); } to { transform: translateY(-70px); } }
+      }
+    }
+  }
+</style>

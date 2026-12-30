@@ -55,7 +55,7 @@ Accessibility changes, such as ramps, power doors or an accessible washroom, may
 
 ## Your professional corporation
 
-- Active income left inside is taxed at a combined **11.2%** on the first $500,000, following Ontario's July 1, 2026 rate cut.
+- If the corporation is eligible, active income within the $500,000 small business limit is taxed at a combined **11.2%**, following Ontario's July 1, 2026 rate cut. A tax year that spans that date is generally prorated.
 - More than $50,000 a year of investment income inside the corporation can reduce access to that federal rate.
 - Salary creates RRSP room. For 2026, the RRSP limit is $33,810.
 - Dividends to family members are often caught by the tax on split income rules.

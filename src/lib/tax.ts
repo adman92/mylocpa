@@ -1,4 +1,5 @@
 // 2026 federal and Ontario personal income tax (simplified).
+// Rates, surtax and combined marginal rates checked against taxtips.ca (confirmed there to CRA), December 2026.
 // Sources: CRA 2026 rates; Ontario 2026 indexation factor 1.019.
 // Excludes credits other than the basic personal amount, the Ontario low-income
 // tax reduction, CPP/EI, and other adjustments. For estimates only.
@@ -70,7 +71,10 @@ export function personalTax(taxable: number) {
   // Combined marginal rate including surtax effect
   const onM = marginal(income, ON.brackets, ON.rates);
   const surtaxFactor = 1 + (onBasic > ON.surtax[1].over ? 0.56 : onBasic > ON.surtax[0].over ? 0.2 : 0);
-  const marginalRate = marginal(income, FED.brackets, FED.rates) + onM * surtaxFactor;
+  // The federal basic personal amount shrinks between the third and fourth brackets, which adds a little to the rate there.
+  const [, , b3, b4] = FED.brackets;
+  const bpaClawback = income > b3 && income <= b4 ? ((FED.bpaMax - FED.bpaMin) / (b4 - b3)) * FED.rates[0] : 0;
+  const marginalRate = marginal(income, FED.brackets, FED.rates) + bpaClawback + onM * surtaxFactor;
 
   return {
     federal: fed,

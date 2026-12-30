@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Cta from '../components/Cta.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { site } from '../config/site';
+import { faqSchema } from '../lib/schema';
+const crumbs = [{ name: 'Switching accountants', href: '/switching-accountants' }];
+const steps = [
+  { t: 'An initial conversation', b: 'Tell us what’s working, what isn’t and what’s due next. It’s free, and you don’t need to tell your current accountant first.' },
+  { t: 'A look at your records', b: 'We review recent returns, financial statements, assessments and your books, and tell you what we see before you commit.' },
+  { t: 'Coordination with your current accountant', b: 'Once you authorize it, we contact them for the working papers and balances we need. You choose when and how they hear from you.' },
+  { t: 'Opening balances and overdue filings', b: 'We check that last year’s closing numbers carry forward properly, and list any filing or payment that’s outstanding.' },
+  { t: 'Setup', b: 'We set up your bookkeeping, reports and a calendar of filing dates, and agree who does what.' },
+  { t: 'Ongoing support', b: 'From there, it’s regular accounting and tax work, with a CPA to call when something changes.' },
+];
+const need = ['Your last two tax returns and notices of assessment', 'Your most recent financial statements, if you have them', 'Access to your accounting software, or a backup', 'Any open letters from the CRA', 'Payroll and HST account details, if they apply'];
+const faqs = [
+  { q: 'When is the best time to switch accountants?', a: 'After a year-end or a major filing is often simplest, because the numbers are settled. You can also switch mid-year. If a deadline is close, we’ll talk about who should finish that filing.' },
+  { q: 'How long does it take?', a: 'It depends on how complete your records are and how quickly information arrives from your current accountant. We’ll give you an expected timeline after we’ve seen your records.' },
+  { q: 'Will my current accountant hand over my records?', a: 'Usually, once you authorize it. Accountants generally provide the information a new firm needs, though some working papers belong to them and a fee may apply for extra work.' },
+  { q: 'What does switching cost?', a: 'The first conversation is free. If your books are current, setup is often limited. If we find past errors, missing records or late filings, we quote that work separately before starting it.' },
+];
+---
+<Base title="Switching Accountants in Ontario: How It Works" description="How to change accountants in Ontario: what we need, how we work with your current accountant, and how opening balances, overdue filings and setup are handled." breadcrumbs={crumbs} schema={[faqSchema(faqs)]}>
+  <section class="page-hero dark">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>Switching accountants? It can be simple.</h1>
+      <p class="lead">You make one decision and sign an authorization. We handle the requests, the checks and the setup, and keep you posted along the way.</p>
+      <div style="margin-top:1.75rem"><Cta /></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap sw">
+      <div class="side">
+        <h2>How the move works.</h2>
+        <p class="muted">Your books and filings keep moving during the change. If something is due soon, we plan around it first.</p>
+      </div>
+      <ol>{steps.map((s, i) => <li><span aria-hidden="true">{i + 1}</span><div><h3>{s.t}</h3><p>{s.b}</p></div></li>)}</ol>
+    </div>
+  </section>
+  <section class="section need">
+    <div class="wrap nd">
+      <h2>What helps us get started.</h2>
+      <div>
+        <ul class="checks">{need.map((n) => <li>{n}</li>)}</ul>
+        <p>Missing some of this? Come anyway. We can request much of it from the CRA or your current accountant once you authorize us. Please don’t send documents through our website form.</p>
+      </div>
+    </div>
+  </section>
+  <Faq faqs={faqs} />
+  <CtaBand title="Let’s talk about making the move." body={`A free 20-minute consultation, with no obligation to switch. ${site.responsePromise}`} />
+</Base>
+<style>
+  .sw, .nd { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 5rem); }
+  .sw ol { list-style: none; margin: 0; padding: 0; }
+  .sw li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; padding: 1.4rem 0; border-top: 1px solid var(--rule); }
+  .sw li:first-child { border-top: 0; padding-top: 0; }
+  .sw li > span { font-size: 2.6rem; font-weight: 300; line-height: 1; letter-spacing: -0.05em; color: var(--blue); }
+  .sw h3 { font-size: 1.35rem; font-weight: 500; margin: 0 0 0.3em; }
+  .sw li p { margin: 0; color: var(--muted); max-width: 58ch; }
+  .need { background: #c9def3; }
+  .need h2 { max-width: 12ch; }
+  .need p { margin: 1.25rem 0 0; max-width: 58ch; }
+  .need .checks { margin: 0; }
+  @media (min-width: 861px) { .side { position: sticky; top: 110px; align-self: start; } }
+  @media (max-width: 860px) { .sw, .nd { grid-template-columns: minmax(0, 1fr); } .need h2 { max-width: none; } .sw li { grid-template-columns: 2.25rem minmax(0, 1fr); } .sw li > span { font-size: 2rem; } }
+</style>

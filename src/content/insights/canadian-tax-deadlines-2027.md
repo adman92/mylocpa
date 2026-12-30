@@ -2,8 +2,9 @@
 title: "Canadian tax deadlines for 2027: the dates individuals and small businesses need"
 description: "Every key 2027 CRA deadline for individuals, the self-employed and small corporations in Ontario: RRSP, T4, personal returns, instalments, HST and T2."
 published: 2026-12-13
+updated: 2026-12-30
 category: Tax
-answer: "The key 2027 deadlines are March 1 for 2026 RRSP contributions and T4 slips, April 30 to file and pay personal taxes, and June 15 to file if you are self-employed. Quarterly instalments are due March 15, June 15, September 15 and December 15. Corporations file their T2 within six months of year-end."
+answer: "The key 2027 deadlines are March 1 for 2026 RRSP contributions and T4 slips, April 30 to file and pay personal taxes, and June 15 to file if you are self-employed. Quarterly instalments are due March 15, June 15, September 15 and December 15. Corporations file their T2 within six months of year-end, but usually pay their tax two or three months after it."
 faqs:
   - q: "When is the 2026 RRSP contribution deadline?"
     a: "The deadline to contribute to an RRSP and deduct it on your 2026 return is Monday, March 1, 2027."
@@ -37,7 +38,8 @@ Missing a CRA deadline costs real money: late-filing penalties start at 5% of th
 ## Corporations
 
 - **T2 corporate return:** within six months of your fiscal year-end. For a December 31, 2026 year-end, that is June 30, 2027.
-- **Balance owing:** generally two months after year-end, or three months for many Canadian-controlled private corporations claiming the small business deduction.
+- **Balance owing:** generally two months after year-end. An eligible Canadian-controlled private corporation gets three months, if it claims the small business deduction this year or did last year, and its prior-year taxable income, together with associated corporations, was within the business limit.
+- **Filing isn't paying.** For a December 31, 2026 year-end, tax is due by March 1 or March 31, 2027, well before the June 30 filing date.
 - **Instalments:** monthly or quarterly, depending on the corporation's tax history.
 
 ## GST/HST
@@ -47,4 +49,4 @@ Missing a CRA deadline costs real money: late-filing penalties start at 5% of th
 
 ## How Mylo keeps you on track
 
-Every Mylo client gets a deadline calendar built around their own filings, plus reminders before each date. [Book a free call](/contact) and we'll map yours.
+When you become a client, we set up a calendar around your own year-end and filings. [Book a free call](/contact) and we'll map yours.

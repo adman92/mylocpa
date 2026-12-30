@@ -9,7 +9,7 @@ const faqs = [
 <Tool title="Ontario Income Tax Calculator 2026" h1="Ontario income tax calculator 2026" slug="ontario-income-tax-calculator" description="Free 2026 Ontario income tax calculator: estimate federal and Ontario tax, surtax, health premium, marginal rate and after-tax income." intro="Enter your taxable income to estimate your 2026 federal and Ontario income tax, your marginal rate and what you keep." faqs={faqs}>
   <form id="calc" onsubmit="return false">
     <div class="field"><label for="inc">Taxable income (CAD)</label><input id="inc" inputmode="numeric" value="100,000" /></div>
-    <p class="small muted">Taxable income is your total income after deductions such as RRSP and FHSA contributions. This estimate applies only the basic personal amount credit.</p>
+    <p class="small muted">Taxable income is your total income after deductions such as RRSP and FHSA contributions. This estimate applies only the basic personal amount, and treats all income as regular income, not dividends or capital gains. It leaves out CPP and EI. The marginal rate doesn’t include the Ontario Health Premium.</p>
   </form>
   <div class="result" aria-live="polite">
     <p class="small" style="color:#c0d0e4;margin:0">Estimated total income tax</p>

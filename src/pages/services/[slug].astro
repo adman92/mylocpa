@@ -4,6 +4,8 @@ import Crumbs from '../../components/Crumbs.astro';
 import Cta from '../../components/Cta.astro';
 import LinkList from '../../components/LinkList.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Journey from '../../components/Journey.astro';
+import MonthlyReport from '../../components/MonthlyReport.astro';
 import Faq from '../../components/Faq.astro';
 import { services, pillars, type Service } from '../../data/services';
 import { industries } from '../../data/industries';
@@ -31,7 +33,7 @@ const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: `
       </div>
       <aside class="card side">
         {s.priceHint && (<><div class="price">{s.priceHint.startsWith('Quoted') ? s.priceHint : s.priceHint.replace(/^from /, 'From ')}</div><div class="small muted">Fixed fee agreed in writing before work starts. Prices exclude HST.</div><hr class="rule-double" style="margin:1.25rem 0" /></>)}
-        <h3 style="margin-top:.5rem">Ideal for</h3>
+        <h2 class="ideal">Ideal for</h2>
         <ul class="checks">{s.idealFor.map((x) => <li>{x}</li>)}</ul>
       </aside>
     </div>
@@ -41,13 +43,18 @@ const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: `
     <div class="wrap">
       <h2>What’s included</h2>
       <ul class="checks inc">{s.includes.map((x) => <li>{x}</li>)}</ul>
+      {s.note && <p class="scope-note">{s.note}</p>}
     </div>
   </section>
+  {s.sample && <MonthlyReport />}
+  <Journey kind={s.slug === 'personal-tax' ? 'personal' : 'business'}>
+    <p class="jr-after">Already have an accountant? <a href="/switching-accountants">See how switching works</a></p>
+  </Journey>
 
   {relInd.length > 0 && (
     <section class="section-tight">
       <div class="wrap">
-        <h2>Popular with</h2>
+        <h2>Who this helps</h2>
         <LinkList items={relInd.map((i) => ({ href: `/industries/${i.slug}`, name: i.name, short: i.short }))} />
       </div>
     </section>
@@ -75,5 +82,8 @@ const crumbs = [{ name: 'Services', href: '/services' }, { name: s.name, href: `
   .side { border: 0; padding: clamp(1.5rem, 3vw, 2.25rem); }
   .side .checks { margin: 0; }
   .price { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 300; letter-spacing: -0.05em; color: var(--ink); line-height: 1.1; margin-bottom: 0.35rem; }
+  .ideal { font-size: 1.22rem; letter-spacing: -0.015em; margin: 0.5rem 0 0.4rem; }
+  .scope-note { margin: 2rem 0 0; padding: 1.1rem 1.35rem; background: var(--tint); max-width: 78ch; }
+  .jr-after { margin: 2rem 0 0; }
   .inc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0.9rem 2.5rem; margin-top: 1.5rem; }
 </style>

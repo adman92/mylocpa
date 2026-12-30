@@ -56,7 +56,7 @@ Many agents do most of their work from home, even with a desk at the brokerage. 
 
 ## If you have a PREC
 
-Income you leave in a Personal Real Estate Corporation is taxed at a combined **11.2%** on the first $500,000 of active business income, following Ontario's July 1, 2026 rate cut. That's a deferral rather than a credit: you pay personal tax when you take the money out. Read [should you set up a PREC?](/insights/prec-real-estate-agents-ontario)
+If your Personal Real Estate Corporation is eligible, active business income within the $500,000 small business limit is taxed at a combined **11.2%**, following Ontario's July 1, 2026 rate cut. A tax year that spans that date is generally prorated. That's a deferral rather than a credit: you pay personal tax when you take the money out. Read [should you set up a PREC?](/insights/prec-real-estate-agents-ontario)
 
 ## Set this up now
 

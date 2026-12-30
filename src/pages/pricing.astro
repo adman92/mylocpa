@@ -4,17 +4,17 @@ import Crumbs from '../components/Crumbs.astro';
 import Cta from '../components/Cta.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
-import { bookkeepingPlans, fixedFees, advisoryPricing } from '../data/pricing';
+import { bookkeepingPlans, fixedFees, advisoryPricing, planScope, priceFactors } from '../data/pricing';
 import { faqSchema } from '../lib/schema';
 const faqs = [
   { q: 'Are your prices fixed?', a: 'Yes. After a free discovery call we send a fixed-fee proposal. The price only changes if the scope changes, and we always agree to that with you first.' },
   { q: 'Do prices include HST?', a: 'No. Prices are in Canadian dollars before 13% HST.' },
-  { q: 'Why “starting at” prices?', a: 'The final fee depends on volume and complexity, such as how many transactions, employees or properties you have. Starting prices tell you the minimum so there are no surprises, and our instant quote tool gives you a range for your situation.' },
+  { q: 'Why “starting at” prices?', a: 'The final fee depends on volume and complexity, such as how many transactions, employees or properties you have. Starting prices tell you the minimum before you call, and our instant quote tool gives you a range for your situation.' },
   { q: 'Do you bill hourly?', a: 'Rarely. Recurring and compliance work is fixed-fee. Larger advisory projects are scoped and quoted up front, sometimes with an hourly cap for open-ended work.' },
 ];
 const crumbs = [{ name: 'Pricing', href: '/pricing' }];
 ---
-<Base title="Accounting & Tax Pricing in Toronto | Transparent Fixed Fees" description="Transparent starting prices from Mylo CPA: personal tax from $175, bookkeeping from $350/month, corporate year-end from $1,950, fractional CFO from $2,500/month." breadcrumbs={crumbs} schema={[faqSchema(faqs)]}>
+<Base title="Accounting & Tax Pricing in Toronto | Transparent Fixed Fees" description="Starting prices from Mylo CPA: personal tax from $175, bookkeeping from $350/month, corporate year-end from $1,950, fractional CFO from $2,500/month." breadcrumbs={crumbs} schema={[faqSchema(faqs)]}>
   <section class="page-hero dark">
     <div class="wrap">
       <Crumbs items={crumbs} />
@@ -39,6 +39,8 @@ const crumbs = [{ name: 'Pricing', href: '/pricing' }];
         ))}
       </div>
       <p class="muted" style="margin:1.25rem 0 0">Between 250 and 500 transactions a month, Growth starts at $1,100/month.</p>
+      <h3 class="sc-h">What the plans cover</h3>
+      <dl class="sc">{planScope.map((x) => <div><dt>{x.q}</dt><dd>{x.a}</dd></div>)}</dl>
     </div>
   </section>
 
@@ -47,6 +49,17 @@ const crumbs = [{ name: 'Pricing', href: '/pricing' }];
       <h2>Tax and compliance</h2>
       <div class="table" role="table" aria-label="Tax and compliance prices">
         {fixedFees.map((f) => (<div class="tr" role="row"><div role="cell"><b>{f.service}</b><p class="small muted">{f.note}</p></div><div role="cell" class="amt">{f.price}</div></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section factors">
+    <div class="wrap fx">
+      <h2>What can change the price.</h2>
+      <div>
+        <p>Most work fits the starting prices or close to them. These usually need a separate quote:</p>
+        <ul>{priceFactors.map((x) => <li>{x}</li>)}</ul>
+        <p>We’ll tell you before we start, or as soon as we find it. <a href="/switching-accountants">Coming from another accountant?</a></p>
       </div>
     </div>
   </section>
@@ -61,7 +74,7 @@ const crumbs = [{ name: 'Pricing', href: '/pricing' }];
     </div>
   </section>
   <div class="wash"><Faq faqs={faqs} /></div>
-  <CtaBand title="Want an exact number?" body="Tell us about your situation and we'll send a fixed-fee proposal within one business day." />
+  <CtaBand title="Want an exact number?" body="Tell us about your situation and we'll reply within one business day. You'll get a fixed-fee proposal after we've talked." />
 </Base>
 <style>
   .plans { margin-top: 2rem; gap: 0; align-items: stretch; }
@@ -74,6 +87,14 @@ const crumbs = [{ name: 'Pricing', href: '/pricing' }];
   .plan .checks { margin-bottom: 2rem; }
   .price .small { letter-spacing: 0; font-size: 1rem; font-weight: 400; }
   .price { font-family: var(--font-display); font-size: clamp(2.6rem, 4.2vw, 3.5rem); line-height: 1.1; font-weight: 300; letter-spacing: -0.055em; color: var(--ink) !important; font-variant-numeric: tabular-nums; }
+  .sc-h { font-size: 1.5rem; font-weight: 500; margin: clamp(2.5rem, 5vw, 3.5rem) 0 1rem; }
+  .sc { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 5vw, 4rem); }
+  .sc div { padding: 1.05rem 0; border-top: 1px solid var(--rule); }
+  .sc dt { font-weight: 600; } .sc dd { margin: 0.2rem 0 0; color: var(--muted); }
+  .factors { background: #c9def3; }
+  .fx { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 1.25rem clamp(2rem, 6vw, 5rem); }
+  .fx h2 { max-width: 12ch; } .fx p { margin: 0; } .fx ul { margin: 1rem 0 1.25rem; padding-left: 1.2rem; display: grid; gap: 0.5rem; } .fx a { color: var(--ink); }
+  @media (max-width: 760px) { .sc, .fx { grid-template-columns: minmax(0, 1fr); } .fx h2 { max-width: none; } }
   .table { margin-top: 1.5rem; border-top: 1px solid var(--rule); }
   .tr { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); align-items: start; }
   .tr p { margin: 0.2rem 0 0; }

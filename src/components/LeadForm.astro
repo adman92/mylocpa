@@ -2,7 +2,7 @@
 import { site } from '../config/site';
 interface Props { compact?: boolean; heading?: string }
 const { compact = false, heading } = Astro.props;
-const interests = ['Personal tax', 'Corporate tax', 'Bookkeeping', 'Payroll', 'HST', 'Year-end statements', 'Tax planning', 'Fractional CFO', 'Transaction support', 'Not sure yet'];
+const interests = ['Personal tax', 'Corporate tax', 'Bookkeeping', 'Payroll', 'HST', 'Year-end statements', 'Tax planning', 'Fractional CFO', 'Transaction support', 'Switching accountants', 'Not sure yet'];
 ---
 <form class="lead-form" id="lead-form" method="POST" action="https://api.web3forms.com/submit" data-key={site.web3formsKey} data-email={site.emailLive ? site.email : ''}>
   {heading && <h2 class="fh">{heading}</h2>}
@@ -11,7 +11,7 @@ const interests = ['Personal tax', 'Corporate tax', 'Bookkeeping', 'Payroll', 'H
   <input type="hidden" name="from_name" value="Mylo CPA website" />
   <input type="hidden" name="page" value={Astro.url.pathname.replace(/\.html$/, '')} />
   <input type="hidden" name="estimate" value="" />
-  <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" />
+  <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-label="Leave this box empty" />
 
   <div class="grid two">
     <div class="field"><label for="lf-name">Full name</label><input id="lf-name" name="name" autocomplete="name" required /></div>
@@ -39,7 +39,7 @@ const interests = ['Personal tax', 'Corporate tax', 'Bookkeeping', 'Payroll', 'H
   <div class="field">
     <label for="lf-msg">Anything we should know? <span class="muted">(optional)</span></label>
     <textarea id="lf-msg" name="message" placeholder="E.g. I'm a real estate agent thinking about a PREC, and my books are a few months behind."></textarea>
-    <p class="small muted" style="margin:0">Please don't include SINs, account numbers or other sensitive details here. Documents are exchanged securely after you engage us.</p>
+    <p class="small muted" style="margin:0">Please don't include SINs, account numbers or other sensitive details here. We’ll tell you how to send documents securely once we’ve talked.</p>
   </div>
   <label class="checkbox"><input type="checkbox" name="marketing_consent" value="yes" /> <span>Yes, send me occasional tax deadline reminders and insights from Mylo CPA. You can unsubscribe at any time.</span></label>
   <p class="small muted">By submitting, you agree that we can contact you about your enquiry. See our <a href="/privacy">privacy policy</a>.</p>

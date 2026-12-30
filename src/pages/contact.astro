@@ -5,12 +5,12 @@ import LeadForm from '../components/LeadForm.astro';
 import { site } from '../config/site';
 const crumbs = [{ name: 'Contact', href: '/contact' }];
 const next = [
-  { t: 'We review your enquiry', b: `Our team, led by ${site.founder.name}, ${site.founder.designation}, reads every enquiry. ${site.responsePromise}` },
+  { t: 'We review your enquiry', b: `${site.founder.name}, ${site.founder.designation}, reads every enquiry. ${site.responsePromise}` },
   { t: 'A free 20-minute consultation', b: 'By phone or video, at a time that suits you, to understand what you need.' },
   { t: 'A written, fixed-fee proposal', b: 'Scope, price and timeline in writing. Nothing starts until you approve it.' },
 ];
 ---
-<Base title="Contact Mylo CPA | Request a Free Consultation" description={`Request a free 20-minute consultation with our CPA-led team at Mylo CPA. ${site.responsePromise}`} breadcrumbs={crumbs}>
+<Base title="Contact Mylo CPA | Request a Free Consultation" description={`Request a free 20-minute consultation with Mylo CPA about tax, accounting or advice. ${site.responsePromise}`} breadcrumbs={crumbs}>
   <section class="page-hero dark">
     <div class="wrap intro">
         <Crumbs items={crumbs} />
@@ -23,7 +23,7 @@ const next = [
     <div class="wrap grid-c">
       <div>
         <h2 class="h3">What happens next</h2>
-        <ol class="ruled next">{next.map((n, i) => <li><span class="n">{i + 1}</span><div><h4>{n.t}</h4><p class="muted">{n.b}</p></div></li>)}</ol>
+        <ol class="ruled next">{next.map((n, i) => <li><span class="n">{i + 1}</span><div><h3>{n.t}</h3><p class="muted">{n.b}</p></div></li>)}</ol>
         <dl class="info">
           {site.emailLive && <><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></>}
           {site.phone && <><dt>Phone</dt><dd><a href={`tel:${site.phoneTel}`}>{site.phone}</a></dd></>}
@@ -45,6 +45,7 @@ const next = [
   .h3 { font-size: 1.5rem; }
   .next li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.75rem; }
   .next .n { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; color: var(--blue); }
+  .next h3 { font: 600 1rem/1.4 var(--font-body); letter-spacing: 0; margin: 0 0 0.4em; }
   .next p { margin: 0; }
   .info { display: grid; grid-template-columns: 7rem 1fr; gap: 0.6rem 1rem; margin: 2rem 0 0; }
   .info dt { font-weight: 600; }

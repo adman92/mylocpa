@@ -1,7 +1,7 @@
 ---
 import Tool from '../../layouts/Tool.astro';
 const faqs = [
-  { q: 'Does incorporating save tax in Ontario?', a: 'Incorporating mainly defers tax. Active business income kept in a Canadian-controlled private corporation is taxed at 11.2% on the first $500,000, compared with personal rates of up to 53.53%. When you later pay that money to yourself as dividends, you pay personal tax on it. The real benefit comes from leaving profits you do not need right away inside the corporation.' },
+  { q: 'Does incorporating save tax in Ontario?', a: 'Incorporating mainly defers tax. An eligible Canadian-controlled private corporation can pay 11.2% on active business income within the small business limit, usually $500,000 a year, compared with personal rates of up to 53.53%. When you later pay that money to yourself as dividends, you pay personal tax on it. The benefit comes from leaving profits you don’t need yet inside the corporation, and it isn’t necessarily a permanent saving.' },
   { q: 'How much does it cost to run a corporation?', a: 'Expect incorporation costs of roughly $1,000–$2,000 up front, and around $2,000–$4,000 a year in additional accounting for financial statements and the T2 corporate return, depending on complexity.' },
   { q: 'Can I incorporate as a real estate agent, doctor or lawyer?', a: 'Yes. Ontario permits Personal Real Estate Corporations (PRECs) for registered real estate agents and brokers, and professional corporations for physicians, dentists, lawyers and other regulated professionals, each with rules set by the regulator.' },
 ];
@@ -11,10 +11,15 @@ const faqs = [
     <div class="field"><label for="profit">Annual business profit before paying yourself (CAD)</label><input id="profit" inputmode="numeric" value="250,000" /></div>
     <div class="field"><label for="draw">Amount you need to pay yourself each year, before tax (CAD)</label><input id="draw" inputmode="numeric" value="120,000" /></div>
     <div class="field"><label for="cost">Extra annual accounting and admin cost of a corporation (CAD)</label><input id="cost" inputmode="numeric" value="3,000" /></div>
-    <p class="small muted">Assumes the business is a Canadian-controlled private corporation earning active business income, and that you are paid by salary. Ignores CPP, EI, the dividend tax credit and other income. A real plan usually mixes salary and dividends.</p>
+    <div class="limits">
+      <h2>Before you use this result</h2>
+      <p><strong>It’s an illustration, not advice.</strong> It assumes an eligible Canadian-controlled private corporation with active business income, the full $500,000 limit, a year taxed entirely at 11.2%, and that you’re paid only by salary.</p>
+      <p><strong>It leaves out</strong> CPP and EI, dividends and their tax credit, your other income and deductions, associated corporations, investment income that can reduce the small business limit, the personal services business rules, and the blended rate for years that span July 1, 2026.</p>
+      <p><strong>It shows a deferral,</strong> which isn’t necessarily a permanent saving. You generally pay personal tax when the money comes out. Get advice before you incorporate or change how you’re paid.</p>
+    </div>
   </form>
   <div class="result" aria-live="polite">
-    <p class="small" style="color:#c0d0e4;margin:0">Estimated tax you could defer this year</p>
+    <p class="small" style="color:#c0d0e4;margin:0">Estimated tax deferred this year, after the extra cost</p>
     <p class="big" id="o-save">–</p>
     <dl>
       <dt>Tax as a sole proprietor</dt><dd id="o-sole"></dd>
@@ -24,7 +29,7 @@ const faqs = [
       <dt>Profit left in the corporation</dt><dd id="o-ret"></dd>
     </dl>
     <p class="small" id="o-msg" style="color:#c0d0e4;margin:1.25rem 0 1rem"></p>
-    <button class="btn btn-primary" id="send" type="button">Ask our team to review this</button>
+    <button class="btn btn-primary" id="send" type="button">Ask us to review this</button>
   </div>
 </Tool>
 <script>
@@ -47,7 +52,7 @@ const faqs = [
     $('o-ret').textContent = money(retained - corp);
     $('o-save').textContent = money(Math.max(0, save));
     $('o-msg').textContent = save > 5000
-      ? 'Incorporating could be worth exploring. Remember that this is mostly a deferral: tax applies when you later pay these profits out to yourself.'
+      ? 'Incorporating could be worth exploring. Remember that this is mostly a deferral, and tax generally applies when you pay these profits out to yourself. CPP and other items left out here could change the result.'
       : 'At these numbers, incorporating may not be worth the extra cost yet. That can change as profits grow or if you start leaving more in the business.';
     summary = `Incorporation calculator: profit ${money(profit)}, owner pay ${money(draw)}, est. deferral ${money(Math.max(0, save))}`;
   }
@@ -55,3 +60,8 @@ const faqs = [
   $('send').addEventListener('click', () => { sessionStorage.setItem('mylo_estimate', summary); location.href = '/contact'; });
   run();
 </script>
+<style>
+  .limits { background: var(--tint); padding: 1.25rem 1.4rem; margin-top: 0.5rem; }
+  .limits h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 0.5rem; }
+  .limits p { margin: 0 0 0.6rem; font-size: 0.97rem; } .limits p:last-child { margin: 0; }
+</style>

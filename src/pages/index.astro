@@ -5,9 +5,10 @@ import Faq from '../components/Faq.astro';
 import YearSheet from '../components/YearSheet.astro';
 import HeroLedger from '../components/HeroLedger.astro';
 import IndustryPanels from '../components/IndustryPanels.astro';
+import MonthlyReport from '../components/MonthlyReport.astro';
 import LinkList from '../components/LinkList.astro';
 import { site } from '../config/site';
-import { credentials, years } from '../data/founder';
+import { credentials } from '../data/founder';
 import { pillars, servicesByPillar } from '../data/services';
 import { faqSchema } from '../lib/schema';
 
@@ -15,25 +16,18 @@ const f = site.founder;
 const first = f.name.split(' ')[0];
 const keys = Object.keys(pillars) as (keyof typeof pillars)[];
 
-// Sample report only: illustrative net income, in dollars
-const sample = [
-  { m: 'Jun', v: 14900 }, { m: 'Jul', v: 12100 }, { m: 'Aug', v: 16400 },
-  { m: 'Sep', v: 19800 }, { m: 'Oct', v: 18200 }, { m: 'Nov', v: 22250 },
-];
-const top = Math.max(...sample.map((x) => x.v));
-
 const faqs = [
-  { q: 'What does Mylo CPA do?', a: `Mylo CPA is a CPA-led accounting firm in the Greater Toronto Area, led by ${f.name}, ${f.designation}. It provides personal and corporate tax, bookkeeping, payroll, HST, year-end financial statements and advisory services, including fractional CFO support, for professionals and small businesses across Canada.` },
-  { q: 'Who will work on my file?', a: `Our team, led by ${f.name}, ${f.designation}. We get to know your file, and ${first} stays involved from your first consultation and reviews the work before it’s filed or sent to you.` },
+  { q: 'What does Mylo CPA do?', a: `Mylo CPA is a CPA-led accounting firm in the Greater Toronto Area, led by ${f.name}, ${f.designation}. It provides personal and corporate tax, bookkeeping, payroll, HST, year-end accounts and compiled financial statements, plus advice through the year. It doesn’t provide audit or review engagements.` },
+  { q: 'Who will work on my file?', a: `${f.name}, ${f.designation}, leads the work. ${first} is your contact from the first consultation, and reviews your filings and reports before they’re filed or sent to you. If anyone else helps prepare your file, we’ll tell you who.` },
   { q: 'Do you work with clients outside Toronto?', a: 'Yes. We’re based in the GTA and meet clients in person where it helps, but our process is fully digital, so clients anywhere in Canada are welcome.' },
   { q: 'How much does an accountant cost?', a: 'Mylo CPA publishes starting prices for repeatable work: personal returns from $175, monthly bookkeeping from $350, and corporate year-end packages from $1,950. Advisory work is quoted per project. Every engagement gets a fixed quote in writing before work begins.' },
   { q: 'Which languages do you speak?', a: `Clients are served in ${site.languages.join(', ')}.` },
 ];
-const promise = 'Our team is led by the CPA who reviews your work.'.split(' ');
+const promise = 'The CPA who leads the firm reviews your work.'.split(' ');
 ---
 <Base
   title="Mylo CPA | Accountant in Toronto & the GTA for Professionals and Small Business"
-  description={`CPA-led tax, bookkeeping, payroll and fractional CFO services from a team led by ${f.name}, ${f.designation}, for real estate agents, lawyers, doctors, clinics, restaurants and small businesses in the GTA and across Canada.`}
+  description={`Tax, bookkeeping, payroll and CFO advice led by ${f.name}, ${f.designation}, for professionals and small businesses in Toronto and the GTA. Fixed fees, year-round support.`}
   schema={[faqSchema(faqs)]}
 >
   <!-- 1. The offer, and the year it covers -->
@@ -41,13 +35,13 @@ const promise = 'Our team is led by the CPA who reviews your work.'.split(' ');
     <div class="wrap open-top">
       <h1>Tax, accounting and CFO advice, all year round.</h1>
       <div class="open-side">
-        <p>We're a team led by {f.name}, {f.designation}, using AI to bring you answers sooner. We serve professionals and small corporations across Canada.</p>
+        <p>{f.name}, {f.designation}, leads our work with professionals and small corporations. Your books and filings stay on schedule, and you get clear advice before you decide.</p>
         <Cta />
       </div>
     </div>
     <YearSheet />
   </section>
-  <div class="wrap"><p class="assume">An example for a corporation with a December 31 year-end and quarterly HST. Your services depend on the plan you choose. Filing dates that land on a weekend move to the next business day.</p></div>
+  <div class="wrap"><p class="assume">An example, not a universal calendar. It assumes a Canadian-controlled private corporation with a December 31 year-end, quarterly HST, and the three-month tax payment deadline that some smaller corporations qualify for. Others generally pay two months after year-end. Your dates depend on your year-end and filings, and your services depend on your plan. Dates on a weekend move to the next business day.</p></div>
 
   <!-- 2. Services with starting prices -->
   <section class="services">
@@ -81,39 +75,7 @@ const promise = 'Our team is led by the CPA who reviews your work.'.split(' ');
   </section>
 
   <!-- 4. A complete deliverable -->
-  <section class="deliver dark">
-    <div class="wrap deliver-grid">
-      <div class="deliver-copy">
-        <h2>Each month, one page that tells you where you stand.</h2>
-        <p>Reconciled books, what you owe and when it's due, and a short note from our team. Included with the Growth and Scale bookkeeping plans.</p>
-      </div>
-      <figure class="sheet">
-        <div class="sheet-head">
-          <div><strong>Monthly report</strong><span>Example clinic, November 2026</span></div>
-          <span class="sample">Sample, illustrative figures</span>
-        </div>
-        <div class="sheet-body">
-          <dl class="sheet-rows">
-            <div><dt>Revenue</dt><dd>$84,200</dd></div>
-            <div><dt>Expenses</dt><dd>($61,950)</dd></div>
-            <div class="sub"><dt>Net income</dt><dd>$22,250</dd></div>
-            <div><dt>HST set aside for Q4, due January 31</dt><dd>$6,480</dd></div>
-            <div><dt>Cash in the bank</dt><dd>$48,310</dd></div>
-          </dl>
-          <div class="chart" role="img" aria-label={`Sample net income by month: ${sample.map((x) => `${x.m} $${x.v.toLocaleString('en-CA')}`).join(', ')}`}>
-            <p>Net income, last six months</p>
-            <div class="cols" aria-hidden="true">
-              {sample.map((x, i) => <div class={i === sample.length - 1 ? 'now' : ''}><b>{(x.v / 1000).toFixed(1)}k</b><i style={`height:${(x.v / top) * 100}%;--i:${i}`}></i><span>{x.m}</span></div>)}
-            </div>
-          </div>
-        </div>
-        <div class="sheet-note">
-          <strong>Note from our team</strong>
-          <p>Two new hires joined payroll this month. If you want a year-end bonus deducted in 2026, let's settle the amount before December 31.</p>
-        </div>
-      </figure>
-    </div>
-  </section>
+  <MonthlyReport />
 
   <!-- 5. Who does the work -->
   <section class="who">
@@ -121,7 +83,7 @@ const promise = 'Our team is led by the CPA who reviews your work.'.split(' ');
       <div class="who-top">
         <h2 class="big ink-in">{promise.map((w, i) => <><span style={`--i:${i}`}>{w}</span>{' '}</>)}</h2>
         <div>
-          <p class="lead">Our founder, {f.name}, spent five years at Ernst & Young in audit and transaction advisory, then {years - 5}+ years in senior corporate finance, including CFO of a high-growth software company.</p>
+          <p class="lead">Our founder, {f.name}, spent five years at Ernst & Young in audit and transaction advisory, then moved into senior corporate finance roles, including serving as CFO of a high-growth software business.</p>
           <p class="muted">{first} is also a registered real estate agent in Ontario. We work in {site.languages.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p>
           <a href="/about">About our firm and founder</a>
         </div>
@@ -137,15 +99,15 @@ const promise = 'Our team is led by the CPA who reviews your work.'.split(' ');
     <div class="wrap">
       <div class="ai-top">
         <h2 class="big">AI does the legwork. A CPA makes the call.</h2>
-        <p class="lead">We use AI to get to your answers sooner, then spend the time on advice. Every filing and report is reviewed by {f.name}, {f.designation}.</p>
+        <p class="lead">AI helps with sorting and checking, so there’s more time for advice. {f.name}, {f.designation}, reviews every filing and report before you rely on it.</p>
       </div>
       <div class="ai-table" role="table" aria-label="What AI does and what you get">
-        <div class="ai-row head" role="row"><span role="columnheader">AI helps us</span><span role="columnheader">Our team</span><span role="columnheader">So you get</span></div>
+        <div class="ai-row head" role="row"><span role="columnheader">AI helps us</span><span role="columnheader">We then</span><span role="columnheader">So you get</span></div>
         {[
           ['Read receipts and match transactions', 'Review the exceptions and close the month', 'Numbers early enough to act on'],
           ['Spot what changed and what looks unusual', 'Find out why, and what it means for you', 'Problems raised before year-end'],
           ['Model several scenarios at once', 'Recommend one and explain the trade‑offs', 'Decisions made with real options'],
-        ].map((r) => <div class="ai-row" role="row">{r.map((c, i) => <span role="cell" data-l={['AI helps us', 'Our team', 'So you get'][i]}>{c}</span>)}</div>)}
+        ].map((r) => <div class="ai-row" role="row">{r.map((c, i) => <span role="cell" data-l={['AI helps us', 'We then', 'So you get'][i]}>{c}</span>)}</div>)}
       </div>
       <p class="after"><a href="/how-we-work">See how we work, with a sample client view</a>. Want this inside your own business? <a href="/services/ai-advisory">See AI for finance and operations</a></p>
     </div>
@@ -167,9 +129,9 @@ const promise = 'Our team is led by the CPA who reviews your work.'.split(' ');
           <ul>
             <li>Bookkeeping, bank and card reconciliations</li>
             <li>HST, payroll remittances, T4s and T5s</li>
-            <li>Year-end financial statements and your T2</li>
+            <li>Year-end accounts and your T2</li>
             <li>Personal returns for you and your family</li>
-            <li>Letters and reviews from the CRA, answered on your behalf</li>
+            <li>Replies to CRA letters, reviews and tax audits</li>
           </ul>
         </div>
         <div>
@@ -183,7 +145,8 @@ const promise = 'Our team is led by the CPA who reviews your work.'.split(' ');
           </ul>
         </div>
       </div>
-      <p class="after">Mylo CPA does not provide audits or review engagements. If a lender or investor asks for one, we'll tell you on the first call and point you to a licensed firm.</p>
+      <p class="after">Moving from another accountant? <a href="/switching-accountants">See how switching works</a></p>
+      <p class="after">We don't provide financial statement audit or review engagements. If a lender or investor needs one, you'll need a firm licensed for that work.</p>
     </div>
   </section>
 
@@ -256,35 +219,6 @@ const promise = 'Our team is led by the CPA who reviews your work.'.split(' ');
 
   .h-est { max-width: 30ch; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
 
-  .deliver { padding: clamp(4rem, 8vw, 7.5rem) 0; overflow: clip; }
-  .deliver-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-  .deliver-copy { min-width: 0; overflow-wrap: break-word; }
-  .deliver-copy p { color: var(--on-dark); font-size: 1.1rem; max-width: 42ch; }
-  .sheet { margin: 0 calc(-1 * max(1.25rem, (100vw - var(--max)) / 2)) 0 0; background: #fff; color: var(--ink); padding: clamp(1.5rem, 3.2vw, 3rem); padding-right: max(clamp(1.5rem, 3.2vw, 3rem), (100vw - var(--max)) / 2); }
-  .sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; align-items: baseline; margin-bottom: 1.5rem; }
-  .sheet-head strong { display: block; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; }
-  .sheet-head span { color: var(--muted); font-size: 0.95rem; }
-  .sheet-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.75rem, 3.5vw, 3rem); }
-  .sheet-rows { margin: 0; }
-  .sheet-rows div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); }
-  .sheet-rows dt { color: var(--muted); }
-  .sheet-rows dd { margin: 0 0 0 auto; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .sheet-rows .sub dt { color: var(--ink); font-weight: 600; }
-  .sheet-rows .sub dd { border-bottom: 3px double var(--ink); }
-  .chart { display: flex; flex-direction: column; min-height: 220px; }
-  .chart p { margin: 0 0 0.75rem; padding-top: 0.65rem; color: var(--muted); }
-  .cols { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-  .cols div { display: grid; grid-template-rows: 1fr auto; text-align: center; font-size: 0.82rem; color: var(--muted); position: relative; }
-  .cols i { align-self: end; background: var(--sky); grid-row: 1; }
-  .cols b { display: none; }
-  .cols span { margin-top: 0.4rem; }
-  .cols .now i { background: var(--ink); }
-  .cols .now span { color: var(--ink); font-weight: 600; }
-  .sheet-note { margin-top: 1.75rem; padding: 1.1rem 1.25rem; background: var(--tint); }
-  .sheet-note p { margin: 0.2rem 0 0; }
-  @media (max-width: 960px) { .deliver-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) { .sheet-body { grid-template-columns: 1fr; } .chart { min-height: 190px; } }
-
   .who { padding: clamp(4.5rem, 9vw, 8rem) 0 clamp(4rem, 7vw, 6rem); }
   .who-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: end; }
   .who-top h2 { margin: 0; }
@@ -355,24 +289,10 @@ const promise = 'Our team is led by the CPA who reviews your work.'.split(' ');
         @keyframes meet { from { transform: translateX(var(--from)); } }
       }
 
-      /* Monthly report: the page swings up flat, then fills in from the top. */
-      .sheet { transform-origin: 50% 0; animation: swing 1s ease-out both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
-      @keyframes swing { from { transform: perspective(1600px) rotateX(-24deg); } }
-      .sheet-rows div { animation: write 1s ease-out both; animation-timeline: view(); animation-range: entry 60% cover 26%; }
-      @keyframes write { from { opacity: 0; transform: translateY(14px); } }
-      .cols { view-timeline: --cols; }
-      .cols i { transform-origin: 50% 100%; animation: rise 1s ease-out both; animation-timeline: --cols; animation-range: entry calc(20% + var(--i) * 9%) entry calc(75% + var(--i) * 9%); }
-      @keyframes rise { from { transform: scaleY(0); } }
-
       /* The promise inks in word by word as it is read. */
       .ink-in { view-timeline: --promise; }
       .ink-in span { animation: ink 1s linear both; animation-timeline: --promise; animation-range: cover calc(12% + var(--i) * 2.4%) cover calc(20% + var(--i) * 2.4%); }
       @keyframes ink { from { color: #a9c3df; } }
-
-      @media (min-width: 961px) {
-        .deliver-copy { animation: float 1s linear both; animation-timeline: view(); }
-        @keyframes float { from { transform: translateY(70px); } to { transform: translateY(-70px); } }
-      }
     }
   }
   .brief { background: var(--tint); padding: clamp(4rem, 8vw, 7rem) 0; }

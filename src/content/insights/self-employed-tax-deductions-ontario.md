@@ -3,6 +3,7 @@ title: "Self-employed in Ontario: the tax deductions guide for 2026"
 description: "What sole proprietors, freelancers and contractors in Ontario can deduct in 2026, how vehicles, home offices, equipment, CPP and HST work, and what the CRA questions."
 published: 2026-12-30
 category: Self-employed
+industry: small-businesses
 answer: "If you are self-employed, you can deduct reasonable costs of earning business income: the business share of your home and vehicle, phone, software, supplies, insurance, advertising, professional fees, training, half of business meals and more. Commonly missed claims are private health premiums, start-up costs, the CPP deduction and HST paid on expenses."
 faqs:
   - q: "Can I write off my car if I am self-employed?"
@@ -100,7 +101,7 @@ Many small businesses can also choose the **Quick Method**, where you remit a se
 
 ## When to think about incorporating
 
-If you earn more than you spend, a corporation may let you defer tax. Ontario's small business rate fell on July 1, 2026, which brings the combined rate to **11.2%** on the first $500,000 of active business income. Try our [incorporation calculator](/tools/incorporation-calculator), then [talk to us](/contact) before deciding.
+If you earn more than you spend, a corporation may let you defer tax. Ontario's small business rate fell on July 1, 2026, which brings the combined rate to **11.2%** for eligible corporations, on active business income within the $500,000 small business limit. Try our [incorporation calculator](/tools/incorporation-calculator), then [talk to us](/contact) before deciding.
 
 Working in one of our specialty areas? See the guides for [real estate agents](/insights/tax-credits-real-estate-agents), [lawyers](/insights/tax-credits-lawyers), [physicians and dentists](/insights/tax-credits-physicians-dentists), [health clinics](/insights/tax-credits-health-clinics) and [restaurants](/insights/tax-credits-restaurants).
 

@@ -29,15 +29,22 @@ const crumbs = [{ name: 'Who we serve', href: '/industries' }, { name: i.name, h
   </section>
   <section class="section-tight">
     <div class="wrap">
-      <h2>What we solve for you</h2>
+      <h2>Where we can help</h2>
       <div class="solve">
         {i.challenges.map((c) => <div><h3>{c.title}</h3><p>{c.body}</p></div>)}
       </div>
     </div>
   </section>
-  <section class="section-tight">
+  <section class="duo">
+    <div class="ob"><h2>What to stay on top of.</h2><ul>{i.obligations.map((x) => <li>{x}</li>)}</ul></div>
+    <div class="mo"><h2>What we look after each month.</h2><ul>{i.monthly.map((x) => <li>{x}</li>)}</ul><p>Scope depends on the plan you choose. <a href="/pricing">See what each plan covers</a></p></div>
+  </section>
+  <section class="section val">
+    <div class="wrap"><p>{i.value}</p><Cta /></div>
+  </section>
+  <section class="section-tight wash">
     <div class="wrap">
-      <h2>Services {i.name.toLowerCase()} use most</h2>
+      <h2>Services to start with</h2>
       <LinkList items={svc.map((s) => ({ href: `/services/${s.slug}`, name: s.name, short: s.short, meta: s.priceHint }))} />
     </div>
   </section>
@@ -49,7 +56,7 @@ const crumbs = [{ name: 'Who we serve', href: '/industries' }, { name: i.name, h
       </div>
     </section>
   )}
-  <div class="wash"><Faq faqs={i.faqs} /></div>
+  <Faq faqs={i.faqs} />
   <CtaBand />
 </Base>
 <style>
@@ -57,6 +64,17 @@ const crumbs = [{ name: 'Who we serve', href: '/industries' }, { name: i.name, h
   .guide h2 { max-width: 24ch; margin-bottom: 0.4em; }
   .guide a { color: var(--ink); text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
   .guide p { margin: 0; max-width: 60ch; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; color: #fff; }
+  .duo > div { padding: clamp(2.75rem, 5.5vw, 4.5rem) clamp(1.25rem, 4vw, 4rem); }
+  .ob { background: var(--ink); padding-left: max(1.25rem, (100vw - var(--max)) / 2) !important; }
+  .mo { background: #2f6196; padding-right: max(1.25rem, (100vw - var(--max)) / 2) !important; }
+  .duo h2 { font-size: clamp(1.7rem, 2.8vw, 2.3rem); margin: 0; }
+  .duo ul { list-style: none; margin: 1.4rem 0 0; padding: 0; }
+  .duo li { padding: 0.8rem 0; border-top: 1px solid rgb(255 255 255 / 0.28); }
+  .duo p { margin: 1rem 0 0; } .duo a { color: #fff; }
+  .val .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.75rem 3rem; }
+  .val p { margin: 0; font-size: clamp(1.6rem, 3.2vw, 2.5rem); line-height: 1.18; letter-spacing: -0.03em; max-width: 26ch; text-wrap: balance; }
+  @media (max-width: 860px) { .duo { grid-template-columns: minmax(0, 1fr); } }
   .solve { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.75rem, 4vw, 3rem) clamp(2rem, 6vw, 5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
   .solve h3 { font-size: 1.35rem; margin-bottom: 0.3em; }
   .solve p { margin: 0; color: var(--muted); max-width: 52ch; }

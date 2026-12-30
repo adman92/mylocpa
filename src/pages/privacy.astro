@@ -1,36 +1,50 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import { site } from '../config/site';
+// DRAFT. Keep the notice below until the owner confirms the real arrangements and a lawyer has reviewed the policy.
+// The full list of open questions is in docs/LAUNCH-CHECKLIST.md, section 2.
 ---
-<Legal title="Privacy policy" description="How Mylo CPA collects, uses and protects your personal information." updated="December 2026">
-  <blockquote><b>Draft for review.</b> This policy is a starting template written to reflect PIPEDA principles. Have it reviewed before launch.</blockquote>
+<Legal title="Privacy policy" description="Draft privacy policy for Mylo CPA: what this website collects, how client information would be handled and how AI may be used." updated="December 2026">
+  <blockquote>
+    <p><b>Draft for final review. Not yet in effect.</b> This policy hasn’t been approved. The sections on this website describe how it works today. The sections on client files and AI describe the standards we intend to work to, and will change once our providers and procedures are confirmed.</p>
+    <p>Still to be confirmed: our software and AI providers, where information is stored, how long we keep it, our security controls, our privacy contact, and how we handle breaches and opt-outs.</p>
+  </blockquote>
+
   <h2>Who we are</h2>
-  <p>{site.legalName} (“Mylo”, “we”) is an accounting firm based in Ontario. We are responsible for personal information under our control and have designated a Privacy Officer, reachable at {site.emailLive ? <a href={`mailto:${site.email}`}>{site.email}</a> : <a href="/contact">our contact form</a>}.</p>
-  <h2>What we collect on this website</h2>
+  <p>{site.name} (“Mylo”, “we”) is an accounting business based in Ontario. Until a dedicated privacy contact is named here, send privacy questions through {site.emailLive ? <a href={`mailto:${site.email}`}>{site.email}</a> : <a href="/contact">our contact form</a>} or call <a href={`tel:${site.phoneTel}`}>{site.phone}</a>.</p>
+
+  <h2>What this website collects</h2>
   <ul>
-    <li>Information you submit through our forms: name, email, phone, the type of client you are and your message.</li>
-    <li>Calculator inputs, only if you choose to send an estimate with your enquiry. Calculators otherwise run entirely in your browser.</li>
-    <li>Basic, privacy-friendly analytics (pages viewed, referring site, device type) that do not use advertising cookies.</li>
+    <li><b>Enquiry form:</b> your name, email, phone number if you give it, the type of client you are, the services you’re interested in and your message. The form is delivered to us by Web3Forms.</li>
+    <li><b>Booking a call:</b> what you enter on our Cal.com booking page.</li>
+    <li><b>Calculators:</b> they run in your browser. If you choose to ask us about a result, a short summary is kept in that browser tab and sent with your enquiry form.</li>
+    <li><b>Hosting:</b> Cloudflare hosts this website, and processes technical information such as IP addresses to deliver and protect it.</li>
   </ul>
+  <p>We don’t currently run advertising or analytics cookies on this website. Please don’t send SINs, account numbers or tax documents through the form.</p>
+
   <h2>How we use it</h2>
-  <p>To respond to your enquiry, prepare a proposal, and provide services you engage us for. If you opt in, we send occasional tax reminders and insights in line with Canada’s Anti-Spam Legislation (CASL). You can unsubscribe at any time.</p>
-  <h2>Sharing</h2>
-  <p>We do not sell personal information. We use trusted service providers (for example, form delivery, email, scheduling, practice management and AI software) who process information on our behalf. Some providers may store data outside Canada, where it may be subject to local laws.</p>
-  <h2>Client files</h2>
-  <p>Documents for engagements are exchanged through a secure portal, never through website forms. Client records are kept in line with professional and CRA retention requirements.</p>
-  <h2 id="ai">How we use AI with client information</h2>
-  <p>We use AI tools to help with client work, such as reading receipts, suggesting how transactions are coded, comparing one period with another and preparing drafts. Using AI does not change our duty to keep your information private and confidential.</p>
+  <p>We use enquiry information to reply to you, prepare a proposal and arrange a call. If you opt in, we may send occasional tax reminders and articles. You can unsubscribe at any time.</p>
+
+  <h2>Sharing and location</h2>
+  <p>We don’t sell personal information. The service providers named above process it for us, and may store or process it outside Canada, where other laws apply. We’ll list the providers we use for client work here before this policy takes effect.</p>
+
+  <h2>Client files <small>(to be confirmed)</small></h2>
+  <p>We intend to exchange client documents through a secure method, and not through website forms. Clients will be told which method to use when they engage us. Records will be kept as long as professional and tax rules require. The systems, access controls, and retention and deletion periods will be described here once they’re confirmed.</p>
+
+  <h2 id="ai">How AI may be used with client information <small>(to be confirmed)</small></h2>
+  <p>AI does the legwork. A CPA makes the call. AI may help us organize documents, extract information, suggest classifications and point out possible issues. It doesn’t decide tax positions, file returns, sign documents or move money. A CPA reviews its output before anyone relies on it.</p>
+  <p>These are the standards we intend to apply:</p>
   <ul>
-    <li><b>Safeguards first.</b> We review a tool’s security, storage and privacy terms before it is used on client files.</li>
-    <li><b>No training on your data.</b> We only use tools whose providers agree not to use client information to train their models.</li>
-    <li><b>Only what is needed.</b> We limit the information a tool receives to what the task requires, and remove identifying details where practical.</li>
-    <li><b>Limited access.</b> Each client’s records are kept separate, and access is limited to people who need it for the work.</li>
-    <li><b>Human review.</b> AI does not decide tax positions, file returns, sign documents or move money. A CPA reviews the work.</li>
+    <li><b>Assessment first.</b> We assess a tool’s security, storage, retention and model-training terms, and approve it, before client information goes in.</li>
+    <li><b>Only what’s needed.</b> We limit what a tool receives to what the task requires, and remove identifying details where practical.</li>
+    <li><b>Clear information.</b> We tell clients which AI tools we use with their information, and what for.</li>
+    <li><b>Your choice.</b> Talk to us if you’d prefer that AI isn’t used on your file. We’ll explain what’s possible, and whether it affects timing or fees.</li>
   </ul>
-  <p>We will tell you which AI tools are used on your file and why. AI providers may process or store information outside Canada, as described under Sharing.</p>
-  <p>You can ask us to leave AI out of your file at any time. We will tell you if that affects timing or fees before we go ahead.</p>
+  <p>No system is free of risk, and we don’t promise otherwise. Our professional duty of confidentiality applies whichever tools we use.</p>
+
   <h2>If something goes wrong</h2>
-  <p>If a breach of our safeguards creates a real risk of significant harm to you, we will notify you and report it to the Privacy Commissioner of Canada, as the law requires.</p>
-  <h2>Your rights</h2>
-  <p>You may request access to, or correction of, your personal information, or withdraw consent, through {site.emailLive ? <a href={`mailto:${site.email}`}>{site.email}</a> : <a href="/contact">our contact form</a>}.</p>
+  <p>If a breach involving your personal information creates a real risk of significant harm, we will notify you and report it to the Privacy Commissioner of Canada as the law requires. Our detailed response procedure is still to be confirmed.</p>
+
+  <h2>Your choices</h2>
+  <p>You can ask to see or correct the personal information we hold about you, or withdraw your consent, by contacting us as described above. Legal and professional record-keeping rules may limit what we can delete.</p>
 </Legal>

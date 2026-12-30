@@ -17,10 +17,13 @@ export async function GET() {
 - Led by: ${site.founder.name}, ${site.founder.designation} (${site.url}/about)
 - Contact: ${site.emailLive ? site.email : `${site.url}/contact`}${site.phone ? `, ${site.phone}` : ''}
 - Book a free discovery call: ${site.bookingUrl || `${u}/contact`}
-- Does not currently provide audit or review engagements.
+- Does not currently provide financial statement audit or review engagements. Compilations provide no assurance.
+- The name is pending CPA Ontario approval, and the client dashboard shown on the site is in development.
 
 ## How we work
 - [How Mylo CPA uses AI, reviewed by a CPA](${u}/how-we-work)
+
+- [Switching accountants](${u}/switching-accountants)
 
 ## Services
 ${services.map((s) => `- [${s.name}](${u}/services/${s.slug}): ${s.short}${s.priceHint ? ` Starting at ${s.priceHint}.` : ''}`).join('\n')}

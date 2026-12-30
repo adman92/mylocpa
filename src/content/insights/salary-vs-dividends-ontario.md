@@ -41,4 +41,4 @@ Canada's tax system is built on *integration*: the corporate tax plus personal d
 
 ## The bottom line
 
-Most owners benefit from a plan that sets salary and dividends deliberately, before year-end, based on real numbers. Try our [incorporation calculator](/tools/incorporation-calculator), then [book a planning session](/contact) to build yours.
+Many owners benefit from setting salary and dividends deliberately, before year-end, based on real numbers. Try our [incorporation calculator](/tools/incorporation-calculator), then [book a planning session](/contact) to build yours.

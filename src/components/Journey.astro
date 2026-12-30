@@ -1,0 +1,38 @@
+---
+// How a client gets started: one path for personal tax, one for businesses.
+interface Props { kind?: 'personal' | 'business'; title?: string }
+const { kind = 'business', title } = Astro.props;
+const paths = {
+  personal: [
+    { t: 'Tell us your situation', b: 'Book a call or send a short request. We reply with a fixed fee.' },
+    { t: 'Send your slips', b: 'You get a checklist for your return, and instructions for sending documents securely.' },
+    { t: 'We prepare and review', b: 'A CPA reviews your return, and we ask about anything that’s unclear.' },
+    { t: 'You approve, we file', b: 'We walk you through the result. Nothing is filed until you sign off.' },
+  ],
+  business: [
+    { t: 'A free consultation', b: 'We learn how your business works, and what needs attention first.' },
+    { t: 'A fixed-fee proposal', b: 'Scope, price and timing in writing. Work starts when you approve it.' },
+    { t: 'Onboarding', b: 'We review past filings and opening balances, then set up your books and filing dates.' },
+    { t: 'Regular support', b: 'Work follows the agreed schedule, and a CPA reviews it before you get it.' },
+  ],
+};
+---
+<section class="section-tight">
+  <div class="wrap">
+    <h2>{title ?? 'How it starts'}</h2>
+    <ol class="jr">{paths[kind].map((s, i) => <li><span aria-hidden="true">{i + 1}</span><div><h3>{s.t}</h3><p>{s.b}</p></div></li>)}</ol>
+    <slot />
+  </div>
+</section>
+<style>
+  .jr { list-style: none; margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem clamp(1.5rem, 3vw, 2.5rem); }
+  .jr li > span { display: block; font-size: 2.4rem; font-weight: 300; line-height: 1; letter-spacing: -0.05em; color: var(--blue); margin-bottom: 0.7rem; }
+  .jr h3 { font-size: 1.2rem; font-weight: 600; margin: 0 0 0.3em; }
+  .jr p { margin: 0; color: var(--muted); }
+  @media (max-width: 900px) { .jr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  @media (max-width: 600px) {
+    .jr { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .jr li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.75rem; }
+    .jr li > span { font-size: 1.8rem; margin: 0; }
+  }
+</style>

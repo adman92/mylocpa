@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Crumbs from '../components/Crumbs.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../config/site';
-import { timeline, education, boards, years } from '../data/founder';
+import { timeline, education, boards } from '../data/founder';
 const f = site.founder;
 const first = f.name.split(' ')[0];
 const crumbs = [{ name: 'About', href: '/about' }];
@@ -15,13 +15,13 @@ const person = {
   ...(f.linkedin ? { sameAs: [f.linkedin] } : {}),
 };
 ---
-<Base title={`About Us | Mylo CPA, led by ${f.name}, ${f.designation}`} description={`${f.name}, ${f.designation}, founded Mylo CPA after ${years}+ years at Ernst & Young and in senior corporate finance, including five acquisitions from $15M to $135M.`} breadcrumbs={crumbs} schema={[person]}>
+<Base title={`About Us | Mylo CPA, led by ${f.name}, ${f.designation}`} description={`${f.name}, ${f.designation}, founded Mylo CPA after a career at Ernst & Young and in senior corporate finance, including leading five acquisitions from $15M to $135M.`} breadcrumbs={crumbs} schema={[person]}>
   <section class="page-hero dark ab">
     <div class="wrap top">
       <div>
         <Crumbs items={crumbs} />
         <h1>Big Four rigour, with the attention of a firm that knows every client.</h1>
-        <p class="lead">We give professionals and owner-managed businesses the quality of work usually reserved for large companies, with fixed fees and a team they can reach. {first} founded the firm, leads our work and stays close to every client.</p>
+        <p class="lead">We give professionals and owner-managed businesses the quality of work usually reserved for large companies, with fixed fees and a CPA they can reach. {first} founded the firm, leads the work and is accountable for it.</p>
         <p class="id"><strong>{f.name}, {f.designation}</strong><span>{f.title}, Mylo CPA</span></p>
       </div>
     </div>
@@ -32,10 +32,10 @@ const person = {
     <div class="wrap bio">
       <div class="prose">
         <h2>Our founder, {f.name}, {f.designation}</h2>
-        <p>{f.name} is a Chartered Professional Accountant with more than {years} years of experience across public accounting and senior corporate finance.</p>
+        <p>{f.name} is a Chartered Professional Accountant who has worked in public accounting and senior corporate finance since {f.careerStart}.</p>
         <p>{first} began at Ernst & Young in Toronto, leading audits and SOX compliance programs for publicly listed companies and managing financial due diligence for acquisitions, divestitures and strategic investments.</p>
         <p>Since 2019, {first} has held senior finance roles at a global engineering and technology firm: first as Finance Director for its $800M Americas business, and now as Head of Strategic Finance and Corporate Development, serving as CFO of a high-growth software business. In those roles {first} has led five acquisitions ranging from $15M to $135M, as well as spin-outs, venture investments, restructurings and debt financing.</p>
-        <p>That experience shapes how we work as a team. Our clients get careful, well-documented tax and accounting work, and owners get a CFO’s perspective on pricing, cash flow, financing and growth when they need it.</p>
+        <p>That experience shapes how we work. Most accounting firms help you understand what happened. We also help you understand what to do next.</p>
         <p>{first} is also a registered real estate agent in Ontario with commercial transaction experience. We serve clients in {site.languages.join(', ')}.</p>
         {f.linkedin && <p><a href={f.linkedin} rel="noopener" target="_blank">View {first}’s LinkedIn profile</a></p>}
       </div>
@@ -45,6 +45,17 @@ const person = {
         <h3 style="margin-top:2rem">Board and other roles</h3>
         <ul class="ruled small-list">{boards.map((b) => <li>{b}</li>)}</ul>
       </aside>
+    </div>
+  </section>
+
+  <section class="section own">
+    <div class="wrap ow">
+      <h2>Who does what on your file.</h2>
+      <dl>
+        <div><dt>Preparation</dt><dd>We prepare your work with modern software, including AI tools where they’re suitable. If anyone else helps prepare your file, we’ll tell you.</dd></div>
+        <div><dt>Review</dt><dd>{first} reviews returns, year-end accounts and reports before they’re filed or sent to you.</dd></div>
+        <div><dt>Communication</dt><dd>{first} is your point of contact, and is accountable for the advice you get.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -59,9 +70,15 @@ const person = {
     </div>
   </section>
 
-  <CtaBand title="Talk to our team about your situation." />
+  <CtaBand title="Talk to us about your situation." />
 </Base>
 <style>
+  .own { background: #c9def3; }
+  .ow { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 1.25rem clamp(2rem, 6vw, 5rem); }
+  .ow h2 { max-width: 12ch; }
+  .ow dl { margin: 0; } .ow dl div { padding: 1.1rem 0; border-top: 1px solid #a9c8e6; } .ow dl div:first-child { border: 0; padding-top: 0.4rem; }
+  .ow dt { font-weight: 600; font-size: 1.15rem; } .ow dd { margin: 0.2rem 0 0; max-width: 60ch; }
+  @media (max-width: 760px) { .ow { grid-template-columns: minmax(0, 1fr); } .ow h2 { max-width: none; } }
   /* A clean split: headline on navy, the photo filling the right side edge to edge. */
   .ab { overflow: clip; isolation: isolate; }
   .shot img { display: block; width: 100%; height: auto; }

@@ -7,7 +7,7 @@ const sum = (r: [string, number][]) => r.reduce((t, [, n]) => t + n, 0);
 <div class="cv" id="client-view">
   <div class="tabs" role="group" aria-label="Choose a sample business">
     {views.map((v, i) => <button type="button" data-view={v.id} aria-pressed={i === 0 ? 'true' : 'false'}>{v.tab}</button>)}
-    <span class="sample">Sample, made-up figures</span>
+    <span class="sample">In development. Made-up figures</span>
   </div>
   {views.map((v, i) => {
     const rev = sum(v.revenue), exp = sum(v.expenses), top = Math.max(...v.revenue.map((r) => r[1]), ...v.expenses.map((r) => r[1]));
@@ -24,17 +24,17 @@ const sum = (r: [string, number][]) => r.reduce((t, [, n]) => t + n, 0);
             <div><h4><span>{v.revenueTitle}</span><span>{$(rev)}</span></h4>{v.revenue.map(([k, n]) => <p><span>{k}</span><span>{$(n)}</span><i style={`width:${(n / top) * 100}%`}></i></p>)}</div>
             <div class="ex"><h4><span>Expenses</span><span>{$(exp)}</span></h4>{v.expenses.map(([k, n]) => <p><span>{k}</span><span>{$(n)}</span><i style={`width:${(n / top) * 100}%`}></i></p>)}</div>
           </div>
-          <p class="note"><strong>Note from our team</strong> {v.note}</p>
+          <p class="note"><strong>Note from your CPA</strong> {v.note}</p>
         </section>
         <section class="live" aria-label="December so far">
           <header><h3>December so far</h3><p class="count" aria-live="polite"><b>{v.items.length}</b> <span>questions for you</span></p></header>
-          <p class="hint">Live from your bank feed. Not reviewed yet.</p>
+          <p class="hint">Example transactions awaiting review</p>
           <ul>
             {v.items.map((t) => (
               <li>
                 <p class="t"><strong>{t.what}</strong><span>{t.amount}</span></p>
                 <p class="d">{t.date}. {t.ask}</p>
-                <div class="opts"><button type="button">{t.suggested}</button><button type="button">{t.other}</button><button type="button" data-team>Ask my team</button></div>
+                <div class="opts"><button type="button">{t.suggested}</button><button type="button">{t.other}</button><button type="button" data-team>Ask my CPA</button></div>
               </li>
             ))}
           </ul>
@@ -126,7 +126,7 @@ const sum = (r: [string, number][]) => r.reduce((t, [, n]) => t + n, 0);
     live.querySelectorAll<HTMLElement>('.opts').forEach((opts) => opts.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
       const done = opts.nextElementSibling as HTMLElement | null ?? opts.parentElement!.appendChild(opts.parentElement!.querySelector('.d')!.cloneNode() as HTMLElement);
       done.className = done.className.replace(/\bd\b/, 'done');
-      done.textContent = b.hasAttribute('data-team') ? 'Sent to your team.' : `${b.textContent}. We'll check it at month-end.`;
+      done.textContent = b.hasAttribute('data-team') ? 'Sent to your CPA.' : `${b.textContent}. We'll check it at month-end.`;
       const undo = document.createElement('button');
       undo.type = 'button'; undo.textContent = 'Undo';
       undo.addEventListener('click', () => { opts.hidden = false; opts.style.display = ''; done.remove(); count(); b.focus(); });

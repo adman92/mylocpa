@@ -1,6 +1,5 @@
 import { site } from '../config/site';
 const f = site.founder;
-export const years = new Date().getFullYear() - f.careerStart;
 
 // Facts only. Keep confidential or in-progress work out of this file.
 export const credentials = [

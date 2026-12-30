@@ -41,7 +41,7 @@ If you can't find an answer, treat it as a no.
 
 ## A traffic-light rule for your team
 
-| | Examples | Rule |
+| Colour | Examples | Rule |
 |---|---|---|
 | **Green** | Public information, generic templates, your own marketing copy | Use any approved tool |
 | **Amber** | Internal numbers, contracts with names removed | Business tool only, with details stripped |

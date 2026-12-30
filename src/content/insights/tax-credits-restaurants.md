@@ -62,7 +62,7 @@ If you control the tips, treat them as payroll and make the CPP and EI deduction
 
 ## If you're incorporated
 
-Active business income is taxed at a combined **11.2%** on the first $500,000, following Ontario's July 1, 2026 rate cut.
+If your corporation qualifies for the small business deduction, active business income within the $500,000 limit is taxed at a combined **11.2%**, following Ontario's July 1, 2026 rate cut. A tax year that spans that date is generally prorated.
 
 ## Before year-end
 
