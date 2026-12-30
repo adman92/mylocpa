@@ -10,6 +10,7 @@ const insights = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     category: z.string(),
+    industry: z.string().optional(), // industry slug, links the guide from /industries/<slug>
     answer: z.string(), // one-paragraph direct answer shown at the top (helps AI engines and featured snippets)
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   }),

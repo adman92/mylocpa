@@ -5,6 +5,7 @@ import Cta from '../../components/Cta.astro';
 import LinkList from '../../components/LinkList.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Faq from '../../components/Faq.astro';
+import { getCollection } from 'astro:content';
 import { industries, type Industry } from '../../data/industries';
 import { services } from '../../data/services';
 import { faqSchema } from '../../lib/schema';
@@ -14,6 +15,7 @@ export function getStaticPaths() {
 }
 const { i } = Astro.props as { i: Industry };
 const svc = i.services.map((slug) => services.find((s) => s.slug === slug)!).filter(Boolean);
+const guide = (await getCollection('insights')).find((p) => p.data.industry === i.slug);
 const crumbs = [{ name: 'Who we serve', href: '/industries' }, { name: i.name, href: `/industries/${i.slug}` }];
 ---
 <Base title={i.metaTitle} description={i.metaDescription} breadcrumbs={crumbs} schema={[faqSchema(i.faqs)]}>
@@ -39,10 +41,22 @@ const crumbs = [{ name: 'Who we serve', href: '/industries' }, { name: i.name, h
       <LinkList items={svc.map((s) => ({ href: `/services/${s.slug}`, name: s.name, short: s.short, meta: s.priceHint }))} />
     </div>
   </section>
+  {guide && (
+    <section class="section-tight guide">
+      <div class="wrap">
+        <h2><a href={`/insights/${guide.id}`}>{guide.data.title}</a></h2>
+        <p>{guide.data.description}</p>
+      </div>
+    </section>
+  )}
   <div class="wash"><Faq faqs={i.faqs} /></div>
   <CtaBand />
 </Base>
 <style>
+  .guide { background: #c9def3; }
+  .guide h2 { max-width: 24ch; margin-bottom: 0.4em; }
+  .guide a { color: var(--ink); text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+  .guide p { margin: 0; max-width: 60ch; }
   .solve { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.75rem, 4vw, 3rem) clamp(2rem, 6vw, 5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
   .solve h3 { font-size: 1.35rem; margin-bottom: 0.3em; }
   .solve p { margin: 0; color: var(--muted); max-width: 52ch; }
