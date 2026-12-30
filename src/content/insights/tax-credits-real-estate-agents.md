@@ -66,6 +66,8 @@ If your Personal Real Estate Corporation is eligible, active business income wit
 
 Mylo's founder is a CPA, a registered real estate agent and co-founder of a real estate brokerage. [Book a free consultation](/contact) and we'll look at what you've been claiming.
 
+Helping clients buy new homes? Send them our guide to [HST rebates on real estate](/insights/hst-rebates-new-homes-ontario).
+
 ## Sources
 
 - [CRA: GST/HST for registrants (RC4022)](https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4022/general-information-gst-hst-registrants.html)

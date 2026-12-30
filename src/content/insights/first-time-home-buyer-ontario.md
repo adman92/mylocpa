@@ -27,7 +27,9 @@ faqs:
 
 The two HST rebates cover the full tax on homes worth up to **$1 million**. They shrink between $1 million and $1.5 million. For a home bought from a builder, the agreement must generally be signed on or after March 20, 2025, and it must be your primary residence.
 
-Ontario also has a temporary **enhanced rebate that isn't limited to first-time buyers**. For builder purchases, it covers agreements signed from April 1, 2026 to March 31, 2027. If you're buying new, that date matters. Ask your lawyer and the builder which rebates are already built into the price.
+Ontario also has a temporary **enhanced rebate that isn't limited to first-time buyers**, plus an affordability payment that can cover the federal part. For builder purchases, they cover agreements signed from April 1, 2026 to March 31, 2027, on homes under $1.85 million. If you're buying new, that date matters.
+
+These rebates have strict rules on who lives there and when you signed. See [HST rebates on new homes](/insights/hst-rebates-new-homes-ontario) for the conditions, forms and common mistakes.
 
 ## Who counts as a first-time buyer
 

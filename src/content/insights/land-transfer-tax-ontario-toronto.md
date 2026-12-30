@@ -47,7 +47,7 @@ Your lawyer can usually claim both at closing, so you pay less that day.
 ## Other taxes to ask about
 
 - **Non-resident speculation tax.** Some foreign buyers pay 25% to Ontario, and a further 10% in Toronto.
-- **HST on a new home.** Resale homes are usually exempt. See [first-time home buyer programs](/insights/first-time-home-buyer-ontario).
+- **HST on a new home.** Resale homes are usually exempt. See [HST rebates on new homes](/insights/hst-rebates-new-homes-ontario).
 
 Land transfer tax is due on closing, in cash. Run your price through the [land transfer tax calculator](/tools/land-transfer-tax-calculator).
 

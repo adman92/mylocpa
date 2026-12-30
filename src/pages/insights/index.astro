@@ -13,7 +13,7 @@ const groups = [
   { id: 'ai', t: 'AI in your finances', c: ['AI'] },
 ];
 const named = groups.flatMap((g) => g.c ?? []);
-const order = ['ontario-tax-brackets-2027', 'rrsp-vs-tfsa-vs-fhsa', 'missed-tax-deductions-credits-ontario', 'tax-deductions-checklist-individuals', 'self-employed-how-much-tax-ontario', 'self-employed-tax-deductions-ontario', 'hst-registration-ontario', 'first-time-home-buyer-ontario', 'land-transfer-tax-ontario-toronto', 'selling-rental-property-tax-ontario', 'capital-gains-tax-ontario', 'canadian-tax-deadlines-2027', 'how-to-incorporate-ontario', 'salary-vs-dividends-ontario', 'hiring-first-employee-ontario'];
+const order = ['ontario-tax-brackets-2027', 'rrsp-vs-tfsa-vs-fhsa', 'missed-tax-deductions-credits-ontario', 'tax-deductions-checklist-individuals', 'self-employed-how-much-tax-ontario', 'self-employed-tax-deductions-ontario', 'hst-registration-ontario', 'first-time-home-buyer-ontario', 'hst-rebates-new-homes-ontario', 'land-transfer-tax-ontario-toronto', 'selling-rental-property-tax-ontario', 'capital-gains-tax-ontario', 'canadian-tax-deadlines-2027', 'how-to-incorporate-ontario', 'salary-vs-dividends-ontario', 'hiring-first-employee-ontario'];
 const rank = (id: string) => (order.includes(id) ? order.indexOf(id) : 99);
 const sets = groups.map((g) => ({ ...g, posts: posts.filter((p) => (g.c ? g.c.includes(p.data.category) : !named.includes(p.data.category))).sort((a, b) => rank(a.id) - rank(b.id)) }));
 const crumbs = [{ name: 'Insights', href: '/insights' }];

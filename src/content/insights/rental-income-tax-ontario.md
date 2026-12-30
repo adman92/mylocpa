@@ -42,6 +42,10 @@ On a unit in your own home, claiming it can also affect your principal residence
 
 If your short-term rental doesn't follow provincial or city rules, such as licensing or registration, **you can't deduct its expenses**. That applies to stays of less than 90 days. HST may also apply.
 
+## Bought a new unit to rent out?
+
+You may be able to recover some or all of the HST you paid at closing. See [HST rebates for landlords](/insights/hst-rebates-new-homes-ontario).
+
 ## Common mistakes
 
 - Reporting the net rent without keeping receipts
