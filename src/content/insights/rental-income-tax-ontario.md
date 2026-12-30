@@ -34,7 +34,7 @@ You can choose to deduct part of the building's cost each year, called capital c
 
 1. It can't create or increase a rental loss.
 2. Land doesn't depreciate.
-3. When you sell, the CRA can tax back what you claimed as regular income.
+3. When you sell, what you claimed can be added back to your income in full. See [selling a rental property](/insights/selling-rental-property-tax-ontario).
 
 On a unit in your own home, claiming it can also affect your principal residence exemption.
 
@@ -53,7 +53,7 @@ If your short-term rental doesn't follow provincial or city rules, such as licen
 
 Leases, bank statements, receipts, mortgage statements and the closing documents from when you bought. Keep records for six years, and closing documents until six years after you sell.
 
-Selling soon? Try the [capital gains tax calculator](/tools/capital-gains-tax-calculator), then add any depreciation you claimed.
+Selling soon? Try the [rental property sale calculator](/tools/capital-gains-tax-calculator#rental), which includes the depreciation you claimed.
 
 ## Sources
 

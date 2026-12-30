@@ -36,7 +36,7 @@ If you owned a home for less than 365 days, the profit is generally **business i
 
 ## Selling a rental
 
-Two amounts can be taxed: the capital gain, and any depreciation you claimed in the past. The second one is added back as regular income. See [rental income tax](/insights/rental-income-tax-ontario).
+Land and building are worked out separately. Half of any capital gain is taxable, and depreciation you claimed on the building can be added back to your income in full. See [selling a rental property](/insights/selling-rental-property-tax-ontario).
 
 ## Ways to manage the tax
 

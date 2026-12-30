@@ -3,38 +3,80 @@ import Tool from '../../layouts/Tool.astro';
 const faqs = [
   { q: 'What is the capital gains tax rate in Ontario?', a: 'There isn’t a separate rate. Half of the gain is added to your income and taxed at your normal rates. For 2026 and 2027, that works out to between 9.53% and 26.76% of the gain, before the Ontario Health Premium.' },
   { q: 'Did the capital gains inclusion rate go up to two-thirds?', a: 'No. The federal government proposed that increase in 2024 and cancelled it in March 2025. One-half of a capital gain is taxable.' },
+  { q: 'What tax do I pay when I sell a rental property?', a: 'Usually two kinds. Half of any capital gain on the land and building is taxable. Depreciation you claimed on the building is generally added back to your income in full, up to the building’s original cost. That second part is called recapture.' },
   { q: 'Do I pay tax when I sell my home?', a: 'Usually not, if it was your principal residence for every year you owned it. You still have to report the sale. A home owned for less than 365 days is generally taxed as business income, unless a listed life event applies.' },
 ];
 ---
-<Tool title="Capital Gains Tax Calculator Ontario 2026 and 2027" h1="Capital gains tax calculator" slug="capital-gains-tax-calculator" description="Free capital gains tax calculator for Ontario, 2026 and 2027. Estimate tax on selling stocks, a cottage or a rental property at the current 50% rate." intro="Estimate the tax on selling an investment, a cottage or a rental property." faqs={faqs}>
+<Tool title="Capital Gains Tax Calculator Ontario 2026 and 2027" h1="Capital gains tax calculator" slug="capital-gains-tax-calculator" description="Free capital gains tax calculator for Ontario, 2026 and 2027. Covers stocks, cottages and rental property, with the land and building split, recapture and terminal loss." intro="Estimate the tax on selling an investment, a cottage or a rental property." faqs={faqs}>
   <form id="calc">
     <div class="field"><label for="year">Tax year</label><select id="year"><option value="2026" selected>2026</option><option value="2027">2027</option></select></div>
+    <fieldset class="field" style="border:0;padding:0">
+      <legend class="legend">What are you selling?</legend>
+      <div class="chips"><label><input type="radio" name="kind" id="other" checked /> Investment or cottage</label><label><input type="radio" name="kind" id="rental" /> Rental property</label></div>
+    </fieldset>
     <div class="field"><label for="sale">Sale price (CAD)</label><input id="sale" inputmode="numeric" value="700,000" /></div>
     <div class="field"><label for="cost">What you paid, plus buying costs and improvements (CAD)</label><input id="cost" inputmode="numeric" value="500,000" /></div>
     <div class="field"><label for="exp">Selling costs, such as commission and legal fees (CAD)</label><input id="exp" inputmode="numeric" value="30,000" /></div>
+    <div class="r" hidden>
+      <div class="field"><label for="lsale">Part of the sale price that’s land (CAD)</label><input id="lsale" inputmode="numeric" value="300,000" /></div>
+      <div class="field"><label for="lcost">Part of what you paid that’s land (CAD)</label><input id="lcost" inputmode="numeric" value="200,000" /></div>
+      <div class="field"><label for="cca">Depreciation (CCA) claimed on the building so far (CAD)</label><input id="cca" inputmode="numeric" value="40,000" /></div>
+      <p class="small muted">Not sure about the land? Your property tax assessment or an appraisal can support a split. Improvements usually belong to the building.</p>
+    </div>
     <div class="field"><label for="inc">Your other taxable income that year (CAD)</label><input id="inc" inputmode="numeric" value="90,000" /></div>
-    <p class="small muted">For Ontario individuals. It leaves out the principal residence exemption, the lifetime capital gains exemption, past losses, capital cost allowance that’s taxed back on a rental, and the alternative minimum tax. If you buy and sell often, the profit may be business income.</p>
+    <p class="small muted">For Ontario individuals. It leaves out the principal residence exemption, the lifetime capital gains exemption, past losses, and the alternative minimum tax. For a rental, it assumes one building sold with its land in the same year, at market value, to someone unrelated, and no other buildings in the same depreciation class. If you own a share, enter only your share. If you buy and sell often, the profit may be business income.</p>
   </form>
   <div class="result" aria-live="polite">
     <p class="small rl" id="o-label">Estimated extra tax from the sale</p>
     <p class="big" id="o-main">–</p>
     <dl>
+      <dt class="r" hidden>Capital gain on the land</dt><dd class="r" id="o-land" hidden></dd>
+      <dt class="r" hidden>Capital gain on the building</dt><dd class="r" id="o-bldg" hidden></dd>
       <dt id="l-gain">Capital gain</dt><dd id="o-gain"></dd>
       <dt id="l-half">Taxable half</dt><dd id="o-half"></dd>
-      <dt id="l-share">Tax as a share of the gain</dt><dd id="o-share"></dd>
-      <dt id="l-keep">Left from the gain after tax</dt><dd id="o-keep"></dd>
+      <dt class="r" hidden>Recapture, taxed in full</dt><dd class="r" id="o-rec" hidden></dd>
+      <dt class="r" hidden>Terminal loss, deducted in full</dt><dd class="r" id="o-tl" hidden></dd>
+      <dt class="r" hidden>Total change to your income</dt><dd class="r" id="o-add" hidden></dd>
+      <dt class="n" id="l-share">Tax as a share of the gain</dt><dd class="n" id="o-share"></dd>
+      <dt class="n" id="l-keep">Left from the gain after tax</dt><dd class="n" id="o-keep"></dd>
     </dl>
     <p class="small rm" id="o-msg"></p>
   </div>
 </Tool>
 <script>
-  import { personalTax, money, pct } from '../../lib/tax';
-  import { val, year, show, start } from '../../lib/calc';
+  import { personalTax, rentalSale, money, pct } from '../../lib/tax';
+  import { val, on, year, show, start, field } from '../../lib/calc';
+  if (location.hash === '#rental') field('rental').checked = true;
   start(() => {
+    const rental = on('rental');
+    document.querySelectorAll<HTMLElement>('#calc .r, .result .r').forEach((e) => { e.hidden = !rental; });
+    document.querySelectorAll<HTMLElement>('.result .n').forEach((e) => { e.hidden = rental; });
+    show('l-gain', rental ? 'Total capital gain' : 'Capital gain');
+    if (rental) return runRental();
+    show('o-label', 'Estimated extra tax from the sale');
     const gain = val('sale') - val('cost') - val('exp'), inc = val('inc');
     const g = Math.max(0, gain);
     const tax = personalTax(inc + g / 2, year()).total - personalTax(inc, year()).total;
     show('o-main', money(tax)); show('o-gain', money(gain)); show('o-half', money(g / 2)); show('o-share', g ? pct(tax / g) : '–'); show('o-keep', money(g - tax));
     show('o-msg', gain < 0 ? 'This is a loss. Capital losses can generally offset capital gains this year, the past three years or future years.' : 'The gain is usually taxed in the year the sale closes.');
   });
+  function runRental() {
+    const price = val('sale'), cost = val('cost'), inc = val('inc');
+    const r = rentalSale({ price, landPrice: val('lsale'), cost, landCost: val('lcost'), cca: val('cca'), selling: val('exp') });
+    const tax = personalTax(Math.max(0, inc + r.income), year()).total - personalTax(inc, year()).total;
+    show('o-label', tax < 0 ? 'Estimated tax saving from the sale' : 'Estimated extra tax from the sale');
+    show('o-main', money(Math.abs(tax)));
+    show('o-land', money(r.landGain)); show('o-bldg', money(r.buildingGain)); show('o-gain', money(r.capitalGain)); show('o-half', money(Math.max(0, r.capitalGain) / 2));
+    show('o-rec', money(r.recapture)); show('o-tl', money(r.terminalLoss)); show('o-add', money(r.income));
+    const m = val('lsale') > price || val('lcost') > cost ? 'The land can’t be more than the total. Check your land amounts.'
+      : val('cca') > cost - val('lcost') ? 'Depreciation can’t be more than the building cost. Check that amount.'
+      : r.moved > 0 ? `The building sold for less than its undepreciated cost, but the land went up. The tax rules move ${money(r.moved)} of the price from the land to the building, which shrinks the terminal loss and the gain on the land.`
+      : r.terminalLoss > 0 ? 'A loss on the building isn’t a capital loss. A terminal loss is generally deducted in full against your income.'
+      : r.recapture > 0 ? 'Recapture is taxed at your full rate, not the lower rate for capital gains.'
+      : 'With no depreciation claimed, there’s nothing to recapture.';
+    show('o-msg', m + (r.capitalGain < 0 ? ' The capital loss can only be used against capital gains.' : ''));
+  }
 </script>
+<style>
+  [hidden] { display: none !important; }
+</style>

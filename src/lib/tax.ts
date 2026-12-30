@@ -164,6 +164,27 @@ export function landTransferTax(price: number, { toronto = false, firstTime = fa
   return { ontario, city, rebate: ontarioRebate + cityRebate, total: ontario + city - ontarioRebate - cityRebate };
 }
 
+// Sale of a rental property with land and one building, both sold in the same year at arm's length.
+// Income Tax Act 13(1) recapture, 20(16) terminal loss, 13(21.1)(a) land and building, 39(1)(b) no capital loss on a building.
+// Follows CRA "Calculation A" (Guide T4036). Assumes the building is alone in its class and the price is fair market value.
+type RentalSale = { price: number; landPrice: number; cost: number; landCost: number; cca: number; selling: number };
+export function rentalSale(r: RentalSale) {
+  const price = Math.max(0, r.price), cost = Math.max(0, r.cost);
+  const landPrice = Math.min(Math.max(0, r.landPrice), price), landCost = Math.min(Math.max(0, r.landCost), cost);
+  const buildingPrice = price - landPrice, buildingCost = cost - landCost;
+  const ucc = buildingCost - Math.min(Math.max(0, r.cca), buildingCost);
+  // If the building sells below its undepreciated cost, a gain on the land is moved to the building first.
+  const proceeds = buildingPrice < ucc ? Math.min(price - Math.min(landPrice, landCost), Math.max(buildingPrice, ucc)) : buildingPrice;
+  const buildingShare = price ? buildingPrice / price : 0; // selling costs follow the original split
+  const net = proceeds - r.selling * buildingShare;
+  const recapture = Math.max(0, Math.min(net, buildingCost) - ucc);
+  const terminalLoss = Math.max(0, ucc - net);
+  const buildingGain = Math.max(0, net - buildingCost);
+  const landGain = price - proceeds - r.selling * (1 - buildingShare) - landCost;
+  const capitalGain = buildingGain + landGain;
+  return { ucc, moved: proceeds - buildingPrice, recapture, terminalLoss, buildingGain, landGain, capitalGain, income: Math.max(0, capitalGain) / 2 + recapture - terminalLoss };
+}
+
 export function employerCost(pay: number, year: Year, { vacation = 0, wsib = 0, eht = 0, benefits = 0 } = {}) {
   const wages = Math.max(0, pay);
   const vac = wages * vacation;

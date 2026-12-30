@@ -1,7 +1,7 @@
 // Checks the built site. Run with: npm run check
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { personalTax, corporateTax, cpp, eiPremium, takeHome, ownerPay, landTransferTax, employerCost } from '../src/lib/tax.ts';
+import { personalTax, corporateTax, cpp, eiPremium, takeHome, ownerPay, landTransferTax, employerCost, rentalSale } from '../src/lib/tax.ts';
 import { tools } from '../src/data/tools.ts';
 import { bookkeepingPlans, fixedFees } from '../src/data/pricing.ts';
 
@@ -111,6 +111,17 @@ near(landTransferTax(4000000, { toronto: true }).city, 36475 + 25000 + 44000, 0.
 for (const y of [2026, 2027]) for (const p of [40000, 150000, 400000]) for (const s of [0, 50000, p]) {
   const r = ownerPay(p, s, y); near(r.net + r.personalTax + r.corpTax + r.cpp, p, 0.05, `owner pay adds up (${y}, ${p}, ${s})`);
   const t = takeHome(p, y); near(t.net + t.tax.total + t.cpp + t.ei, p, 0.01, `take-home adds up (${y}, ${p})`);
+}
+// Rental sales. CRA Folio S3-F4-C1, Example 8: building proceeds become $180,000 and land proceeds $320,000.
+const ex8 = rentalSale({ price: 500000, landPrice: 400000, cost: 500000, landCost: 300000, cca: 20000, selling: 0 });
+near(ex8.moved, 80000, 0.01, 'folio example 8 amount moved'); near(ex8.landGain, 20000, 0.01, 'folio example 8 land gain'); near(ex8.terminalLoss, 0, 0.01, 'folio example 8 terminal loss');
+// CRA Guide T4037, partly rented duplex, building only: recapture $2,772.
+const duplex = rentalSale({ price: 56000, landPrice: 0, cost: 37500, landCost: 0, cca: 37500 - 34728, selling: 3360 });
+near(duplex.recapture, 2772, 0.01, 'T4037 duplex recapture'); near(duplex.buildingGain, 15140, 0.01, 'T4037 duplex building gain');
+// Whatever the split, the parts add up to the real profit.
+for (const landPrice of [0, 150000, 340000, 600000]) for (const cca of [0, 40000, 300000]) {
+  const s = { price: 600000, landPrice, cost: 500000, landCost: 200000, cca, selling: 24000 }, r = rentalSale(s);
+  near(r.capitalGain + r.recapture - r.terminalLoss, s.price - s.selling - s.cost + cca, 0.01, `rental sale adds up (${landPrice}, ${cca})`);
 }
 for (const t of tools) if (!pages.has(`/tools/${t.slug}`)) bad('/tools', `missing ${t.slug}`);
 
